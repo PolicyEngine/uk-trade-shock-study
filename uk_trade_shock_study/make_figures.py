@@ -557,7 +557,7 @@ def write_tables(d: Data):
     A("market price imported through the terms of trade. E3's consumer-price effect is exactly zero (the UK imposed no")
     A("retaliatory tariffs), so its household incidence runs through earnings alone.")
     A("$^{w}$~the \\emph{estimation} window of the cited study; the TCA itself")
-    A("entered into force in January 2021.")
+    A("applied provisionally from 1 January 2021 and entered into force on 1 May 2021.")
     A("\\end{minipage}")
     A("\\end{table}")
     A("")

@@ -48,12 +48,12 @@
     },
     {
       "id": "microcosm_uk_2024_25",
-      "source": "Microcosm UK 2024-25 (certified build), derived from FRS, LCFS, WAS and SPI microdata; resolved by policyengine.py 6.20.0 managed_microsimulation()",
+      "source": "Microcosm UK 2024-25 (certified build), derived from FRS, LCFS, WAS and SPI microdata; resolved by policyengine.py 6.31.4 managed_microsimulation()",
       "url": "https://huggingface.co/policyengine/populace-uk-private",
       "vintage": "FRS 2024-25 base year",
-      "build_id": "microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e",
-      "local_path": "uk_trade_shock_study/data/microcosm_uk_2024_25.h5",
-      "sha256": "0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25",
+      "build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+      "local_path": "uk_trade_shock_study/data/releases/microcosm-uk-2024-25-national/uk-frs-calibration-attempt-20261219T200441Z-ec078bb0/microcosm_uk_2024_25.h5",
+      "sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b",
       "distributed": false,
       "exclusions": "Licensed microdata are not redistributed; access on request to PolicyEngine subject to UK Data Service licences"
     }

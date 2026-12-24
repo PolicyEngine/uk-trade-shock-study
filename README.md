@@ -6,7 +6,7 @@
 The paper (`paper/main.pdf`) traces four UK trade events (the EU customs
 border, the 2022 energy price surge, the 2025 US tariffs and the India
 agreement) to households. Every microsimulation runs on policyengine.py
-6.20.0 (policyengine-uk 2.174.1) with the certified Microcosm UK 2024-25
+6.31.4 (policyengine-uk 3.11.1) with the certified Microcosm UK 2024-25
 dataset.
 
 ## Layout
@@ -63,13 +63,13 @@ The first pass uses only public inputs, pinned by SHA256 in
 
 The household-level stage, including the tariff (E3) earnings channel, uses
 the certified Microcosm UK 2024-25 dataset, resolved by
-`policyengine.uk.managed_microsimulation()` from the policyengine.py 6.20.0
-release bundle (`policyengine[uk]==6.20.0` in `pyproject.toml`, which pins
-policyengine-uk 2.174.1):
+`policyengine.uk.managed_microsimulation()` from the policyengine.py 6.31.4
+release bundle (`policyengine[uk]==6.31.4` in `pyproject.toml`, which pins
+policyengine-uk 3.11.1):
 
-- build `microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e`
-- SHA256 `0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25`
-- 78,181 household records; household weights sum to 29.0m (2.1% above the
+- build `uk-frs-calibration-attempt-20261219T200441Z-ec078bb0`
+- SHA256 `50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b`
+- 77,868 household records; household weights sum to 29.0m (2.1% above the
   ONS count of 28.4m); person weights sum to 69.0m
 
 The dataset is derived from the Family Resources Survey, licensed through

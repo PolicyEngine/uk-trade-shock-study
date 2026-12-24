@@ -116,12 +116,13 @@ under the shocked inputs. That confirms the variable responds, but the
 change is measured around the dataset's unrebased energy levels and is
 not comparable to the \pounds\SsEpgBn\ billion computed here. The
 paper classifies the Guarantee as discretionary and models it on the
-price paths of Section~\ref{sec:secondstage-method}. The model's
-Guarantee, its cost-of-living payment variable
+price paths of Section~\ref{sec:secondstage-method}.
+
+The model's cost-of-living payment variable
 (\pounds\SsNativeColBn\ billion at 2023--24 amounts) and its
 \pounds\SsNativeEbrBn\ billion energy-bills rebate sit inside the
-income that ranks the deciles. Re-ranking on income net of the three
-moves the bottom decile's full-stack rate from \SsRankBaseDOne\ to
+income that ranks the deciles; the Guarantee does not, since it is not
+part of HBAI income. Re-ranking on income net of the two moves the bottom decile's full-stack rate from \SsRankBaseDOne\ to
 \SsRankNetDOne\ per cent and leaves the top decile's at
 \SsRankNetDTen, so the ranking does not drive the gradient.
 
@@ -312,8 +313,8 @@ accounting bridge, not measured tariff incidence. Two margins deliver
 the same gross loss, \pounds\EThreeDispGrossM\ million. Under the wage
 cut every employee in division $j$ loses the share $s_j$ of earnings,
 with pension contributions scaled. Under displacement each employee
-loses the job for the full year with probability $s_j$,
-independently: status becomes unemployed, and earnings, hours, pension
+loses the job for the full year, an upper bound on duration, with
+probability $s_j$, independently: status becomes unemployed, and earnings, hours, pension
 contributions and statutory pay are set to zero.
 
 \runin{Simulation.} Baseline and shocked systems are run under
@@ -327,17 +328,19 @@ exact expectation over the independent job losses, computed from all
 \EThreeDispExactEffRecords\ effective; the largest record carries
 \EThreeDispExactMaxShare\ per cent of the loss). It has no Monte Carlo
 error; its standard error of \EThreeDispSamplingSe\ points is survey
-sampling error, clustered on households. Benefit units newly entitled
-to Universal Credit claim with an assumed probability of 0.8, mixed
-exactly in the expectation; others keep their baseline flags, and
+sampling error, clustered on households. Benefit units newly entitled to Universal Credit claim with an assumed
+probability of 0.8, mixed exactly in the expectation. That lies between
+DWP's estimates of take-up by caseload (72 per cent) and by expenditure
+(87 per cent) for all entitled families \citep{dwptakeup2026}; none
+exists for the newly entitled. Others keep their baseline flags, and
 baseline poverty lines are frozen. The wage-cut rate mixes the same
 two take-up passes exactly; only \numword{\EThreeWageRedrawnUnits} benefit
 units are re-drawn. Displaced workers receive an approximation of
 contribution-based New Style Jobseeker's Allowance:
 \EThreeDispJsaWeeks\ weeks at the model's rates for those aged 18 to
 state pension age with baseline earnings of at least 50 times the
-weekly lower earnings limit, with no partner test and full take-up, an
-upper bound since waiting days, pension abatement and sanctions are
+weekly lower earnings limit \citep{jsa1995}, a one-year proxy for the Act's two-year contribution test, with no
+partner test and full take-up, an upper bound since waiting days, pension abatement and sanctions are
 omitted. It pays \pounds\EThreeDispJsaPaidM\ million, lowers Universal
 Credit by \pounds\EThreeDispJsaUcOffsetM\ million and adds
 \EThreeDispJsaEffectPts\ points to the rate. Redundancy pay,

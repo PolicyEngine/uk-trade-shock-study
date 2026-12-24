@@ -393,12 +393,9 @@ def episode_e2(fs22, inc22):
             "share_of_gross_shock": round(cushion_share, 4),
             "cap_ratio_point_to_point": round(cushion_share_p2p, 4),
             "aggregate_gbp_bn_per_year": round(gross_bn - net_bn, 1),
-            # The financial-year mean caps already average the Guarantee's
-            # six months (Oct 2022 - Mar 2023) over the year: the FY cushion
-            # 2,760 - 2,235.5 = 524.5 = (3,549 - 2,500) / 2.  So the FY-basis
+            # The financial-year mean caps already average the Guarantee's six
+            # months (Oct 2022 - Mar 2023) over the year, so the FY-basis
             # aggregate IS the six-month Guarantee effect at annual spending.
-            # An earlier version divided it by two again and reported a
-            # quarter-year amount as "six months".
             "aggregate_gbp_bn_six_months": round(gross_bn - net_bn, 1),
             "note": ("Cushioning share is constant across deciles by "
                      "construction (both shocks proportional to the same "
@@ -410,13 +407,10 @@ def episode_e2(fs22, inc22):
         "cross_check": {
             "obr_epg_cost_bn": D["obr_epg_cost_bn"],
             "obr_energy_price_subsidies_bn": D["obr_energy_subsidy_bn"],
-            "note": ("Order-of-magnitude context anchor only. Our six-month "
-                     "cushion (GBP ~15.6bn) sits below the OBR's GBP 27bn "
-                     "lifetime EPG costing (March 2023 EFO) because the OBR "
-                     "priced the EPG against the higher caps then expected "
-                     "for 2023, over a longer window, on wholesale-price-"
-                     "dependent volumes; our counterfactual holds the Oct "
-                     "2022 cap (GBP 3,549) fixed. Same order of magnitude."),
+            "note": ("Order-of-magnitude context only. The OBR's GBP 27bn "
+                     "(March 2023 EFO) is a costing over a longer window on "
+                     "price-dependent volumes; the cushion here is six months "
+                     "at fixed baskets against the caps Ofgem set."),
         },
     }
 

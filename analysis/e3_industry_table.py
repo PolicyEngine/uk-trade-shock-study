@@ -128,6 +128,7 @@ def main() -> None:
     (RESULTS / "e3_industry.json").write_text(json.dumps(
         {
             "period": ashe["period"],
+            "provenance": ashe["provenance"],
             "columns": {
                 "tariff_rate": "US tariff rate, full-tariff scenario",
                 "us_export_share": "US goods exports / division turnover (HMRC 2024 / ABS)",

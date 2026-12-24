@@ -11,13 +11,21 @@ The paper's E3 files are produced by two commands:
     run_scenarios.py --e3
         -> results/full_tariff_displacement{,_no_jsa}.json,
            results/full_tariff_obr_low_displacement{,_no_jsa}.json,
-           results/full_tariff{,_obr_low}_wage_cut.json
+           results/full_tariff{,_obr_low}_wage_cut.json,
+           results/{full_tariff_pharma,epd,measured}_{displacement,wage_cut}.json
+           (part ``variants``), and results/full_tariff_nosyn_*.json and
+           results/e3_synthetic_sic.json (part ``no_synthetic``)
 """
 
 import argparse
+import json
+from dataclasses import asdict
 from pathlib import Path
 
-from tariff_pipeline.runner import run_monte_carlo, write_result
+import numpy as np
+import pandas as pd
+
+from tariff_pipeline.runner import json_value, run_monte_carlo
 from tariff_pipeline.shocks import (
     MIXED_CENTRAL_PRESETS,
     TRANSITION_PRESETS,
@@ -56,6 +64,14 @@ OBR_LOW_PRESETS = {
     for margin in ("displacement", "wage_cut")
 }
 ALL_PRESETS.update(OBR_LOW_PRESETS)
+#: The earlier schedule: pharma and petroleum at 10% (exposure.py).
+PHARMA_PRESETS = {
+    f"full_tariff_pharma_{margin}": TradeShockScenario(
+        f"full_tariff_pharma_{margin}", "full_tariff_pharma", margin
+    )
+    for margin in ("displacement", "wage_cut")
+}
+ALL_PRESETS.update(PHARMA_PRESETS)
 
 #: E3 (referee rerun). The displacement margin is evaluated by the
 #: exact-expectation design (tariff_pipeline/expectation.py) with the New
@@ -65,22 +81,149 @@ ALL_PRESETS.update(OBR_LOW_PRESETS)
 #: none-claim simulation -- the same take-up treatment as the displacement
 #: margin (expectation.wage_cut_expectation_result). It formerly averaged
 #: three random claiming draws.
-E3_PARTS = ("displacement", "wage_cut")
+#: ``variants`` runs the other tariff schedules through both margins (New
+#: Style JSA on). Their displacement results come from the SAME simulation
+#: passes as the central case; each wage cut needs its own two simulations.
+#: ``no_synthetic`` drops the households the Microcosm build created to carry
+#: top incomes and rescales the rest: a reweighting, no extra simulation.
+E3_PARTS = ("displacement", "wage_cut", "variants", "no_synthetic")
+#: Every goods division has a positive shock here, so passes run on this
+#: schedule cover every other one (see expectation.py).
+E3_WIDEST_SCHEDULE = "full_tariff_pharma"
+E3_VARIANT_SCHEDULES = ("full_tariff_pharma", "epd", "measured")
+SYNTHETIC_COLUMN = "household_is_spi_synthetic"
+#: Smallest number of sample records behind a published SIC cell.
+MIN_CELL_RECORDS = 10
+#: Broad groups of SIC 2007 divisions (inclusive bounds).
+SIC_GROUPS = {
+    "agriculture_mining_01_09": (1, 9),
+    "manufacturing_10_33": (10, 33),
+    "utilities_construction_35_43": (35, 43),
+    "trade_45_47": (45, 47),
+    "services_49_99": (49, 99),
+}
 E3_ELASTICITIES = {
     "full_tariff": None,  # scenario default
     "full_tariff_obr_low": ELASTICITY_SCENARIOS["obr_low"],
 }
 
-
 #: Result names owned by the exact-expectation run (see ``main``).
-E3_EXACT_OUTPUTS = ("full_tariff_displacement", "full_tariff_obr_low_displacement")
+E3_EXACT_OUTPUTS = (
+    "full_tariff_displacement",
+    "full_tariff_obr_low_displacement",
+    "full_tariff_pharma_displacement",
+    "epd_displacement",
+    "measured_displacement",
+)
 
 
-def _e3_displacement(prefix: str, elasticity, new_style_jsa: bool) -> TradeShockScenario:
+def _e3_displacement(
+    prefix: str, elasticity, new_style_jsa: bool, schedule: str = "full_tariff"
+) -> TradeShockScenario:
     kwargs = {} if elasticity is None else {"elasticity": elasticity}
     name = f"{prefix}_displacement" + ("" if new_style_jsa else "_no_jsa")
     return TradeShockScenario(
-        name, "full_tariff", "displacement", new_style_jsa=new_style_jsa, **kwargs
+        name, schedule, "displacement", new_style_jsa=new_style_jsa, **kwargs
+    )
+
+
+def synthetic_households(household_ids: np.ndarray) -> np.ndarray:
+    """SPI-synthetic flag per household, aligned on ``household_id``.
+
+    The column second_stage_energy.synthetic_mask reads, matched on the id
+    rather than on file order.
+    """
+    from uk_trade_shock_study.microcosm import dataset_path
+
+    frame = pd.read_hdf(dataset_path(), "household")
+    return align_flag(frame["household_id"], frame[SYNTHETIC_COLUMN], household_ids)
+
+
+def align_flag(ids, flag, wanted_ids) -> np.ndarray:
+    """``flag`` (indexed by ``ids``) in the order of ``wanted_ids``."""
+    lookup = pd.Series(np.asarray(flag, dtype=bool), index=np.asarray(ids).astype("int64"))
+    if not lookup.index.is_unique:
+        raise ValueError("household ids are not unique")
+    wanted = np.asarray(wanted_ids).astype("int64")
+    missing = ~np.isin(wanted, lookup.index)
+    if missing.any():
+        raise ValueError(f"{int(missing.sum())} simulation households are not in the file")
+    return lookup.loc[wanted].to_numpy(dtype=bool)
+
+
+def sic_by_synthetic(persons: pd.DataFrame, synthetic: np.ndarray, shock: np.ndarray) -> dict:
+    """How the industry code is spread over employees (positive employment
+    income) on SPI-synthetic and on survey records. Aggregates only; a cell
+    resting on 1 to MIN_CELL_RECORDS - 1 records is reported as null.
+    """
+    earnings = persons["employment_income"].to_numpy(dtype=float)
+    weight = persons["weight"].to_numpy(dtype=float)
+    division = persons["sic_division"].to_numpy(dtype=float)
+    shock = np.asarray(shock, dtype=float)
+    employee = earnings > 0
+    loss = shock * earnings * weight
+    total_loss = float(loss[employee].sum())
+    out = {}
+    for label, group in (("synthetic", synthetic), ("survey", ~np.asarray(synthetic))):
+        mask = employee & group
+        w_total = float(weight[mask].sum())
+
+        def share(cell, values=weight, total=w_total):
+            records = int((mask & cell).sum())
+            if 0 < records < MIN_CELL_RECORDS or not total > 0:
+                return None
+            return float(values[mask & cell].sum() / total)
+
+        known = np.isfinite(division)
+        out[label] = {
+            "employee_records": int(mask.sum()),
+            "employees_weighted": w_total,
+            "share_known_division": share(known),
+            "share_known_division_unweighted": share(
+                known, np.ones_like(weight), float(mask.sum())
+            ),
+            "share_in_shocked_divisions": share(shock > 0),
+            "share_of_gross_loss": share(shock > 0, loss, total_loss),
+            "share_by_sic_group": {
+                name: share((division >= lo) & (division <= hi))
+                for name, (lo, hi) in SIC_GROUPS.items()
+            },
+        }
+    return out
+
+
+def write_json(payload: dict, path: Path, provenance: dict) -> None:
+    """Write a results file with the model and data versions it came from."""
+    path.write_text(
+        json.dumps(
+            json_value({**payload, "provenance": provenance}), indent=2, allow_nan=False
+        )
+    )
+
+
+def check_outside_repo(path: Path) -> None:
+    root = Path(__file__).resolve().parent.parent
+    if Path(path).resolve().is_relative_to(root):
+        raise ValueError(
+            f"--pass-cache {path} is inside the repository; the pickles are "
+            "record-level microdata derivatives and must be kept outside it"
+        )
+
+
+def _report(name: str, out: dict) -> None:
+    split = {
+        k: round(100 * v, 2)
+        for k, v in out["cushion_component_shares"]["share_of_gross_loss"].items()
+    }
+    omitted = (
+        f", omitted {100 * out['omitted_gross_share']:.4f}% of gross"
+        if "omitted_gross_share" in out else ""
+    )
+    print(
+        f"{name}: gross £{out['target_gross_earnings_loss'] / 1e6:,.1f}m, "
+        f"cushioning {100 * out['cushioning_rate']:.2f}% "
+        f"(sampling SE {100 * out['cushioning_rate_sampling_se']:.2f}){omitted}, "
+        f"split of gross {split}"
     )
 
 
@@ -90,17 +233,29 @@ def run_e3(
     pass_cache: Path | None = None,
     parts: tuple[str, ...] = E3_PARTS,
 ) -> None:
-    """Exact-expectation displacement and exact-take-up wage cut for E3."""
-    import json
-    import pickle
+    """Exact-expectation displacement and exact-take-up wage cut for E3.
+
+    Every file written carries the model and data versions (``provenance``).
+    ``pass_cache`` pickles the passes (``jsa26_<period>.pkl``,
+    ``nojsa_<period>.pkl``); they are record-level, so a directory inside the
+    repository is refused. The cache is only ever WRITTEN here.
+    """
+    if pass_cache is not None:
+        check_outside_repo(pass_cache)
 
     from tariff_pipeline.expectation import (
+        drop_households_from_nodes,
+        drop_households_from_passes,
+        drop_households_from_persons,
         expectation_result,
         run_passes,
+        run_wage_cut_nodes,
+        summarise_wage_cut,
         validate_against_draw,
-        wage_cut_expectation_result,
     )
-    from tariff_pipeline.runner import _baseline_and_persons, _metrics, json_value
+    from tariff_pipeline.shocks import _person_shock
+    from tariff_pipeline.runner import _baseline_and_persons, _metrics
+    from uk_trade_shock_study.microcosm import release_pins
 
     dataset, baseline, persons = _baseline_and_persons(None, None, period)
     base_metrics = _metrics(baseline, period)
@@ -109,52 +264,149 @@ def run_e3(
     ).values
     region = baseline.calculate("region", period=period, map_to="person").values.astype(str)
 
+    provenance = release_pins()
+
     def write(payload, name):
-        (results / f"{name}.json").write_text(
-            json.dumps(json_value(payload), indent=2, allow_nan=False)
+        write_json(payload, results / f"{name}.json", provenance)
+
+    exclusion = None
+    if "no_synthetic" in parts:
+        hh_ids = baseline.calculate("household_id", period=period, map_to="household").values
+        hh_weight = np.asarray(
+            baseline.calculate("household_weight", period=period, map_to="household").values,
+            dtype=float,
+        )
+        hh_equiv = baseline.calculate(
+            "equiv_hbai_household_net_income", period=period, map_to="household"
+        ).values
+        household = pd.Index(hh_ids).get_indexer(
+            baseline.calculate("household_id", period=period, map_to="person").values
+        )
+        synthetic = synthetic_households(hh_ids)
+        kept_persons, keep = drop_households_from_persons(
+            persons, household, hh_weight, synthetic
+        )
+        exclusion = {
+            "column": SYNTHETIC_COLUMN,
+            "household_records_excluded": int(synthetic.sum()),
+            "household_records_kept": int((~synthetic).sum()),
+            "household_weight_share_excluded": float(
+                hh_weight[synthetic].sum() / hh_weight.sum()
+            ),
+            "method": (
+                "synthetic households given zero weight and left out of record "
+                "counts; remaining household weights scaled to the original "
+                "total. Same simulations as the full sample. Poverty lines stay "
+                "at the full-sample baseline; deciles and the Gini are "
+                "recomputed on the kept households."
+            ),
+        }
+        central_shock = _person_shock(persons, ALL_PRESETS["full_tariff_wage_cut"])
+        write(
+            {
+                "period": period,
+                "scenario": "full_tariff",
+                "population": "persons with positive employment income",
+                "min_cell_records": MIN_CELL_RECORDS,
+                "synthetic_excluded": exclusion,
+                **sic_by_synthetic(persons, synthetic[household], central_shock),
+            },
+            "e3_synthetic_sic",
         )
 
-    for new_style_jsa in (True, False) if "displacement" in parts else ():
-        central = _e3_displacement("full_tariff", None, new_style_jsa)
+    # ---- displacement: one set of passes on the widest schedule serves every
+    # schedule, elasticity and weighting that keeps New Style JSA on.
+    if {"displacement", "variants", "no_synthetic"} & set(parts):
+        central = _e3_displacement("full_tariff", None, True)
+        widest = _e3_displacement(E3_WIDEST_SCHEDULE, None, True, E3_WIDEST_SCHEDULE)
+        passes = run_passes(
+            dataset, baseline, persons, widest, period, base_metrics,
+            rank_last=~(_person_shock(persons, central) > 0),
+        )
+        if pass_cache is not None:
+            _cache_passes(passes, pass_cache / f"jsa26_{period}.pkl")
+        validation = validate_against_draw(
+            dataset, baseline, persons, central, passes, period, seed=0
+        )
+        print(f"[expectation] validation draw: {validation}")
+        scenarios = []
+        if "displacement" in parts:
+            scenarios += [
+                _e3_displacement(prefix, elasticity, True)
+                for prefix, elasticity in E3_ELASTICITIES.items()
+            ]
+        if "variants" in parts:
+            scenarios += [
+                _e3_displacement(schedule, None, True, schedule)
+                for schedule in E3_VARIANT_SCHEDULES
+            ]
+        for scenario in scenarios:
+            out = expectation_result(passes, persons, scenario, base_metrics, equiv, region)
+            out["validation_draw"] = validation
+            write(out, scenario.name)
+            _report(scenario.name, out)
+        if exclusion is not None:
+            out = expectation_result(
+                drop_households_from_passes(passes, synthetic), kept_persons, central,
+                base_metrics, equiv[keep], region[keep],
+            )
+            out["validation_draw"] = validation  # of the shared passes
+            out["synthetic_excluded"] = exclusion
+            write(out, "full_tariff_nosyn_displacement")
+            _report("full_tariff_nosyn_displacement", out)
+        del passes
+
+    # ---- displacement without New Style JSA: its own passes
+    if "displacement" in parts:
+        central = _e3_displacement("full_tariff", None, False)
         passes = run_passes(dataset, baseline, persons, central, period, base_metrics)
         if pass_cache is not None:
-            pass_cache.mkdir(parents=True, exist_ok=True)
-            with open(pass_cache / f"passes_jsa_{int(new_style_jsa)}.pkl", "wb") as f:
-                pickle.dump(passes, f)
+            _cache_passes(passes, pass_cache / f"nojsa_{period}.pkl")
         validation = validate_against_draw(
             dataset, baseline, persons, central, passes, period, seed=0
         )
         print(f"[expectation] validation draw: {validation}")
         for prefix, elasticity in E3_ELASTICITIES.items():
-            scenario = _e3_displacement(prefix, elasticity, new_style_jsa)
-            out = expectation_result(
-                passes, persons, scenario, base_metrics, equiv, region
-            )
+            scenario = _e3_displacement(prefix, elasticity, False)
+            out = expectation_result(passes, persons, scenario, base_metrics, equiv, region)
             out["validation_draw"] = validation
             write(out, scenario.name)
-            print(
-                f"{scenario.name}: gross £{out['gross_earnings_loss'] / 1e6:,.1f}m, "
-                f"cushioning {100 * out['cushioning_rate']:.2f}% "
-                f"(sampling SE {100 * out['cushioning_rate_sampling_se']:.2f}), "
-                f"split of gross "
-                f"{ {k: round(100 * v, 2) for k, v in out['cushion_component_shares']['share_of_gross_loss'].items()} }"
-            )
+            _report(scenario.name, out)
         del passes
 
-    wage_names = ("full_tariff_wage_cut", "full_tariff_obr_low_wage_cut")
-    for name in wage_names if "wage_cut" in parts else ():
-        out = wage_cut_expectation_result(
-            dataset, baseline, persons, ALL_PRESETS[name], period, base_metrics,
-            equiv, region,
+    # ---- wage cut: two simulations per schedule and elasticity
+    wage_names = []
+    if "wage_cut" in parts or "no_synthetic" in parts:
+        wage_names.append("full_tariff_wage_cut")
+    if "wage_cut" in parts:
+        wage_names.append("full_tariff_obr_low_wage_cut")
+    if "variants" in parts:
+        wage_names += [f"{schedule}_wage_cut" for schedule in E3_VARIANT_SCHEDULES]
+    for name in wage_names:
+        scenario = ALL_PRESETS[name]
+        nodes = run_wage_cut_nodes(
+            dataset, baseline, persons, scenario, period, base_metrics
         )
-        write(out, name)
-        print(
-            f"{name}: cushioning {100 * out['cushioning_rate']:.2f}% "
-            f"(all claim {100 * out['takeup_nodes']['1']['cushioning_rate']:.2f}, "
-            f"none claim {100 * out['takeup_nodes']['0']['cushioning_rate']:.2f}; "
-            f"{out['redrawn_benefit_units']} benefit units re-drawn), split of gross "
-            f"{ {k: round(100 * v, 2) for k, v in out['cushion_component_shares']['share_of_gross_loss'].items()} }"
-        )
+        if name != "full_tariff_wage_cut" or "wage_cut" in parts:
+            out, _ = summarise_wage_cut(nodes, persons, scenario, equiv, region)
+            write(out, name)
+            _report(name, out)
+        if name == "full_tariff_wage_cut" and exclusion is not None:
+            out, _ = summarise_wage_cut(
+                drop_households_from_nodes(nodes, synthetic, hh_equiv),
+                kept_persons, scenario, equiv[keep], region[keep],
+            )
+            out["synthetic_excluded"] = exclusion
+            write(out, "full_tariff_nosyn_wage_cut")
+            _report("full_tariff_nosyn_wage_cut", out)
+
+
+def _cache_passes(passes, path: Path) -> None:
+    import pickle
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
+        pickle.dump(passes, f)
 
 
 def main() -> None:
@@ -167,8 +419,9 @@ def main() -> None:
         "--e3",
         action="store_true",
         help="run the E3 set: exact-expectation displacement (with and "
-        "without New Style JSA, central and OBR-low elasticity) and the "
-        "wage cut with the take-up re-draw mixed exactly; ignores "
+        "without New Style JSA, central and OBR-low elasticity), the wage "
+        "cut with the take-up re-draw mixed exactly, the other tariff "
+        "schedules and the run without synthetic households; ignores "
         "--scenarios and --n-draws",
     )
     parser.add_argument(
@@ -176,9 +429,14 @@ def main() -> None:
         nargs="*",
         choices=E3_PARTS,
         default=list(E3_PARTS),
-        help="with --e3: which margins to (re)run",
+        help="with --e3: which parts to (re)run",
     )
-    parser.add_argument("--pass-cache", default=None, help="directory to pickle E3 passes")
+    parser.add_argument(
+        "--pass-cache",
+        default=None,
+        help="directory OUTSIDE the repository to pickle the E3 passes in "
+        "(record-level data)",
+    )
     args = parser.parse_args()
     if args.e3:
         results = Path("results")
@@ -199,20 +457,19 @@ def main() -> None:
     results.mkdir(exist_ok=True)
 
     # Print the imposed aggregate gross earnings stress per scenario.
-    from uk_trade_shock_study.microcosm import microsimulation
-
-    import pandas as pd
+    from uk_trade_shock_study.microcosm import microsimulation, release_pins
 
     from tariff_pipeline.exposure import (
         sector_earnings_shocks,
         simulation_sic_division,
     )
 
+    provenance = release_pins()
     sim = microsimulation()
     sic = simulation_sic_division(sim, args.period)
     emp = sim.calculate("employment_income", period=args.period, map_to="person").values
     w = sim.calculate("person_weight", period=args.period, map_to="person").values
-    for tariff in ("full_tariff", "epd", "measured"):
+    for tariff in ("full_tariff", "full_tariff_pharma", "epd", "measured"):
         shock = pd.Series(sic).map(sector_earnings_shocks(tariff)).fillna(0.0).to_numpy()
         loss = float((shock * emp * w).sum())
         print(f"[calibration] {tariff}: aggregate gross earnings loss £{loss / 1e9:.2f}bn/yr")
@@ -226,7 +483,7 @@ def main() -> None:
         # the same preset (Bernoulli draws, no New Style JSA) is the
         # COMPARATOR and must not overwrite it.
         suffix = "_bernoulli" if name in E3_EXACT_OUTPUTS else ""
-        write_result(result, results / f"{name}{suffix}.json")
+        write_json(asdict(result), results / f"{name}{suffix}.json", provenance)
         print(
             f"{name}: exchequer £{result.exchequer_cost_mean/1e9:.2f}bn "
             f"(SD {result.exchequer_cost_sd/1e9:.2f}), "

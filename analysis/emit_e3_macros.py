@@ -42,6 +42,14 @@ Three families of macro:
   person-weighted deciles. From results/e3_income_shares.json.
 * ``\\EThreeInd...`` -- summary of the industry table
   (results/e3_industry.json, analysis/e3_industry_table.py).
+* ``\\EThree{Pharma,Epd,Measured,NoSyn}...`` -- the central design under
+  another tariff schedule (the earlier one, pharma and petroleum at 10%; the
+  deal-mitigated schedule; realised HMRC export falls) or without the
+  SPI-synthetic households: gross loss, cushioning rate, taxes-and-benefits
+  rate and sampling SE per margin. ``...GapPts`` is the variant minus the
+  central estimate. ``\\EThree{Syn,Survey}Sic...`` describe the industry code
+  on synthetic and survey records (results/e3_synthetic_sic.json). Each is
+  emitted only when its files exist.
 
 The wage-cut margin mixes the Universal Credit claiming re-draw exactly
 (all-claim and none-claim simulations, weights uc_takeup and 1 - uc_takeup),
@@ -262,6 +270,79 @@ def income_share_macros(income: dict) -> dict:
     return m
 
 
+#: macro stem -> result-file prefix (results/<prefix>_{displacement,wage_cut}.json)
+VARIANTS = {
+    "Pharma": "full_tariff_pharma",
+    "Epd": "epd",
+    "Measured": "measured",
+    "NoSyn": "full_tariff_nosyn",
+}
+
+
+def _tax_benefit_rate(result: dict) -> float:
+    """Cushioning rate net of employee pension contributions ceasing."""
+    lines = result["cushion_component_shares"]["share_of_gross_loss"]
+    return result["cushioning_rate"] - lines["pension_contributions"]
+
+
+def variant_macros(stem: str, disp: dict, wage: dict, central: dict) -> dict:
+    """Macros for one tariff-schedule or sample variant. ``central`` maps the
+    margin key ("Disp", "Wage") to the central result."""
+    designs = {"Disp": "exact_expectation", "Wage": "exact_takeup_expectation"}
+    gross = {"Disp": disp["target_gross_earnings_loss"], "Wage": wage["target_gross_earnings_loss"]}
+    if abs(gross["Disp"] / gross["Wage"] - 1.0) > 1e-6:
+        raise ValueError(f"{stem}: the two margins impose different gross losses")
+    m = {f"EThree{stem}GrossM": f"{gross['Disp'] / 1e6:,.0f}"}
+    for key, res in (("Disp", disp), ("Wage", wage)):
+        if res.get("design") != designs[key]:
+            raise ValueError(f"{stem} {key}: not an exact-design run; run run_scenarios.py --e3")
+        if res["uc_takeup"] != central[key]["uc_takeup"]:
+            raise ValueError(f"{stem} {key}: UC take-up differs from the central run")
+        if res.get("provenance") != central[key].get("provenance"):
+            raise ValueError(
+                f"{stem} {key}: built on a different model or data version from "
+                "the central run; rerun analysis/run_scenarios.py --e3"
+            )
+        rate, taxben = res["cushioning_rate"], _tax_benefit_rate(res)
+        m[f"EThree{stem}{key}RatePct"] = f"{100 * rate:.1f}"
+        m[f"EThree{stem}{key}TaxBenRatePct"] = f"{100 * taxben:.1f}"
+        m[f"EThree{stem}{key}SamplingSe"] = f"{100 * res['cushioning_rate_sampling_se']:.1f}"
+        m[f"EThree{stem}{key}GapPts"] = f"{100 * (rate - central[key]['cushioning_rate']):+.1f}"
+        m[f"EThree{stem}{key}TaxBenGapPts"] = (
+            f"{100 * (taxben - _tax_benefit_rate(central[key])):+.1f}"
+        )
+    return m
+
+
+def check_pharma_exempt(central: dict, pharma: dict) -> None:
+    """The central run must be the one with the Annex II exemptions."""
+    if not pharma["target_gross_earnings_loss"] > central["target_gross_earnings_loss"]:
+        raise ValueError(
+            "full_tariff_displacement.json does not have pharmaceuticals and petroleum exempt; "
+            "rerun analysis/run_scenarios.py --e3"
+        )
+
+
+def synthetic_sic_macros(sic: dict) -> dict:
+    """Macros for the industry code on synthetic and survey records."""
+    pct = lambda v: "n/a" if v is None else f"{100 * v:.1f}"
+    m = {
+        "EThreeNoSynHouseholdRecords": (
+            f"{sic['synthetic_excluded']['household_records_excluded']:,}"
+        ),
+        "EThreeNoSynHouseholdWeightPct": pct(
+            sic["synthetic_excluded"]["household_weight_share_excluded"]
+        ),
+    }
+    for group, stem in (("synthetic", "Syn"), ("survey", "Survey")):
+        row = sic[group]
+        m[f"EThree{stem}SicEmployeeRecords"] = f"{row['employee_records']:,}"
+        m[f"EThree{stem}SicKnownPct"] = pct(row["share_known_division"])
+        m[f"EThree{stem}SicShockedPct"] = pct(row["share_in_shocked_divisions"])
+        m[f"EThree{stem}SicLossPct"] = pct(row["share_of_gross_loss"])
+    return m
+
+
 def industry_macros(industry: dict) -> dict:
     rows = industry["rows"]
     return {
@@ -409,6 +490,16 @@ def main() -> None:
         payload = _load(name)
         if payload is not None:
             m.update(build(payload))
+    for stem, prefix in VARIANTS.items():
+        pair = _load(f"{prefix}_displacement"), _load(f"{prefix}_wage_cut")
+        if None in pair:
+            continue
+        if stem == "Pharma":
+            check_pharma_exempt(disp, pair[0])
+        m.update(variant_macros(stem, *pair, {"Disp": disp, "Wage": wage}))
+    sic = _load("e3_synthetic_sic")
+    if sic is not None:
+        m.update(synthetic_sic_macros(sic))
     bad = [k for k in m if not k.isalpha()]
     if bad:
         raise ValueError(f"macro names must be letters only: {bad}")

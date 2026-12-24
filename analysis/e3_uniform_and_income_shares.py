@@ -53,6 +53,7 @@ from tariff_pipeline.expectation import (
     run_passes,
     wage_cut_expectation_result,
 )
+from uk_trade_shock_study.microcosm import release_pins
 from tariff_pipeline.runner import _baseline_and_persons, _metrics, json_value
 from tariff_pipeline.shocks import PRESETS, TradeShockScenario, _person_shock
 
@@ -223,7 +224,7 @@ def main() -> None:
     }
     for name, payload in (("e3_uniform", uniform), ("e3_income_shares", income)):
         (RESULTS / f"{name}.json").write_text(
-            json.dumps(json_value(payload), indent=2, allow_nan=False) + "\n"
+            json.dumps(json_value({**payload, "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
         )
 
     print(f"uniform shock k = {100 * k:.4f}% of earnings / job-loss probability")

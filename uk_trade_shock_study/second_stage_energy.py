@@ -363,16 +363,23 @@ def main() -> None:
     epg_cushion = dE_counter - dE_realised
 
     # --- MEASURED automatic response ---------------------------------------
-    shocked = load_sim()
-    for var, raw in (("electricity_consumption", elec_raw),
-                     ("gas_consumption", gas_raw),
-                     ("domestic_energy_consumption", energy_raw)):
-        if var in shocked.tax_benefit_system.variables:
-            shocked.set_input(var, yr, raw * rebase * (1.0 + realised_rise))
+    # Both runs hold energy at the 2021-22 rebased level, so the only
+    # difference between them is the realised price rise.
+    def energy_run(scale):
+        run = load_sim()
+        for var, raw in (("electricity_consumption", elec_raw),
+                         ("gas_consumption", gas_raw),
+                         ("domestic_energy_consumption", energy_raw)):
+            if var not in run.tax_benefit_system.variables:
+                raise KeyError(f"energy input missing from this build: {var}")
+            run.set_input(var, yr, raw * rebase * scale)
+        return run
+
+    unshocked, shocked = energy_run(1.0), energy_run(1.0 + realised_rise)
 
     automatic, auto_change = {}, 0.0
     for v in UPRATED_CASH:
-        base_v = weighted(hh(v), w)
+        base_v = weighted(hh(v, unshocked), w)
         shock_v = weighted(hh(v, shocked), w)
         automatic[v] = {
             "baseline_gbp_bn": round(base_v / 1e9, 3),
@@ -384,7 +391,7 @@ def main() -> None:
     # --- The model's own instruments respond to the shocked input ----------
     native = {}
     for v in NATIVE_INSTRUMENTS:
-        base_v = weighted(hh(v), w)  # hh() raises if the variable is absent
+        base_v = weighted(hh(v, unshocked), w)  # hh() raises if the variable is absent
         shock_v = weighted(hh(v, shocked), w)
         native[v] = {
             "baseline_gbp_bn": round(base_v / 1e9, 3),

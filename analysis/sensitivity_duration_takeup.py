@@ -56,6 +56,7 @@ Usage: PYTHONPATH=. .venv/bin/python analysis/sensitivity_duration_takeup.py
 from __future__ import annotations
 
 import json
+import os
 import pickle
 from dataclasses import replace
 from pathlib import Path
@@ -67,6 +68,7 @@ from tariff_pipeline.expectation import (
     expected_household_changes,
     run_passes,
 )
+from uk_trade_shock_study.microcosm import release_pins
 from tariff_pipeline.runner import (
     _baseline_and_persons,
     _metrics,
@@ -83,7 +85,8 @@ from tariff_pipeline.shocks import (
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-CACHE = ROOT / ".cache" / "e3_passes"
+#: Set E3_PASS_CACHE to share the passes ``run_scenarios.py --pass-cache`` wrote.
+CACHE = Path(os.environ.get("E3_PASS_CACHE") or ROOT / ".cache" / "e3_passes")
 PERIOD = 2026
 TAKEUP_GRID = (0.6, 0.8, 1.0)
 SPELLS = {"6m": 0.5, "3m": 0.25}
@@ -283,7 +286,7 @@ def main() -> None:
     }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "e3_sensitivity.json").write_text(
-        json.dumps(json_value(out), indent=2, allow_nan=False) + "\n"
+        json.dumps(json_value({**out, "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
     )
 
     def line(name, row):

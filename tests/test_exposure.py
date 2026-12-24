@@ -5,11 +5,12 @@ import pandas as pd
 import pytest
 
 from tariff_pipeline.exposure import (
+    AEROSPACE_SIC,
     AUTO_SIC,
     BASELINE_TARIFF,
     EPD_AUTO_EFFECTIVE_RATE,
-    EPD_STEEL_RELIEF_SHARE,
     ELASTICITY_SCENARIOS,
+    PETROLEUM_SIC,
     PHARMA_SIC,
     STEEL_SIC,
     load_us_export_intensity,
@@ -32,15 +33,19 @@ def test_full_tariff_schedule():
     rates = tariff_rates("full_tariff")
     assert rates.loc[AUTO_SIC] == 0.25
     assert rates.loc[STEEL_SIC] == 0.25
-    assert rates.loc[PHARMA_SIC] == BASELINE_TARIFF
-    other = rates.drop([AUTO_SIC, STEEL_SIC])
+    # exempt from the baseline: Executive Order 14257, Annex II
+    assert rates.loc[PHARMA_SIC] == 0.0
+    assert rates.loc[PETROLEUM_SIC] == 0.0
+    other = rates.drop([AUTO_SIC, STEEL_SIC, PHARMA_SIC, PETROLEUM_SIC])
     assert (other == BASELINE_TARIFF).all()
 
 
 def test_epd_schedule_mitigates_every_carveout():
     full, epd = tariff_rates("full_tariff"), tariff_rates("epd")
     assert epd.loc[AUTO_SIC] == EPD_AUTO_EFFECTIVE_RATE < full.loc[AUTO_SIC]
-    assert epd.loc[STEEL_SIC] == pytest.approx(0.25 * (1 - EPD_STEEL_RELIEF_SHARE))
+    assert epd.loc[STEEL_SIC] == full.loc[STEEL_SIC] == 0.25  # quota never set up
+    assert epd.loc[AEROSPACE_SIC] == 0.0 < full.loc[AEROSPACE_SIC]
+    assert epd.loc[PETROLEUM_SIC] == 0.0
     assert epd.loc[PHARMA_SIC] == 0.0  # pharma exempt (Dec 2025 deal)
     assert (epd <= full).all()
 
@@ -59,11 +64,11 @@ def test_intensity_table_shares_in_unit_interval():
 def test_shock_formula():
     """shock_j = elasticity * tariff_j * share_j * passthrough, clipped to [0,1]."""
     intensity = pd.DataFrame(
-        {"us_export_share": [0.1, 0.5]}, index=pd.Index([29, 21], name="sic_division")
+        {"us_export_share": [0.1, 0.5]}, index=pd.Index([29, 28], name="sic_division")
     )
     shock = sector_earnings_shocks("full_tariff", elasticity=2.0, passthrough=0.5, intensity=intensity)
     assert shock.loc[29] == pytest.approx(2.0 * 0.25 * 0.1 * 0.5)
-    assert shock.loc[21] == pytest.approx(2.0 * BASELINE_TARIFF * 0.5 * 0.5)
+    assert shock.loc[28] == pytest.approx(2.0 * BASELINE_TARIFF * 0.5 * 0.5)
     huge = sector_earnings_shocks("full_tariff", elasticity=100.0, intensity=intensity)
     assert (huge <= 1.0).all()
 

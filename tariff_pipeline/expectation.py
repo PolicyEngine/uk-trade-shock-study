@@ -63,6 +63,22 @@ one forced "none claim" simulation mixed with weights uc_takeup and
 1 - uc_takeup give its expectation (exact when no household holds two
 re-drawn benefit units; the function counts them).
 
+ONE SET OF PASSES FOR SEVERAL SCHEDULES. The household changes in the passes
+do not depend on s_i, so a schedule that shocks a SUBSET of the workers the
+passes displace is summarised from the same passes: a worker with s_i = 0
+gets probability zero in every subset. The passes are therefore run on the
+widest schedule (``full_tariff_pharma``: every goods division), with the
+workers only that schedule shocks ranked last in their household
+(``rank_last``), so the ranks of everyone else, and hence the
+``full_tariff`` results, are exactly those of passes run on ``full_tariff``
+alone. For ``epd`` and ``measured``, which spare other divisions, a pair can be dropped when a spared worker holds rank 0 or 1 in a household with
+three or more workers in the passes; ``omitted_gross_share`` reports it.
+
+EXCLUDING HOUSEHOLDS. Nor do the household changes depend on survey weights
+(the claiming nodes are forced and the poverty lines are frozen), so dropping
+households and rescaling the others needs no new simulation:
+``drop_households_from_passes`` and ``drop_households_from_nodes``.
+
 PRECISION. Assignment (Monte Carlo) error is zero by construction. What
 remains is that the survey holds a finite number of exposed households;
 ``sampling_se`` is a household-clustered linearisation SE of the ratio that
@@ -101,12 +117,21 @@ EXTRA_OUTCOMES = ("gov_balance", "poor_people_bhc", "poor_people_ahc")
 SEPARABILITY_TOL = 0.5
 
 
-def exposure_ranks(household: np.ndarray, exposed: np.ndarray) -> np.ndarray:
-    """Within-household rank (0, 1, ...) of each exposed person; -1 otherwise."""
+def exposure_ranks(
+    household: np.ndarray, exposed: np.ndarray, rank_last: np.ndarray | None = None
+) -> np.ndarray:
+    """Within-household rank (0, 1, ...) of each exposed person; -1 otherwise.
+
+    Ranks follow the person order, except that exposed persons flagged in
+    ``rank_last`` come after every other exposed member of their household.
+    """
     household = np.asarray(household)
     exposed = np.asarray(exposed, dtype=bool)
     rank = np.full(household.size, -1, dtype=int)
-    rank[exposed] = pd.Series(household[exposed]).groupby(household[exposed]).cumcount().to_numpy()
+    order = np.flatnonzero(exposed)
+    if rank_last is not None:
+        order = order[np.argsort(np.asarray(rank_last, dtype=bool)[order], kind="stable")]
+    rank[order] = pd.Series(household[order]).groupby(household[order]).cumcount().to_numpy()
     return rank
 
 
@@ -186,9 +211,12 @@ class ExpectationPasses:
 
 def run_passes(
     dataset, baseline, persons: pd.DataFrame, scenario: TradeShockScenario, period: int,
-    baseline_metrics: dict, log=print, build_table=None,
+    baseline_metrics: dict, log=print, build_table=None, rank_last=None,
 ) -> ExpectationPasses:
     """Run the displacement passes for ``scenario``'s exposed set.
+
+    ``rank_last`` (one flag per person) is passed to ``exposure_ranks``; see
+    the module docstring on sharing passes between tariff schedules.
 
     ``build_table(displaced, scenario_at_node)`` builds the shocked person
     table of one pass; the default is the full-year job loss
@@ -221,7 +249,7 @@ def run_passes(
         raise RuntimeError("person weights differ from their household weights")
     earnings = persons["employment_income"].to_numpy(dtype=float)
     exposed = (earnings > 0) & (_person_shock(persons, scenario) > 0)
-    rank = exposure_ranks(household, exposed)
+    rank = exposure_ranks(household, exposed, rank_last)
     base = _household_outcomes(baseline, period, lines)
     max_unaffected = 0.0
     n_sims = 0
@@ -414,17 +442,18 @@ def expectation_result(
 ) -> dict:
     """Summarise a displacement scenario under the exact-expectation design.
 
-    ``passes`` may be reused across scenarios that share the exposed set, the
-    New Style JSA switch and the take-up scope (e.g. a different elasticity:
-    the household changes do not depend on s_i, only the weights do).
+    ``passes`` may be reused across scenarios that share the New Style JSA
+    switch and the take-up scope and whose exposed set lies within the
+    passes' (a different elasticity or tariff schedule: the household changes
+    do not depend on s_i, only the probabilities do).
     """
     shock = _person_shock(persons, scenario)
     weight = persons["weight"].to_numpy(dtype=float)
     earnings = persons["employment_income"].to_numpy(dtype=float)
     age = persons["age"].to_numpy(dtype=float)
-    exposed = passes.rank >= 0
-    if not np.array_equal(exposed, (earnings > 0) & (shock > 0)):
-        raise ValueError("scenario's exposed set differs from the passes'")
+    exposed = (earnings > 0) & (shock > 0)
+    if (exposed & (passes.rank < 0)).any():
+        raise ValueError("the scenario shocks workers the passes do not displace")
     w = passes.household_weight
     expected, diag = expected_household_changes(passes, shock, scenario.uc_takeup)
     totals = {name: float((w * values).sum()) for name, values in expected.items()}
@@ -585,36 +614,29 @@ def validate_against_draw(
     }
 
 
-def wage_cut_expectation_result(
-    dataset,
-    baseline,
-    persons: pd.DataFrame,
-    scenario: TradeShockScenario,
-    period: int,
-    baseline_metrics: dict,
-    baseline_equiv: np.ndarray,
-    baseline_region: np.ndarray,
-    log=print,
-    return_household_changes: bool = False,
-):
-    """Wage-cut margin with the claiming re-draw mixed exactly.
+@dataclass
+class WageCutNodes:
+    """Household-level outcomes of one wage cut at the forced take-up nodes."""
 
-    Returns the result dict, or ``(result, expected household changes)``
-    when ``return_household_changes`` is set.
+    period: int
+    scenario_name: str
+    household: np.ndarray  # household position of each person
+    household_weight: np.ndarray
+    people: np.ndarray
+    delta: dict  # node -> {outcome: household change}
+    equiv_net: dict  # node -> equivalised HBAI net income per household
+    baseline_gini: float
+    redrawn_units: np.ndarray  # re-drawn benefit units per household
+    takeup_redraw: dict  # node -> weighted re-draw diagnostic (None if reweighted)
+    max_untouched_node_gap: float
 
-    Two simulations of the SAME deterministic wage cut, with the newly
-    entitled benefit units forced to all claim (1.0) and to none claim (0.0);
-    every household outcome is mixed with weights ``uc_takeup`` and
-    ``1 - uc_takeup``. For a household with one re-drawn benefit unit that is
-    the expectation over its claiming draw; the number of households holding
-    two or more is reported (``households_with_two_redrawn_units``) and the
-    mix treats their claiming as perfectly correlated. The keys the Monte
-    Carlo schema's readers use are kept; ``n_draws`` is 0 and ``draws`` is
-    empty because nothing is drawn. The Gini is non-linear, so it is
-    reported at the two nodes rather than as an expectation.
-    """
-    from tariff_pipeline.runner import gini
 
+def run_wage_cut_nodes(
+    dataset, baseline, persons: pd.DataFrame, scenario: TradeShockScenario, period: int,
+    baseline_metrics: dict, log=print,
+) -> WageCutNodes:
+    """Simulate ``scenario``'s wage cut with every newly entitled benefit unit
+    claiming (1.0) and with none claiming (0.0)."""
     if scenario.margin != "wage_cut":
         raise ValueError("wage_cut_expectation_result requires the wage_cut margin")
     lines = (baseline_metrics["poverty_line_bhc"], baseline_metrics["poverty_line_ahc"])
@@ -628,34 +650,22 @@ def wage_cut_expectation_result(
     )
     w = _calc(baseline, "household_weight")
     people = _calc(baseline, "household_count_people")
-    weight = persons["weight"].to_numpy(dtype=float)
-    earnings = persons["employment_income"].to_numpy(dtype=float)
-    shock = _person_shock(persons, scenario)
-    exposed = (earnings > 0) & (shock > 0)
     base = _household_outcomes(baseline, period, lines)
     base_flag = _calc(baseline, "would_claim_uc", "benunit", dtype=bool)
     benunit_household = pd.Index(household_ids).get_indexer(
         _calc(baseline, "household_id", "benunit", dtype=None)
     )
-    delta, node_summary, flags = {}, {}, {}
+    delta, equiv_net, flags, redraw = {}, {}, {}, {}
     for node in TAKEUP_NODES:
         table = apply_shocks(persons, replace(scenario, uc_takeup=node), seed=0)
         sim = build_shocked_simulation(dataset, baseline, table, period)
         outcome = _household_outcomes(sim, period, lines)
         delta[node] = {name: outcome[name] - base[name] for name in base}
         flags[node] = _calc(sim, "would_claim_uc", "benunit", dtype=bool)
-        gross = -float((w * delta[node]["employment_income"]).sum())
-        net = -float((w * delta[node]["hbai_household_net_income"]).sum())
-        node_summary[f"{node:.0f}"] = {
-            "cushioning_rate": 1.0 - net / gross,
-            "net_disposable_loss": net,
-            "gini_change": gini(_calc(sim, "equiv_hbai_household_net_income"), w * people)
-            - baseline_metrics["gini"],
-            "uc_takeup_redraw": uc_takeup_redraw_diagnostic(table),
-        }
+        equiv_net[node] = _calc(sim, "equiv_hbai_household_net_income")
+        redraw[node] = uc_takeup_redraw_diagnostic(table)
         del sim
-        log(f"[expectation] wage cut take-up {node:.0f}: "
-            f"cushioning {100 * node_summary[f'{node:.0f}']['cushioning_rate']:.3f}%")
+        log(f"[expectation] {scenario.name} take-up {node:.0f} done")
     # The re-drawn benefit units are exactly those whose flag differs between
     # the two forced nodes; everything else is identical across nodes.
     redrawn = flags[1.0] != flags[0.0]
@@ -674,9 +684,52 @@ def wage_cut_expectation_result(
             f"a household with no re-drawn benefit unit differs between the "
             f"take-up nodes by £{node_gap:,.2f}"
         )
+    return WageCutNodes(
+        period=period,
+        scenario_name=scenario.name,
+        household=household,
+        household_weight=w,
+        people=people,
+        delta=delta,
+        equiv_net=equiv_net,
+        baseline_gini=baseline_metrics["gini"],
+        redrawn_units=per_household,
+        takeup_redraw=redraw,
+        max_untouched_node_gap=node_gap,
+    )
+
+
+def summarise_wage_cut(
+    nodes: WageCutNodes,
+    persons: pd.DataFrame,
+    scenario: TradeShockScenario,
+    baseline_equiv: np.ndarray,
+    baseline_region: np.ndarray,
+) -> tuple[dict, dict[str, np.ndarray]]:
+    """Mix the take-up nodes and summarise: ``(result, household changes)``."""
+    from tariff_pipeline.runner import gini
+
+    if scenario.name != nodes.scenario_name:
+        raise ValueError(f"nodes are for {nodes.scenario_name!r}, not {scenario.name!r}")
+    household, w, delta = nodes.household, nodes.household_weight, nodes.delta
+    weight = persons["weight"].to_numpy(dtype=float)
+    earnings = persons["employment_income"].to_numpy(dtype=float)
+    shock = _person_shock(persons, scenario)
+    exposed = (earnings > 0) & (shock > 0)
+    node_summary = {}
+    for node in TAKEUP_NODES:
+        node_gross = -float((w * delta[node]["employment_income"]).sum())
+        node_net = -float((w * delta[node]["hbai_household_net_income"]).sum())
+        node_summary[f"{node:.0f}"] = {
+            "cushioning_rate": 1.0 - node_net / node_gross,
+            "net_disposable_loss": node_net,
+            "gini_change": gini(nodes.equiv_net[node], w * nodes.people)
+            - nodes.baseline_gini,
+            "uc_takeup_redraw": nodes.takeup_redraw[node],
+        }
     mix = scenario.uc_takeup
     expected = {
-        name: mix * delta[1.0][name] + (1.0 - mix) * delta[0.0][name] for name in base
+        name: mix * delta[1.0][name] + (1.0 - mix) * delta[0.0][name] for name in delta[1.0]
     }
     totals = {name: float((w * values).sum()) for name, values in expected.items()}
     components = cushion_components(totals)
@@ -718,9 +771,9 @@ def wage_cut_expectation_result(
         "draws": [],
         "n_simulation_passes": len(TAKEUP_NODES),
         "takeup_nodes": node_summary,
-        "redrawn_benefit_units": int(redrawn.sum()),
-        "households_with_two_redrawn_units": int((per_household >= 2).sum()),
-        "max_untouched_household_node_gap": node_gap,
+        "redrawn_benefit_units": int(nodes.redrawn_units.sum()),
+        "households_with_two_redrawn_units": int((nodes.redrawn_units >= 2).sum()),
+        "max_untouched_household_node_gap": nodes.max_untouched_node_gap,
         "exposed_records": int(exposed.sum()),
         "exposed_households": int((g_h > 0).sum()),
         "effective_loss_records": float(record_loss.sum() ** 2 / np.square(record_loss).sum()),
@@ -750,18 +803,141 @@ def wage_cut_expectation_result(
         "decile_income_change": decile_change,
         "region_income_change": region_change,
     }
+    return result, expected
+
+
+def wage_cut_expectation_result(
+    dataset,
+    baseline,
+    persons: pd.DataFrame,
+    scenario: TradeShockScenario,
+    period: int,
+    baseline_metrics: dict,
+    baseline_equiv: np.ndarray,
+    baseline_region: np.ndarray,
+    log=print,
+    return_household_changes: bool = False,
+):
+    """Wage-cut margin with the claiming re-draw mixed exactly.
+
+    Returns the result dict, or ``(result, expected household changes)``
+    when ``return_household_changes`` is set.
+
+    Two simulations of the SAME deterministic wage cut, with the newly
+    entitled benefit units forced to all claim (1.0) and to none claim (0.0);
+    every household outcome is mixed with weights ``uc_takeup`` and
+    ``1 - uc_takeup``. For a household with one re-drawn benefit unit that is
+    the expectation over its claiming draw; the number of households holding
+    two or more is reported (``households_with_two_redrawn_units``) and the
+    mix treats their claiming as perfectly correlated. The keys the Monte
+    Carlo schema's readers use are kept; ``n_draws`` is 0 and ``draws`` is
+    empty because nothing is drawn. The Gini is non-linear, so it is
+    reported at the two nodes rather than as an expectation.
+    """
+    nodes = run_wage_cut_nodes(
+        dataset, baseline, persons, scenario, period, baseline_metrics, log=log
+    )
+    result, expected = summarise_wage_cut(
+        nodes, persons, scenario, baseline_equiv, baseline_region
+    )
     return (result, expected) if return_household_changes else result
+
+
+# --------------------------------------------------------------------------
+# excluding households (reweighting, no simulation)
+# --------------------------------------------------------------------------
+
+
+def _kept(household: np.ndarray, household_weight: np.ndarray, exclude: np.ndarray):
+    """``(kept households, kept persons, new household index, rescaling)``."""
+    exclude = np.asarray(exclude, dtype=bool)
+    if exclude.shape != household_weight.shape:
+        raise ValueError("the exclusion flag must have one entry per household")
+    keep = ~exclude
+    kept_weight = float(household_weight[keep].sum())
+    if not kept_weight > 0:
+        raise ValueError("no household weight is left after the exclusion")
+    keep_person = keep[household]
+    position = np.cumsum(keep) - 1
+    scale = float(household_weight.sum()) / kept_weight
+    return keep, keep_person, position[household[keep_person]], scale
+
+
+def drop_households_from_persons(
+    persons: pd.DataFrame, household: np.ndarray, household_weight: np.ndarray,
+    exclude: np.ndarray,
+) -> tuple[pd.DataFrame, np.ndarray]:
+    """``(persons kept with rescaled weights, person keep mask)``."""
+    _, keep_person, _, scale = _kept(household, household_weight, exclude)
+    out = persons.loc[keep_person].reset_index(drop=True)
+    out["weight"] = out["weight"].to_numpy(dtype=float) * scale
+    return out, keep_person
+
+
+def drop_households_from_passes(
+    passes: ExpectationPasses, exclude: np.ndarray
+) -> ExpectationPasses:
+    """The passes without the flagged households, the remaining household
+    weights rescaled to the original total (the same as giving the flagged
+    households zero weight, with record counts that leave them out)."""
+    keep, keep_person, household, scale = _kept(
+        passes.household, passes.household_weight, exclude
+    )
+
+    def cut(by_takeup):
+        return {
+            node: {name: v[keep] for name, v in delta.items()}
+            for node, delta in by_takeup.items()
+        }
+
+    return replace(
+        passes,
+        household=household,
+        household_weight=passes.household_weight[keep] * scale,
+        rank=passes.rank[keep_person],
+        single=[cut(deltas) for deltas in passes.single],
+        pair=cut(passes.pair),
+    )
+
+
+def drop_households_from_nodes(
+    nodes: WageCutNodes, exclude: np.ndarray, baseline_equiv_household: np.ndarray
+) -> WageCutNodes:
+    """``drop_households_from_passes`` for the wage cut. The baseline Gini is
+    recomputed on the kept households; the re-draw diagnostic, a set of sums
+    over the full sample, is dropped."""
+    from tariff_pipeline.runner import gini
+
+    keep, _, household, scale = _kept(nodes.household, nodes.household_weight, exclude)
+    w, people = nodes.household_weight[keep] * scale, nodes.people[keep]
+    return replace(
+        nodes,
+        household=household,
+        household_weight=w,
+        people=people,
+        delta={n: {k: v[keep] for k, v in d.items()} for n, d in nodes.delta.items()},
+        equiv_net={n: v[keep] for n, v in nodes.equiv_net.items()},
+        baseline_gini=gini(np.asarray(baseline_equiv_household, dtype=float)[keep], w * people),
+        redrawn_units=nodes.redrawn_units[keep],
+        takeup_redraw={n: None for n in nodes.takeup_redraw},
+    )
 
 
 __all__ = [
     "CUSHION_GROUP_NAMES",
     "ExpectationPasses",
+    "WageCutNodes",
+    "drop_households_from_nodes",
+    "drop_households_from_passes",
+    "drop_households_from_persons",
     "expectation_result",
     "expected_household_changes",
     "exposure_ranks",
     "household_deciles",
     "loss_shares_by_decile",
     "run_passes",
+    "run_wage_cut_nodes",
+    "summarise_wage_cut",
     "subset_probabilities",
     "validate_against_draw",
     "wage_cut_expectation_result",

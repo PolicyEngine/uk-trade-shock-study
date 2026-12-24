@@ -30,6 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
+from microcosm import release_pins
 from second_stage_energy import P, load_sim, col_components, ctr_rebate, weighted, wmean
 from second_stage_energy import RESULTS_DIR, PAPER_DIR
 from second_stage_energy import (CONVENTIONS, EQUAL_WEIGHTS, convention_caps,
@@ -150,6 +151,7 @@ def main() -> None:
     out = Path(args.outdir)
     out.mkdir(exist_ok=True)
     res = {"meta": {"dataset": "microcosm_uk_2024_25",
+                    "provenance": release_pins(),
                     "paper_rebase": round(paper_rebase, 4),
                     "convention": conv["name"],
                     "counter_rise": round(counter_rise, 4),
@@ -249,7 +251,8 @@ def main() -> None:
         "consumption_actual_rebase_held": seasonal_variant(cw, True, equal_base),
     }
     # Own file: grid_energy.json is a frozen, hash-pinned quoted result.
-    (out / "seasonal_energy.json").write_text(json.dumps(seasonal, indent=1))
+    (out / "seasonal_energy.json").write_text(json.dumps(
+        {**seasonal, "provenance": release_pins()}, indent=1))
     seas_macros = {
         "SeasShareAprSepPct": f"{100*cw['apr_sep']:.1f}",
         "SeasShareOctDecPct": f"{100*cw['oct_dec']:.1f}",
@@ -305,7 +308,8 @@ def main() -> None:
     ref, ref_macros, table_cells = referee_checks(
         sim, w, dec, energy_raw, paper_rebase, counter_rise, realised_rise,
         ebss, ctr, (col_mt, col_pen, col_dis))
-    (out / "energy_referee_checks.json").write_text(json.dumps(ref, indent=1))
+    (out / "energy_referee_checks.json").write_text(json.dumps(
+        {**ref, "provenance": release_pins()}, indent=1))
     # The table's cells must agree with the pinned grid where they overlap.
     for c in cells:
         t = next(x for x in table_cells if x["rebase_label"] == c["rebase_label"]

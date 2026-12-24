@@ -1,9 +1,11 @@
 """Ranking-endogeneity robustness: re-rank deciles on HBAI income net of
-the model's three native 2023 support instruments (Energy Price
-Guarantee, cost-of-living payments, energy-bills rebate) and recompute
+the model's two native 2023 support instruments that count as HBAI
+income (cost-of-living payments and the energy-bills rebate; the Energy
+Price Guarantee is not an HBAI component, so it does not enter the
+ranking) and recompute
 the bottom- and top-decile full-stack cushioning rates.  The netting is
 approximate: household equivalised income is scaled by the ratio of
-net income excluding the three instruments to net income, a declared
+net income excluding the two instruments to net income, a declared
 approximation.
 
 Run:  python rank_robustness.py   (certified Microcosm UK via policyengine.py)
@@ -40,9 +42,8 @@ def main() -> None:
 
     w = np.asarray(sim.calculate("household_weight", yr))
     equiv = np.asarray(sim.calculate("equiv_hbai_household_net_income", yr))
-    net = np.asarray(sim.calculate("household_net_income", yr))
-    native = hh("epg_subsidy") + hh("cost_of_living_support_payment") \
-        + hh("energy_bills_rebate")
+    net = np.asarray(sim.calculate("hbai_household_net_income", yr))
+    native = hh("cost_of_living_support_payment") + hh("energy_bills_rebate")
     scale = np.divide(net - native, net, out=np.ones_like(net), where=net > 0)
     equiv_net = equiv * scale
 

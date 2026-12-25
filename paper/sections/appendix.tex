@@ -226,8 +226,9 @@ counterfactual mean of \pounds\SsSeasCwActualCounterCap, a shock of
 \pounds\SsSeasCwActualCounterAggBn\ billion, and rates of
 \SsSeasCwActualEpgRatePct\ (Guarantee),
 \SsSeasCwActualEbssRatePct\ (energy-specific) and
-\SsSeasCwActualFullRatePct\ per cent (full stack). Holding the October
-cap through March with the same weights gives
+\SsSeasCwActualFullRatePct\ per cent (full stack).
+
+Holding the October cap through March with the same weights gives
 \pounds\SsSeasCwHeldCounterCap, \pounds\SsSeasCwHeldCounterAggBn\
 billion and \SsSeasCwHeldEpgRatePct, \SsSeasCwHeldEbssRatePct\ and
 \SsSeasCwHeldFullRatePct\ per cent. Weighting the half-years equally
@@ -326,14 +327,18 @@ exact expectation over the independent job losses, computed from all
 \EThreeDispExactEffRecords\ effective; the largest record carries
 \EThreeDispExactMaxShare\ per cent of the loss). It has no Monte Carlo
 error; its standard error of \EThreeDispSamplingSe\ points is survey
-sampling error, clustered on the source survey household. Benefit units newly entitled to Universal Credit claim with an assumed
+sampling error, clustered on the source survey household.
+
+Benefit units newly entitled to Universal Credit claim with an assumed
 probability of 0.8, mixed exactly in the expectation. That lies between
 DWP's estimates of take-up by caseload (72 per cent) and by expenditure
 (87 per cent) for all entitled families \citep{dwptakeup2026}; none
 exists for the newly entitled. Others keep their baseline flags, and
 baseline poverty lines are frozen. The wage-cut rate mixes the same
 two take-up passes exactly; only \numword{\EThreeWageRedrawnUnits} benefit
-units are re-drawn. Displaced workers receive an approximation of
+units are re-drawn.
+
+Displaced workers receive an approximation of
 contribution-based New Style Jobseeker's Allowance:
 \EThreeDispJsaWeeks\ weeks at the model's rates for those aged 18 to
 state pension age with baseline earnings of at least 50 times the
@@ -417,11 +422,19 @@ and \EThreeSensTakeupHigh\ in place of 0.8 gives displacement rates of
 \EThreeSensTakeupLowRatePct\ and \EThreeSensTakeupHighRatePct\ per
 cent; 13 weeks of the New Style allowance gives
 \EThreeSensJsaThirteenRatePct\ and none \EThreeSensJsaZeroRatePct.
-Part-year spells are cushioned more: two approximations give
+Part-year spells are cushioned more. Two approximations, annual
+averaging and a monthly mix, give
 \EThreeSensSixMonthAnnualRatePct\ and \EThreeSensSixMonthMixRatePct\
 per cent for six months and \EThreeSensThreeMonthAnnualRatePct\ and
-\EThreeSensThreeMonthMixRatePct\ for three, because income tax then falls at marginal rates and the fixed weeks of allowance cover more
-of the loss. At the OBR's elasticity of 0.4 the gross loss is
+\EThreeSensThreeMonthMixRatePct\ for three. On taxes and benefits
+alone they give \EThreeSensSixMonthAnnualTaxBenRatePct\ and
+\EThreeSensSixMonthMixTaxBenRatePct, then
+\EThreeSensThreeMonthAnnualTaxBenRatePct\ and
+\EThreeSensThreeMonthMixTaxBenRatePct; the text reports the first of
+each pair. The rates rise because income tax then falls at marginal rates and the fixed weeks of allowance cover more
+of the loss.
+
+At the OBR's elasticity of 0.4 the gross loss is
 \pounds\EThreeObrLowWageGrossM\ million and the wage-cut rate
 \EThreeObrLowWageRatePct\ per cent; the displacement rate is unchanged
 by construction. A Monte Carlo check with \EThreeBernDraws\ Bernoulli

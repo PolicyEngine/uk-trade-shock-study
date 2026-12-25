@@ -19,10 +19,11 @@ The rows are not on one clock. The energy row is the cost of one
 crisis year on the realised path, after the Guarantee; without it the
 bottom decile would have faced \MsEnergyGrossPctSpendDecOne\ per cent
 of spending and the top \MsEnergyGrossPctSpendDecTen. The food row
-averages a cumulative effect over a 39-month window; it is
-\pounds\MsTcaPostEntryAggBn\ billion over the 27 months after entry,
-and more than three times as large at its end-state rate. The tariff row has no
-entry for spending because its incidence runs through earnings, and
+averages a cumulative effect over a 39-month window; it is \pounds\MsTcaPostEntryAggBn\ billion a year if the whole effect
+is placed in the 27 months after entry,
+and more than three times as large at its end-state rate. The tariff row shows zero for spending because the
+scenario has no consumer-price side and its incidence runs through
+earnings, and
 the last column records how each shock was cushioned: the food shock
 by no instrument, the energy shock by legislated support, and the
 tariff scenario by the tax--benefit system without any decision.
@@ -100,11 +101,11 @@ shock costs \pounds\MsTcaWindowAvgGbpDecOne\ a year in the bottom
 decile and \pounds\MsTcaWindowAvgGbpDecTen\ in the top,
 \pounds\MsTcaWindowAvgAggBn\ billion in aggregate, and is regressive
 as a share of spending (\MsTcaWindowAvgPctSpendDecOne\ against
-\MsTcaWindowAvgPctSpendDecTen\ per cent), because food takes
-\MsTcaBudgetSharePctDecOne\ per cent of bottom-decile spending against
-\MsTcaBudgetSharePctDecTen\ at the top. The level is therefore the
+\MsTcaWindowAvgPctSpendDecTen\ per cent). The level is therefore the
 published estimate's; this paper adds only its distribution across
-deciles. The end-state figures are the unrescaled variant. They
+deciles.
+
+The end-state figures are the unrescaled variant. They
 overstate the burden over the estimation window, but they are the
 continuing annual rate once the price effect is complete: on that
 basis the shock is \pounds\MsTcaAggBnPerYear\ billion a year
@@ -319,8 +320,9 @@ included: \pounds\SsLagReformStatePensionBn\ billion on the state
 pension and \pounds\SsLagReformNonStatePensionBn\ billion on other
 benefits, of which \pounds\SsLagReformUcBn\ billion is Universal
 Credit and \pounds\SsLagReformDisabilityCarerBn\ billion disability
-and carer benefits. Pensioner benefit units gain
-\pounds\SsLagReformPensionerBn\ billion and working-age units
+and carer benefits. The benefits paid mainly to pensioners
+(the state pension, Pension Credit and Attendance Allowance) rise by
+\pounds\SsLagReformPensionerBn\ billion and all others by
 \pounds\SsLagReformWorkingAgeBn\ billion, and household net income
 rises by \pounds\SsLagReformNetIncomeBn\ billion once tax is taken
 into account. Income-related Employment and Support Allowance and
@@ -384,7 +386,9 @@ services and rents also did. The table scales it by that shock,
 What the comparison establishes is narrower: the one automatic
 price-side channel delivered its April 2022 step below the inflation
 of the year in which the shock landed, and the general payments
-legislated that year did not make up the difference in any decile at that rate.
+legislated that year did not
+make up the difference in any decile at 10.1 per cent, and in none but
+the bottom one at 9.0.
 
 \subsection{The discretionary response by income decile}
 
@@ -406,7 +410,6 @@ Living Payments were legislated against inflation in general:
 dividing them by the energy shock alone over-attributes them to it. Every legislated instrument is counted as
 discretionary, so the contrast with the automatic response holds by
 definition, not by measurement.
-
 Across the four price-path conventions the Guarantee's rate is
 \SsEpgRateMinPct--\SsEpgRateMaxPct\ per cent, the energy-specific rate
 \SsEnergySpecificRateMinPct--\SsEnergySpecificRateMaxPct\ and the
@@ -427,10 +430,12 @@ On the headline path and the full sample,
 \numword{\SsDecilesAboveHundred} deciles, \SsDecilesAboveHundredList,
 are returned slightly more than their counterfactual energy cost. The
 count is fragile. Without the Council Tax rebate no decile reaches
-100 per cent, and in the previous version of this
-paper, on earlier data and an earlier model release, the bottom decile
+100 per cent, and on the preceding
+data build and model release the bottom decile
 stood at 99.1 per cent and only the third was above 100. The robust statement is that support returned about
-the full cost to the bottom four deciles. A household bootstrap (\SsBootReps\ resamples clustered on
+the full cost to the bottom four deciles.
+
+A household bootstrap (\SsBootReps\ resamples clustered on
 the source survey household, as urged by \citealp{goedeme2013}) gives
 95 per cent intervals of \SsRateLo--\SsRateHi\ per cent for the aggregate rate and
 \SsCushionDecOneLo--\SsCushionDecOneHi\ for the bottom decile's,
@@ -440,14 +445,15 @@ $\SsNetHiDecTwo$, $\SsNetLoDecThree$ to $\SsNetHiDecThree$ and
 $\SsNetLoDecFour$ to $\SsNetHiDecFour$ pounds a year in deciles one
 to four. The first lies wholly below zero and the next three span it;
 from the fifth ($\SsNetLoDecFive$ to $\SsNetHiDecFive$) households
-bore a net cost. The result also depends on the
-rebase: the highest decile rate falls to 100 per cent at a factor of
+bore a net cost.
+
+The result also depends on the rebase: the highest decile rate falls to 100 per cent at a factor of
 \SsGridMaxDecileRebaseAtHundred, against the paper's \SsRebaseFactor.
-And it compares support with the energy cost alone, not with
-inflation, against which the previous subsection shows these
-households were not made whole. The intervals cover sampling over the
-survey base only, not weight calibration or imputation error, and the
-move from the previous version suggests those are not small.
+And it compares support with the energy cost alone. The same Cost of
+Living Payments are set against the uprating shortfall in the previous
+subsection, where they fall short of it in deciles two to four and are
+close to it in the bottom one. The intervals cover sampling over the
+survey base only, not weight calibration or imputation error, and the move between data builds suggests those are not small.
 
 Three external checks leave the rates in place. The modelled Energy
 Bills Support Scheme, \pounds\SsEbssBn\ billion, is within one per
@@ -489,7 +495,9 @@ bottom decile's loss against \SsGridUnityFullDTen\ per cent of the
 top decile's, and \SsGridUnityFullRatePct\ per cent overall. The
 number of deciles returned more than their cost is
 \numword{\SsGridLowDecilesAboveHundred} at a factor of \SsGridLowRebase,
-\numword{\SsDecilesAboveHundred} at the paper's and none at one. The paper's factor is computed, not
+\numword{\SsDecilesAboveHundred} at the paper's and none at one.
+
+The paper's factor is computed, not
 chosen, but it rests on the assumption that the dataset's mean bill
 maps onto the mean cap; at that factor the Guarantee's
 \pounds\SsEpgBn\ billion compares with an outturn of \pounds 24.0
@@ -507,8 +515,9 @@ from \SsEpgRateMinPct\ to \SsEpgRateMaxPct\ per cent. The flat-cash
 instruments move the other way, since a smaller counterfactual shock
 makes a fixed payment a larger share of it, so the full-stack rate
 moves by only three points, and the bottom decile's from
-\SsFullDOneMinPct\ to \SsFullDOneMaxPct\ per cent. The conclusions
-that carry across all four are the ones the paper relies on: the
+\SsFullDOneMinPct\ to \SsFullDOneMaxPct\ per cent.
+
+The conclusions that carry across all four are the ones the paper relies on: the
 Guarantee absorbed between a third and a half of the counterfactual
 shock, energy-specific support returned about two-thirds to seven-tenths, and
 the full stack between \SsFullRateMinPct\ and \SsFullRateMaxPct\ per
@@ -611,7 +620,9 @@ consumption, so the within-year response is zero by construction.
 Because the food shock built up over three upratings, annual
 indexation did pick part of it up, with the lag described above. And
 nothing was legislated against the food-price rise (general support
-such as the Household Support Fund is outside the model). The Cost of Living Payments were paid against food-price inflation
+such as the Household Support Fund is outside the model).
+
+The Cost of Living Payments were paid against food-price inflation
 as well as energy, so they cannot be counted for energy and ignored for
 food; the comparison has to be between episode-specific instruments.
 On that basis the state cushioned \SsEnergySpecificRatePct\ per cent
@@ -620,7 +631,9 @@ had the same sign and a similar gradient across deciles. The contrast
 does not depend on the energy conventions: the energy-specific rate is
 between \SsEnergySpecificRateMinPct\ and \SsEnergySpecificRateMaxPct\
 per cent on every price path, and above one half at every rebase
-factor in Table~\ref{tab:grid}. The realised energy shock was \MsTcaRevisedEnergyRatio\ to
+factor in Table~\ref{tab:grid}.
+
+The realised energy shock was \MsTcaRevisedEnergyRatio\ to
 \SsEnergyToTcaRatio\ times the size of the food shock, depending on the
 food estimate and window, and faster; the paper does not estimate why
 policymakers responded to one and not the other.
@@ -686,11 +699,15 @@ incomes, the cushioning rates are
 standard error \EThreeDispSamplingSe\ points on the latter).
 For a job lost for the whole year, displacement is cushioned less than
 a wage cut, the reverse of the EU-average ordering in
-\citet{dolls2012}. For spells of six and three months the ordering is
-the usual one: taxes and benefits offset
+\citet{dolls2012}. For spells of six and three months the
+ordering is the usual one on either of two approximations
+(Appendix~\ref{app:e3}): taxes and benefits offset
 \EThreeSensSixMonthAnnualTaxBenRatePct\ and
-\EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent, because income tax
-then falls at marginal rates. About 72 per cent of unemployed people have been out of work for less
+\EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent. Income tax then
+falls nearer the marginal rate, and the fixed weeks of the New Style
+allowance cover \EThreeSensSixMonthAnnualJsaContribOfGrossPct\ per cent
+of a six-month loss against \EThreeDispJsaContribOfGrossPct\ for a full
+year. About 72 per cent of unemployed people have been out of work for less
 than a year \citep{onsunem}, so the full-year rate is
 the lower end of the range.
 
@@ -715,6 +732,7 @@ the New Style allowance and \EThreeSensJsaThirteenRatePct\ with 13
 weeks of it; \EThreeSensTakeupLowRatePct\ and
 \EThreeSensTakeupHighRatePct\ per cent with Universal Credit take-up of \EThreeSensTakeupLow\ and
 \EThreeSensTakeupHigh\ in place of the assumed 0.8.
+
 The income-tax relief depends on how well paid the exposed workers
 are. Their mean pay, weighted by expected displacement, is
 \pounds\EThreeAsheModelMeanK\ thousand,
@@ -725,7 +743,8 @@ of them are above the higher-rate threshold against about
 does not overstate the relief. The model's pay is more unequal than
 ASHE's, though: its median is \EThreeAsheModelOverAsheMedianPct\ per
 cent of ASHE's, and \EThreeHigherRateLossSharePct\ per cent of the loss
-falls above the threshold. The Exchequer cost (including employer contributions) is
+falls above the threshold.
+The Exchequer cost (including employer contributions) is
 \pounds\EThreeWageExchequerM\ million under wage cuts and
 \pounds\EThreeDispExchequerM\ million under displacement, and poverty
 before housing costs rises by \EThreeDispPovertyPp\ points under
@@ -742,12 +761,16 @@ alone the gaps are $\EThreeUnifWageTaxBenGapPts$ and
 $\EThreeUnifDispTaxBenGapPts$; the first is income-tax relief on the
 exposed workers' higher marginal rates. Without the synthetic records
 the full-rate gaps shrink to \EThreeUnifNoSynWageGapPts\ and
-\EThreeUnifNoSynDispGapPts. Nor do they depend on the tariff schedule. The displacement rate is
+\EThreeUnifNoSynDispGapPts.
+
+Nor do the rates depend on the tariff schedule. The displacement rate is
 \EThreeEpdDispRatePct\ per cent on the schedule after the May 2025
 deal, \EThreeMeasuredDispRatePct\ on recorded export falls and
 \EThreePharmaDispRatePct\ with pharmaceuticals and petroleum at the
 baseline rate; at the OBR's elasticity of 0.4 it is unchanged by
-construction. The sample matters more. Synthetic records carry
+construction.
+
+The sample matters more. Synthetic records carry
 \EThreeSynSicLossPct\ per cent of the gross loss, and without them the
 rates are \EThreeNoSynWageRatePct\ per cent for the wage cut and
 \EThreeNoSynDispRatePct\ for displacement, two to three points lower.
@@ -759,13 +782,17 @@ largest in the ninth (\EThreeDispSharePctDecNine\ per cent), with
 the seventh, eighth and tenth at about \EThreeDispSharePctDecTen;
 net of the cushion it is
 \EThreeDispNetSharePctDecOne\ per cent in the bottom decile and
-\EThreeDispNetSharePctDecTen\ in the top. In pounds per person a year
+\EThreeDispNetSharePctDecTen\ in the top.
+
+In pounds per person a year
 the net income loss rises from \pounds\EThreeDispDecGbpOne\ in the bottom decile
 through \pounds\EThreeDispDecGbpFive\ in the fifth to
 \pounds\EThreeDispDecGbpTen\ in the top (person-weighted deciles, so
 not the cells of Table~\ref{tab:e3-decile}).
 Against the uniform benchmark the tariff pattern is lighter in the bottom three deciles and the top one and heavier in the ninth, with
-small gaps either way in between. Decile cells rest on
+small gaps either way in between.
+
+Decile cells rest on
 few effective records, so differences between adjacent deciles
 are imprecise and the pattern should be read by broad group: almost
 nothing at the bottom and most in the top four deciles. Measured

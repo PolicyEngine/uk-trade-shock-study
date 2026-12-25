@@ -494,7 +494,8 @@ def emit() -> None:
         m.append(f"\\newcommand{{\\SsLagReform{k}}}{{{v}}}")
 
     add("Bn", f"{r['lag_cost_gbp_bn']:,.1f}")
-    add("PctOfBase", f"{r['lag_cost_pct_of_base']:.1f}")
+    # from the amounts: the stored percentage is already rounded once
+    add("PctOfBase", f"{100 * r['lag_cost_gbp_bn'] / r['benefit_base_gbp_bn']:.1f}")
     add("BaseBn", f"{r['benefit_base_gbp_bn']:,.1f}")
     add("StatePensionBn", f"{r['state_pension_gbp_bn']:,.1f}")
     add("NonStatePensionBn", f"{r['non_state_pension_gbp_bn']:,.1f}")

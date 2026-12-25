@@ -322,8 +322,7 @@ def test_run_e3_writes_every_variant_and_the_macros_read_them(toy, monkeypatch, 
     names |= set(emit_e3_macros.synthetic_sic_macros(results["e3_synthetic_sic"]))
     assert all(n.isalpha() for n in names)
     old = (emit_e3_macros.RESULTS / "generated_e3.tex").read_text()
-    if "EThreePharmaGrossM" not in old:  # no clash with the names in use
-        assert not [n for n in names if f"\\{n}}}" in old]
+    assert not [n for n in names if old.count(f"\\{n}}}") > 1]  # defined once
     emit_e3_macros.check_pharma_exempt(
         central["Disp"], results["full_tariff_pharma_displacement"]
     )

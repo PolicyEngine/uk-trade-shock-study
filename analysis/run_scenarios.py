@@ -139,16 +139,27 @@ def synthetic_households(household_ids: np.ndarray) -> np.ndarray:
     return align_flag(frame["household_id"], frame[SYNTHETIC_COLUMN], household_ids)
 
 
-def align_flag(ids, flag, wanted_ids) -> np.ndarray:
+def source_households(household_ids: np.ndarray) -> np.ndarray:
+    """Survey household behind each household record, aligned on ``household_id``."""
+    from uk_trade_shock_study.microcosm import dataset_path
+
+    frame = pd.read_hdf(dataset_path(), "household")
+    source = frame["source_household_id"]
+    if source.isna().any():
+        raise ValueError("a household record has no source household")
+    return align_flag(frame["household_id"], pd.factorize(source)[0], household_ids, "int64")
+
+
+def align_flag(ids, flag, wanted_ids, dtype=bool) -> np.ndarray:
     """``flag`` (indexed by ``ids``) in the order of ``wanted_ids``."""
-    lookup = pd.Series(np.asarray(flag, dtype=bool), index=np.asarray(ids).astype("int64"))
+    lookup = pd.Series(np.asarray(flag, dtype=dtype), index=np.asarray(ids).astype("int64"))
     if not lookup.index.is_unique:
         raise ValueError("household ids are not unique")
     wanted = np.asarray(wanted_ids).astype("int64")
     missing = ~np.isin(wanted, lookup.index)
     if missing.any():
         raise ValueError(f"{int(missing.sum())} simulation households are not in the file")
-    return lookup.loc[wanted].to_numpy(dtype=bool)
+    return lookup.loc[wanted].to_numpy(dtype=dtype)
 
 
 def sic_by_synthetic(persons: pd.DataFrame, synthetic: np.ndarray, shock: np.ndarray) -> dict:
@@ -238,11 +249,13 @@ def run_e3(
     Every file written carries the model and data versions (``provenance``).
     ``pass_cache`` pickles the passes (``jsa26_<period>.pkl``,
     ``nojsa_<period>.pkl``); they are record-level, so a directory inside the
-    repository is refused. The cache is only ever WRITTEN here.
+    repository is refused. Passes already there are read back if they carry the
+    installed build's stamp (analysis/pass_cache.py).
     """
     if pass_cache is not None:
         check_outside_repo(pass_cache)
 
+    from analysis.pass_cache import load_or_build
     from tariff_pipeline.expectation import (
         drop_households_from_nodes,
         drop_households_from_passes,
@@ -269,9 +282,15 @@ def run_e3(
     def write(payload, name):
         write_json(payload, results / f"{name}.json", provenance)
 
+    hh_ids = baseline.calculate("household_id", period=period, map_to="household").values
+    cluster = source_households(hh_ids)
+
+    def cached(name, build):
+        path = pass_cache / f"{name}_{period}.pkl" if pass_cache is not None else None
+        return load_or_build(path, build)
+
     exclusion = None
     if "no_synthetic" in parts:
-        hh_ids = baseline.calculate("household_id", period=period, map_to="household").values
         hh_weight = np.asarray(
             baseline.calculate("household_weight", period=period, map_to="household").values,
             dtype=float,
@@ -319,12 +338,10 @@ def run_e3(
     if {"displacement", "variants", "no_synthetic"} & set(parts):
         central = _e3_displacement("full_tariff", None, True)
         widest = _e3_displacement(E3_WIDEST_SCHEDULE, None, True, E3_WIDEST_SCHEDULE)
-        passes = run_passes(
+        passes = cached("jsa26", lambda: run_passes(
             dataset, baseline, persons, widest, period, base_metrics,
             rank_last=~(_person_shock(persons, central) > 0),
-        )
-        if pass_cache is not None:
-            _cache_passes(passes, pass_cache / f"jsa26_{period}.pkl")
+        ))
         validation = validate_against_draw(
             dataset, baseline, persons, central, passes, period, seed=0
         )
@@ -341,14 +358,16 @@ def run_e3(
                 for schedule in E3_VARIANT_SCHEDULES
             ]
         for scenario in scenarios:
-            out = expectation_result(passes, persons, scenario, base_metrics, equiv, region)
+            out = expectation_result(
+                passes, persons, scenario, base_metrics, equiv, region, cluster
+            )
             out["validation_draw"] = validation
             write(out, scenario.name)
             _report(scenario.name, out)
         if exclusion is not None:
             out = expectation_result(
                 drop_households_from_passes(passes, synthetic), kept_persons, central,
-                base_metrics, equiv[keep], region[keep],
+                base_metrics, equiv[keep], region[keep], cluster[~synthetic],
             )
             out["validation_draw"] = validation  # of the shared passes
             out["synthetic_excluded"] = exclusion
@@ -359,16 +378,18 @@ def run_e3(
     # ---- displacement without New Style JSA: its own passes
     if "displacement" in parts:
         central = _e3_displacement("full_tariff", None, False)
-        passes = run_passes(dataset, baseline, persons, central, period, base_metrics)
-        if pass_cache is not None:
-            _cache_passes(passes, pass_cache / f"nojsa_{period}.pkl")
+        passes = cached("nojsa", lambda: run_passes(
+            dataset, baseline, persons, central, period, base_metrics
+        ))
         validation = validate_against_draw(
             dataset, baseline, persons, central, passes, period, seed=0
         )
         print(f"[expectation] validation draw: {validation}")
         for prefix, elasticity in E3_ELASTICITIES.items():
             scenario = _e3_displacement(prefix, elasticity, False)
-            out = expectation_result(passes, persons, scenario, base_metrics, equiv, region)
+            out = expectation_result(
+                passes, persons, scenario, base_metrics, equiv, region, cluster
+            )
             out["validation_draw"] = validation
             write(out, scenario.name)
             _report(scenario.name, out)
@@ -388,25 +409,19 @@ def run_e3(
             dataset, baseline, persons, scenario, period, base_metrics
         )
         if name != "full_tariff_wage_cut" or "wage_cut" in parts:
-            out, _ = summarise_wage_cut(nodes, persons, scenario, equiv, region)
+            out, _ = summarise_wage_cut(
+                nodes, persons, scenario, equiv, region, cluster
+            )
             write(out, name)
             _report(name, out)
         if name == "full_tariff_wage_cut" and exclusion is not None:
             out, _ = summarise_wage_cut(
                 drop_households_from_nodes(nodes, synthetic, hh_equiv),
-                kept_persons, scenario, equiv[keep], region[keep],
+                kept_persons, scenario, equiv[keep], region[keep], cluster[~synthetic],
             )
             out["synthetic_excluded"] = exclusion
             write(out, "full_tariff_nosyn_wage_cut")
             _report("full_tariff_nosyn_wage_cut", out)
-
-
-def _cache_passes(passes, path: Path) -> None:
-    import pickle
-
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "wb") as f:
-        pickle.dump(passes, f)
 
 
 def main() -> None:

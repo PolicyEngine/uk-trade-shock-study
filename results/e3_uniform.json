@@ -1,205 +1,397 @@
 {
   "period": 2026,
-  "gross_earnings_loss": 1007106224.6537682,
-  "employee_earnings": 1259353684305.62,
-  "uniform_shock": 0.0007997008602147096,
-  "employees": 28994251.070035655,
-  "employee_records": 72504,
+  "gross_earnings_loss": 844383264.7371463,
+  "employee_earnings": 1271131617958.8057,
+  "uniform_shock": 0.0006642768166628286,
+  "employees": 29629176.75793453,
+  "employee_records": 71815,
   "rows": {
     "tariff_wage_cut": {
       "scenario": "full_tariff_wage_cut",
       "design": "exact_takeup_expectation",
       "uc_takeup": 0.8,
-      "exposed_records": 5295,
-      "exposed_households": 5025,
-      "gross_earnings_loss": 1007106261.408845,
-      "target_gross_earnings_loss": 1007106224.6537682,
-      "net_disposable_loss": 585779186.0775732,
-      "cushioning_rate": 0.41835414144072114,
-      "tax_benefit_cushioning_rate": 0.389514755236493,
-      "cushioning_rate_sampling_se": 0.007986669929718037,
+      "exposed_records": 4765,
+      "exposed_households": 4518,
+      "gross_earnings_loss": 844383507.3538287,
+      "target_gross_earnings_loss": 844383264.7371465,
+      "net_disposable_loss": 478024114.9612409,
+      "cushioning_rate": 0.43387795853652233,
+      "tax_benefit_cushioning_rate": 0.4020503861592314,
+      "cushioning_rate_sampling_se": 0.011238035705810398,
       "share_of_gross_loss": {
-        "income_tax": 0.33802059959003705,
-        "national_insurance": 0.043719390995069676,
-        "universal_credit": 0.008258440140183806,
+        "income_tax": 0.350840100146003,
+        "national_insurance": 0.043154795765181414,
+        "universal_credit": 0.00813314997074523,
         "jsa_contrib": 0.0,
-        "pension_contributions": 0.028839386204228153
+        "pension_contributions": 0.031827572377290975
       },
       "share_of_gross_loss_all_lines": {
-        "income_tax": 0.33802059959003705,
-        "national_insurance": 0.043719390995069676,
-        "universal_credit": 0.008258440140183806,
-        "other_means_tested": 0.0,
+        "income_tax": 0.350840100146003,
+        "national_insurance": 0.043154795765181414,
+        "universal_credit": 0.00813314997074523,
+        "other_means_tested": 2.407428304738756e-07,
         "jsa_contrib": 0.0,
         "esa_contrib": 0.0,
         "child_benefit": 0.0,
-        "pension_contributions": 0.028839386204228153,
+        "pension_contributions": 0.031827572377290975,
         "student_loan_repayments": 0.0,
-        "statutory_pay": -0.000598804670553196,
-        "other": 7.702790315943187e-06,
-        "negative_income_floor": 0.00010744848766015888
+        "statutory_pay": -0.00022923435736263732,
+        "other": 0.00015186772760881548,
+        "negative_income_floor": 0.0
       },
-      "exchequer_cost": 541357851.0113771,
-      "poverty_rate_change_bhc": 3.302379834265815e-08,
+      "exchequer_cost": 464695920.9356895,
+      "poverty_rate_change_bhc": 0.00020536662097415706,
       "extra": {
-        "redrawn_benefit_units": 5,
+        "redrawn_benefit_units": 4,
         "households_with_two_redrawn_units": 0,
         "displaced_weighted_mean": 0.0,
         "n_simulation_passes": 2,
-        "effective_loss_records": 250.42122684493873
+        "effective_loss_records": 219.55370580664862
       }
     },
     "uniform_wage_cut": {
       "scenario": "uniform_wage_cut",
       "design": "exact_takeup_expectation",
       "uc_takeup": 0.8,
-      "exposed_records": 72504,
-      "exposed_households": 46029,
-      "gross_earnings_loss": 1007106324.9921867,
-      "target_gross_earnings_loss": 1007106224.6537682,
-      "net_disposable_loss": 593704981.6691166,
-      "cushioning_rate": 0.4104843084232217,
-      "tax_benefit_cushioning_rate": 0.3831741252307738,
-      "cushioning_rate_sampling_se": 0.0019130001877825933,
+      "exposed_records": 71815,
+      "exposed_households": 45154,
+      "gross_earnings_loss": 844383092.076622,
+      "target_gross_earnings_loss": 844383264.737146,
+      "net_disposable_loss": 496078367.2828331,
+      "cushioning_rate": 0.4124960910067378,
+      "tax_benefit_cushioning_rate": 0.3845797170925522,
+      "cushioning_rate_sampling_se": 0.002335548822127389,
       "share_of_gross_loss": {
-        "income_tax": 0.32457318841617167,
-        "national_insurance": 0.047546692053987476,
-        "universal_credit": 0.013196675676279614,
+        "income_tax": 0.3267391956866564,
+        "national_insurance": 0.04708699186481102,
+        "universal_credit": 0.013321533942813428,
         "jsa_contrib": 0.0,
-        "pension_contributions": 0.027310183192447872
+        "pension_contributions": 0.027693188244941123
       },
       "share_of_gross_loss_all_lines": {
-        "income_tax": 0.32457318841617167,
-        "national_insurance": 0.047546692053987476,
-        "universal_credit": 0.013196675676279614,
-        "other_means_tested": 4.761794872831505e-05,
+        "income_tax": 0.3267391956866564,
+        "national_insurance": 0.04708699186481102,
+        "universal_credit": 0.013321533942813428,
+        "other_means_tested": 5.507796972765999e-05,
         "jsa_contrib": 0.0,
         "esa_contrib": 0.0,
         "child_benefit": 0.0,
-        "pension_contributions": 0.027310183192447872,
+        "pension_contributions": 0.027693188244941123,
         "student_loan_repayments": 0.0,
-        "statutory_pay": -0.0026422375643456153,
-        "other": 0.000220444756401622,
-        "negative_income_floor": 0.00023221766609418372
+        "statutory_pay": -0.0026238803494006225,
+        "other": 0.0,
+        "negative_income_floor": 0.00022318566924452347
       },
-      "exchequer_cost": 534421122.709066,
-      "poverty_rate_change_bhc": 1.6498962124151726e-08,
+      "exchequer_cost": 449335777.07948554,
+      "poverty_rate_change_bhc": 6.150545681071592e-09,
       "extra": {
-        "redrawn_benefit_units": 4,
+        "redrawn_benefit_units": 1,
         "households_with_two_redrawn_units": 0,
         "displaced_weighted_mean": 0.0,
         "n_simulation_passes": 2,
-        "effective_loss_records": 5037.228569709662
+        "effective_loss_records": 4249.550726662816
       }
     },
     "tariff_displacement": {
       "scenario": "full_tariff_displacement",
       "design": "exact_expectation",
       "uc_takeup": 0.8,
-      "exposed_records": 5295,
-      "exposed_households": 5025,
-      "gross_earnings_loss": 1007063026.1903168,
-      "target_gross_earnings_loss": 1007106224.6537682,
-      "net_disposable_loss": 634665539.2255489,
-      "cushioning_rate": 0.3697856810149551,
-      "tax_benefit_cushioning_rate": 0.3409451930598176,
-      "cushioning_rate_sampling_se": 0.006290992326458387,
+      "exposed_records": 4765,
+      "exposed_households": 4518,
+      "gross_earnings_loss": 844340277.9070975,
+      "target_gross_earnings_loss": 844383264.7371465,
+      "net_disposable_loss": 530910488.14431673,
+      "cushioning_rate": 0.37121264727497383,
+      "tax_benefit_cushioning_rate": 0.3268061326293033,
+      "cushioning_rate_sampling_se": 0.008679563241590851,
       "share_of_gross_loss": {
-        "income_tax": 0.21178969291528224,
-        "national_insurance": 0.0433495083393794,
-        "universal_credit": 0.03371350297391287,
-        "jsa_contrib": 0.04871867746120198,
-        "pension_contributions": 0.028840487955137575
+        "income_tax": 0.2079551353366765,
+        "national_insurance": 0.04293536165129371,
+        "universal_credit": 0.025501075060040148,
+        "jsa_contrib": 0.049221665108586526,
+        "pension_contributions": 0.031829039689670435
       },
       "share_of_gross_loss_all_lines": {
-        "income_tax": 0.21178969291528224,
-        "national_insurance": 0.0433495083393794,
-        "universal_credit": 0.03371350297391287,
-        "other_means_tested": 0.0008939468917400733,
-        "jsa_contrib": 0.04871867746120198,
+        "income_tax": 0.2079551353366765,
+        "national_insurance": 0.04293536165129371,
+        "universal_credit": 0.025501075060040148,
+        "other_means_tested": 0.000395205294723335,
+        "jsa_contrib": 0.049221665108586526,
         "esa_contrib": 0.0,
-        "child_benefit": 0.0007372485805649571,
-        "pension_contributions": 0.028840487955137575,
+        "child_benefit": 0.000898164973227535,
+        "pension_contributions": 0.031829039689670435,
         "student_loan_repayments": 0.0,
-        "statutory_pay": -0.0005988300174313131,
-        "other": 0.00015075782389093243,
-        "negative_income_floor": 0.0021906826584098486
+        "statutory_pay": -0.0002292443900247798,
+        "other": 0.00012877139924275614,
+        "negative_income_floor": 0.012577474956000066
       },
-      "exchequer_cost": 465817990.3528253,
-      "poverty_rate_change_bhc": 0.00039588214813085737,
+      "exchequer_cost": 382986725.29053706,
+      "poverty_rate_change_bhc": 0.00027270092038605607,
       "extra": {
-        "omitted_gross_share": 4.289365152743141e-05,
-        "displaced_weighted_mean": 21117.37484601231,
+        "omitted_gross_share": 5.090914498695476e-05,
+        "displaced_weighted_mean": 17673.59655994649,
         "n_simulation_passes": 10,
-        "effective_loss_records": 250.42122684493873
+        "effective_loss_records": 219.55370580664862
       }
     },
     "uniform_displacement": {
       "scenario": "uniform_displacement",
       "design": "exact_expectation",
       "uc_takeup": 0.8,
-      "exposed_records": 72504,
-      "exposed_households": 46029,
-      "gross_earnings_loss": 1006876787.2210573,
-      "target_gross_earnings_loss": 1007106224.6537682,
-      "net_disposable_loss": 641357948.0021305,
-      "cushioning_rate": 0.3630224113396687,
-      "tax_benefit_cushioning_rate": 0.3357117823521844,
-      "cushioning_rate_sampling_se": 0.0016323737433913423,
+      "exposed_records": 71815,
+      "exposed_households": 45154,
+      "gross_earnings_loss": 844192849.1018884,
+      "target_gross_earnings_loss": 844383264.737146,
+      "net_disposable_loss": 537777406.8608458,
+      "cushioning_rate": 0.3629685356456511,
+      "tax_benefit_cushioning_rate": 0.33128120446257975,
+      "cushioning_rate_sampling_se": 0.002103322277236599,
       "share_of_gross_loss": {
-        "income_tax": 0.2071842381756351,
-        "national_insurance": 0.04244645992534775,
-        "universal_credit": 0.030269543925892435,
-        "jsa_contrib": 0.053246185031709255,
-        "pension_contributions": 0.02731062898748432
+        "income_tax": 0.2080978848209703,
+        "national_insurance": 0.04232844786265555,
+        "universal_credit": 0.02946223574114369,
+        "jsa_contrib": 0.05291001607517888,
+        "pension_contributions": 0.027693601433172794
       },
       "share_of_gross_loss_all_lines": {
-        "income_tax": 0.2071842381756351,
-        "national_insurance": 0.04244645992534775,
-        "universal_credit": 0.030269543925892435,
-        "other_means_tested": 0.00028477358638566175,
-        "jsa_contrib": 0.053246185031709255,
+        "income_tax": 0.2080978848209703,
+        "national_insurance": 0.04232844786265555,
+        "universal_credit": 0.02946223574114369,
+        "other_means_tested": 0.00026852302092353195,
+        "jsa_contrib": 0.05291001607517888,
         "esa_contrib": 0.0,
-        "child_benefit": 0.0006494571871784918,
-        "pension_contributions": 0.02731062898748432,
+        "child_benefit": 0.0007196713895541779,
+        "pension_contributions": 0.027693601433172794,
         "student_loan_repayments": 0.0,
-        "statutory_pay": -0.002642575390480812,
-        "other": 0.0001239925285166369,
-        "negative_income_floor": 0.004149707330335742
+        "statutory_pay": -0.002624295759799071,
+        "other": 0.00011872139766845678,
+        "negative_income_floor": 0.003993729749898595
       },
-      "exchequer_cost": 456419603.20540565,
-      "poverty_rate_change_bhc": 0.00029633495635186905,
+      "exchequer_cost": 382068009.9068298,
+      "poverty_rate_change_bhc": 0.00024623830329735123,
       "extra": {
-        "omitted_gross_share": 0.00022781850324649078,
-        "displaced_weighted_mean": 23186.727521988778,
+        "omitted_gross_share": 0.0002255085376625665,
+        "displaced_weighted_mean": 19681.975217101022,
         "n_simulation_passes": 14,
-        "effective_loss_records": 5037.228569709662
+        "effective_loss_records": 4249.550726662816
       }
     }
   },
   "tariff_minus_uniform": {
     "wage_cut": {
-      "cushioning_rate": 0.007869833017499439,
-      "tax_benefit_cushioning_rate": 0.006340630005719161,
+      "cushioning_rate": 0.02138186752978455,
+      "cushioning_rate_sampling_se": 0.010811308420930742,
+      "tax_benefit_cushioning_rate": 0.017470669066679212,
       "share_of_gross_loss": {
-        "income_tax": 0.013447411173865387,
-        "national_insurance": -0.0038273010589177994,
-        "universal_credit": -0.0049382355360958075,
+        "income_tax": 0.024100904459346595,
+        "national_insurance": -0.003932196099629609,
+        "universal_credit": -0.005188383972068198,
         "jsa_contrib": 0.0,
-        "pension_contributions": 0.0015292030117802814
+        "pension_contributions": 0.004134384132349851
       }
     },
     "displacement": {
-      "cushioning_rate": 0.0067632696752863986,
-      "tax_benefit_cushioning_rate": 0.005233410707633168,
+      "cushioning_rate": 0.008244111629322703,
+      "cushioning_rate_sampling_se": 0.008462700412831477,
+      "tax_benefit_cushioning_rate": -0.004475071833276445,
       "share_of_gross_loss": {
-        "income_tax": 0.00460545473964713,
-        "national_insurance": 0.0009030484140316528,
-        "universal_credit": 0.0034439590480204382,
-        "jsa_contrib": -0.004527507570507273,
-        "pension_contributions": 0.0015298589676532547
+        "income_tax": -0.00014274948429379708,
+        "national_insurance": 0.0006069137886381623,
+        "universal_credit": -0.003961160681103543,
+        "jsa_contrib": -0.0036883509665923547,
+        "pension_contributions": 0.004135438256497641
       }
     }
   },
-  "note": "Same gross earnings loss as the tariff scenario, spread over every employee: an equal proportional cut (wage cut) or an equal job-loss probability (displacement). Same New Style JSA and UC take-up conventions as the tariff runs."
+  "no_synthetic": {
+    "rows": {
+      "tariff_wage_cut": {
+        "scenario": "full_tariff_wage_cut",
+        "design": "exact_takeup_expectation",
+        "uc_takeup": 0.8,
+        "exposed_records": 2249,
+        "exposed_households": 2051,
+        "gross_earnings_loss": 781679564.4629152,
+        "target_gross_earnings_loss": 781679423.2031229,
+        "net_disposable_loss": 465083498.5918044,
+        "cushioning_rate": 0.40502026695381377,
+        "tax_benefit_cushioning_rate": 0.37247734396704896,
+        "cushioning_rate_sampling_se": 0.00888563515040695,
+        "share_of_gross_loss": {
+          "income_tax": 0.3203021538268674,
+          "national_insurance": 0.04575548657576909,
+          "universal_credit": 0.006650393604421207,
+          "jsa_contrib": 0.0,
+          "pension_contributions": 0.03254292298676479
+        },
+        "share_of_gross_loss_all_lines": {
+          "income_tax": 0.3203021538268674,
+          "national_insurance": 0.04575548657576909,
+          "universal_credit": 0.006650393604421207,
+          "other_means_tested": 4.3189541537963497e-07,
+          "jsa_contrib": 0.0,
+          "esa_contrib": 0.0,
+          "child_benefit": 0.0,
+          "pension_contributions": 0.03254292298676479,
+          "student_loan_repayments": 0.0,
+          "statutory_pay": -0.0002303302227968274,
+          "other": 0.0,
+          "negative_income_floor": 0.0
+        },
+        "exchequer_cost": 407316031.638968,
+        "poverty_rate_change_bhc": 0.00034278528378100555,
+        "extra": {
+          "redrawn_benefit_units": 2,
+          "households_with_two_redrawn_units": 0,
+          "displaced_weighted_mean": 0.0,
+          "n_simulation_passes": 2,
+          "effective_loss_records": 128.8967452614149
+        }
+      },
+      "uniform_wage_cut": {
+        "scenario": "uniform_wage_cut",
+        "design": "exact_takeup_expectation",
+        "uc_takeup": 0.8,
+        "exposed_records": 32023,
+        "exposed_households": 20802,
+        "gross_earnings_loss": 750298021.2136464,
+        "target_gross_earnings_loss": 750298825.391344,
+        "net_disposable_loss": 450887937.4695718,
+        "cushioning_rate": 0.39905487590086275,
+        "tax_benefit_cushioning_rate": 0.3698569619781235,
+        "cushioning_rate_sampling_se": 0.0029248145768389607,
+        "share_of_gross_loss": {
+          "income_tax": 0.3086076656411143,
+          "national_insurance": 0.04935210244272318,
+          "universal_credit": 0.014378857094717508,
+          "jsa_contrib": 0.0,
+          "pension_contributions": 0.02909922739192982
+        },
+        "share_of_gross_loss_all_lines": {
+          "income_tax": 0.3086076656411143,
+          "national_insurance": 0.04935210244272318,
+          "universal_credit": 0.014378857094717508,
+          "other_means_tested": 8.052176888698942e-05,
+          "jsa_contrib": 0.0,
+          "esa_contrib": 0.0,
+          "child_benefit": 0.0,
+          "pension_contributions": 0.02909922739192982,
+          "student_loan_repayments": 0.0,
+          "statutory_pay": -0.002562353769850496,
+          "other": 0.0,
+          "negative_income_floor": 9.868653080942328e-05
+        },
+        "exchequer_cost": 387813377.23519,
+        "poverty_rate_change_bhc": 0.0,
+        "extra": {
+          "redrawn_benefit_units": 0,
+          "households_with_two_redrawn_units": 0,
+          "displaced_weighted_mean": 0.0,
+          "n_simulation_passes": 2,
+          "effective_loss_records": 2180.0399935179585
+        }
+      },
+      "tariff_displacement": {
+        "scenario": "full_tariff_displacement",
+        "design": "exact_expectation",
+        "uc_takeup": 0.8,
+        "exposed_records": 2249,
+        "exposed_households": 2051,
+        "gross_earnings_loss": 781608031.1834403,
+        "target_gross_earnings_loss": 781679423.2031229,
+        "net_disposable_loss": 507784880.83467704,
+        "cushioning_rate": 0.35033308183152234,
+        "tax_benefit_cushioning_rate": 0.315707317672175,
+        "cushioning_rate_sampling_se": 0.008080063239257433,
+        "share_of_gross_loss": {
+          "income_tax": 0.18447710919847268,
+          "national_insurance": 0.04599544655161608,
+          "universal_credit": 0.03174485467902115,
+          "jsa_contrib": 0.05257018068316426,
+          "pension_contributions": 0.03254560547238863
+        },
+        "share_of_gross_loss_all_lines": {
+          "income_tax": 0.18447710919847268,
+          "national_insurance": 0.04599544655161608,
+          "universal_credit": 0.03174485467902115,
+          "other_means_tested": 0.0002055867040774459,
+          "jsa_contrib": 0.05257018068316426,
+          "esa_contrib": 0.0,
+          "child_benefit": 0.00038163709223839167,
+          "pension_contributions": 0.03254560547238863,
+          "student_loan_repayments": 0.0,
+          "statutory_pay": -0.00023034837757428172,
+          "other": 0.0005628535554426518,
+          "negative_income_floor": 0.002080158686958688
+        },
+        "exchequer_cost": 346053847.01276445,
+        "poverty_rate_change_bhc": 0.00027988995412715545,
+        "extra": {
+          "omitted_gross_share": 9.133158372010008e-05,
+          "displaced_weighted_mean": 17403.95446456218,
+          "n_simulation_passes": 10,
+          "effective_loss_records": 128.8967452614149
+        }
+      },
+      "uniform_displacement": {
+        "scenario": "uniform_displacement",
+        "design": "exact_expectation",
+        "uc_takeup": 0.8,
+        "exposed_records": 32023,
+        "exposed_households": 20802,
+        "gross_earnings_loss": 750095947.065758,
+        "target_gross_earnings_loss": 750298825.391344,
+        "net_disposable_loss": 487717944.5948702,
+        "cushioning_rate": 0.349792587864611,
+        "tax_benefit_cushioning_rate": 0.31698224967742367,
+        "cushioning_rate_sampling_se": 0.0025660320255017116,
+        "share_of_gross_loss": {
+          "income_tax": 0.1844578648895982,
+          "national_insurance": 0.04436076529257521,
+          "universal_credit": 0.03370745586391184,
+          "jsa_contrib": 0.05581407099222944,
+          "pension_contributions": 0.02909967727380413
+        },
+        "share_of_gross_loss_all_lines": {
+          "income_tax": 0.1844578648895982,
+          "national_insurance": 0.04436076529257521,
+          "universal_credit": 0.03370745586391184,
+          "other_means_tested": 0.000345855014609517,
+          "jsa_contrib": 0.05581407099222944,
+          "esa_contrib": 0.0,
+          "child_benefit": 0.0006453217577208456,
+          "pension_contributions": 0.02909967727380413,
+          "student_loan_repayments": 0.0,
+          "statutory_pay": -0.0025627372375738302,
+          "other": 0.0002136556283651975,
+          "negative_income_floor": 0.0037106609133831544
+        },
+        "exchequer_cost": 328383701.0911112,
+        "poverty_rate_change_bhc": 0.0002237501365833642,
+        "extra": {
+          "omitted_gross_share": 0.0002703966989154871,
+          "displaced_weighted_mean": 18709.074092045215,
+          "n_simulation_passes": 14,
+          "effective_loss_records": 2180.0399935179585
+        }
+      }
+    },
+    "tariff_minus_uniform": {
+      "wage_cut": {
+        "cushioning_rate": 0.005965391052951019,
+        "tax_benefit_cushioning_rate": 0.0026203819889254465
+      },
+      "displacement": {
+        "cushioning_rate": 0.0005404939669113595,
+        "tax_benefit_cushioning_rate": -0.0012749320052486413
+      }
+    }
+  },
+  "note": "Same gross earnings loss as the tariff scenario, spread over every employee: an equal proportional cut (wage cut) or an equal job-loss probability (displacement). Same New Style JSA and UC take-up conventions as the tariff runs.",
+  "provenance": {
+    "policyengine_version": "6.31.4",
+    "model_version": "3.11.1",
+    "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+    "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
+  }
 }

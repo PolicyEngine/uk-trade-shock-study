@@ -2,8 +2,8 @@
 
 WHY. The displacement margin gives every exposed employee i an independent
 job-loss probability s_i (the sector shock of their SIC division). A
-Bernoulli draw realises about 50 displaced sample records out of 5,295
-exposed ones, so one draw's gross loss ranges from a third of to three times
+Bernoulli draw realises about 50 displaced of about 5,000 exposed
+records, so one draw's gross loss ranges from a third of to three times
 its expectation and the cushioning rate moves by ten points between draws.
 The ``balanced`` assignment in shocks.py does not fix this: it still
 displaces about 50 records per draw and, by its own docstring, gives up the
@@ -81,8 +81,9 @@ households and rescaling the others needs no new simulation:
 
 PRECISION. Assignment (Monte Carlo) error is zero by construction. What
 remains is that the survey holds a finite number of exposed households;
-``sampling_se`` is a household-clustered linearisation SE of the ratio that
-treats exposed households as independent draws with fixed weights. It is a
+``sampling_se`` is a linearisation SE of the ratio, clustered on the source
+survey household, that treats those households as independent draws with fixed
+weights. It is a
 different quantity from a Monte Carlo SE and is labelled as such.
 """
 
@@ -422,14 +423,35 @@ def loss_shares_by_decile(
     return out
 
 
-def _clustered_ratio_se(numerator_h: np.ndarray, gross_h: np.ndarray) -> float:
-    """Household-clustered linearisation SE of sum(numerator) / sum(gross)."""
-    active = gross_h > 0
+def ratio_influence(numerator_h: np.ndarray, gross_h: np.ndarray) -> np.ndarray:
+    """Linearised contribution of each household to sum(numerator) / sum(gross)."""
     gross = float(gross_h.sum())
-    ratio = float(numerator_h.sum()) / gross
-    z = (numerator_h[active] - ratio * gross_h[active]) / gross
-    m = int(active.sum())
+    return (numerator_h - float(numerator_h.sum()) / gross * gross_h) / gross
+
+
+def clustered_se(influence_h: np.ndarray, active: np.ndarray, cluster) -> float:
+    """SE of a statistic from household influences summed within ``cluster``.
+
+    Several household records descend from one survey household and are not
+    independent draws, so ``cluster`` is the source household (one label per
+    household). ``None`` treats every record as its own draw.
+    """
+    z = influence_h[active]
+    if cluster is not None:
+        _, code = np.unique(np.asarray(cluster)[active], return_inverse=True)
+        z = np.bincount(code, weights=z)
+    m = z.size
     return float(np.sqrt(m / (m - 1) * np.square(z).sum()))
+
+
+def _clustered_ratio_se(numerator_h: np.ndarray, gross_h: np.ndarray, cluster=None) -> float:
+    """Clustered linearisation SE of sum(numerator) / sum(gross)."""
+    return clustered_se(ratio_influence(numerator_h, gross_h), gross_h > 0, cluster)
+
+
+def _clusters(cluster, active: np.ndarray) -> int:
+    """Independent draws behind the SE."""
+    return int(active.sum() if cluster is None else np.unique(np.asarray(cluster)[active]).size)
 
 
 def expectation_result(
@@ -439,6 +461,7 @@ def expectation_result(
     baseline_metrics: dict,
     baseline_equiv: np.ndarray,
     baseline_region: np.ndarray,
+    cluster: np.ndarray | None = None,
 ) -> dict:
     """Summarise a displacement scenario under the exact-expectation design.
 
@@ -467,19 +490,17 @@ def expectation_result(
     fo_gross = -float((w * diag["first_order"]["employment_income"]).sum())
     fo_net = -float((w * diag["first_order"]["hbai_household_net_income"]).sum())
 
-    # Household-clustered linearisation SE of the ratio (sampling, not MC).
+    # Clustered linearisation SE of the ratio (sampling, not MC).
     g_h = -w * expected["employment_income"]
     n_h = -w * expected["hbai_household_net_income"]
     active = g_h > 0
-    z = (n_h[active] - (net / gross) * g_h[active]) / gross
     m = int(active.sum())
-    sampling_se = float(np.sqrt(m / (m - 1) * np.square(z).sum()))
+    sampling_se = _clustered_ratio_se(n_h, g_h, cluster)
     component_se = {}
     for group in ("income_tax", "national_insurance", "universal_credit"):
         sign = -1.0 if group in ("income_tax", "national_insurance") else 1.0
         c_h = sign * w * expected[group]
-        zc = (c_h[active] - (components[group] / gross) * g_h[active]) / gross
-        component_se[group] = float(np.sqrt(m / (m - 1) * np.square(zc).sum()))
+        component_se[group] = _clustered_ratio_se(c_h, g_h, cluster)
 
     record_loss = (shock * earnings * weight)[exposed]
     person_w_total = float(weight.sum())
@@ -532,10 +553,11 @@ def expectation_result(
         "cushioning_rate_first_order": 1.0 - fo_net / fo_gross,
         "cushioning_rate_sampling_se": sampling_se,
         "sampling_se_note": (
-            "Household-clustered linearisation SE of the ratio over exposed "
-            "households, weights treated as fixed. Survey sampling error, "
+            "Linearisation SE of the ratio, clustered on the source survey "
+            "household, weights treated as fixed. Survey sampling error, "
             "NOT Monte Carlo error."
         ),
+        "sampling_se_clusters": _clusters(cluster, g_h > 0),
         "cushion_components_mean": components,
         "cushion_component_shares": component_shares(components),
         "cushion_component_share_of_gross_sampling_se": component_se,
@@ -705,6 +727,7 @@ def summarise_wage_cut(
     scenario: TradeShockScenario,
     baseline_equiv: np.ndarray,
     baseline_region: np.ndarray,
+    cluster: np.ndarray | None = None,
 ) -> tuple[dict, dict[str, np.ndarray]]:
     """Mix the take-up nodes and summarise: ``(result, household changes)``."""
     from tariff_pipeline.runner import gini
@@ -736,14 +759,18 @@ def summarise_wage_cut(
     gross = components["gross_loss"]
     net = -totals["hbai_household_net_income"]
     target_gross = float((shock * earnings * weight)[exposed].sum())
-    if not np.isclose(gross, target_gross, rtol=1e-6, atol=1.0):
+    # incomes are single precision, so a very small uniform cut spread over
+    # every employee misses the imposed loss by about one part in a million
+    if not np.isclose(gross, target_gross, rtol=1e-5, atol=1.0):
         raise AssertionError(
             f"simulated wage-cut loss £{gross:,.0f} differs from the imposed "
             f"£{target_gross:,.0f}"
         )
     rate = 1.0 - net / gross
     g_h = -w * expected["employment_income"]
-    sampling_se = _clustered_ratio_se(-w * expected["hbai_household_net_income"], g_h)
+    sampling_se = _clustered_ratio_se(
+        -w * expected["hbai_household_net_income"], g_h, cluster
+    )
     decile_change, region_change = _incidence_by_decile_and_region(
         expected["hbai_household_net_income"], household, w, weight,
         baseline_equiv, baseline_region,
@@ -789,10 +816,11 @@ def summarise_wage_cut(
         "cushioning_rate_mc_se": 0.0,
         "cushioning_rate_sampling_se": sampling_se,
         "sampling_se_note": (
-            "Household-clustered linearisation SE of the ratio over exposed "
-            "households, weights treated as fixed. Survey sampling error, "
+            "Linearisation SE of the ratio, clustered on the source survey "
+            "household, weights treated as fixed. Survey sampling error, "
             "NOT Monte Carlo error."
         ),
+        "sampling_se_clusters": _clusters(cluster, g_h > 0),
         "cushion_components_mean": components,
         "cushion_component_shares": component_shares(components),
         "exchequer_cost_mean": -totals["gov_balance"],
@@ -817,6 +845,7 @@ def wage_cut_expectation_result(
     baseline_region: np.ndarray,
     log=print,
     return_household_changes: bool = False,
+    cluster: np.ndarray | None = None,
 ):
     """Wage-cut margin with the claiming re-draw mixed exactly.
 
@@ -838,7 +867,7 @@ def wage_cut_expectation_result(
         dataset, baseline, persons, scenario, period, baseline_metrics, log=log
     )
     result, expected = summarise_wage_cut(
-        nodes, persons, scenario, baseline_equiv, baseline_region
+        nodes, persons, scenario, baseline_equiv, baseline_region, cluster
     )
     return (result, expected) if return_household_changes else result
 

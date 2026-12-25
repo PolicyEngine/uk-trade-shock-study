@@ -119,7 +119,9 @@ def test_monthly_state_mix_scales_every_line_but_income_tax():
     swap = annual["income_tax"] - 0.5 * out_of_work["income_tax"]
     assert mixed[NET] == pytest.approx(0.5 * out_of_work[NET] - swap)
     # and the HBAI identity still holds, so the cushion split still sums
-    row = summarise(mixed, np.ones(3), -0.5 * out_of_work["employment_income"].sum())
+    row = summarise(
+        mixed, np.ones(3), -0.5 * out_of_work["employment_income"].sum(), np.arange(3)
+    )
     assert row["gross_vs_target"] == pytest.approx(1.0)
     assert sum(row["share_of_gross_loss_all_lines"].values()) == pytest.approx(
         row["cushioning_rate"]
@@ -334,7 +336,9 @@ def test_industry_table_rows_sum_to_the_scenario():
     from analysis import e3_industry_table
 
     rows = e3_industry_table.build_rows(_result("e3_ashe"))
-    assert len(rows) == 23 and set(r["division"] for r in rows) == set(range(10, 33))
+    # every goods division but petroleum (19) and pharmaceuticals (21), exempt
+    assert set(r["division"] for r in rows) == set(range(10, 33)) - {19, 21}
+    assert len(rows) == 21
     assert sum(r["loss_share"] for r in rows) == pytest.approx(1.0)
     assert [r["gross_loss"] for r in rows] == sorted((r["gross_loss"] for r in rows), reverse=True)
     for r in rows:

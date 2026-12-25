@@ -11,7 +11,7 @@
 
 \runin{Exposure variable.} Household energy exposure is the model's
 domestic energy consumption, electricity plus gas, with a weighted
-mean of \pounds 1{,}632 at 2024--25 prices. The mean divides out of
+mean of \pounds\SsEnergyMeanRaw\ at 2024--25 prices. The mean divides out of
 every aggregate through the rebase.
 
 \runin{Instruments.} The Energy Price Guarantee enters as the
@@ -85,9 +85,11 @@ per cent.
 
 Table~\ref{tab:lcfs} compares the imputed energy spending on Microcosm
 UK with the LCFS itself \citep{lcfs}. Microcosm UK's energy share of
-spending is below the LCFS share in every decile. The realised burden,
-which rebases each source's mean bill to the 2021--22 cap, is close:
-the rebase removes the difference in level and leaves the gradient.
+spending is below the LCFS share overall and in the lower half of the
+distribution. The realised burden, which rebases each source's mean
+bill to the 2021--22 cap, is close, though lower in the bottom two deciles:
+the rebase removes the difference in level and leaves the gradient,
+which is a little flatter than the LCFS's.
 The within-decile variance share is \SsWithinPct\ per cent on
 Microcosm against \SsLcfsWithinPct\ and \SsLcfsTwentyTwoWithinPct\ per
 cent on the two LCFS years.
@@ -110,11 +112,12 @@ within-decile variance share is on the trimmed basis.
 \subsection{The model's built-in support variables and the decile ranking}\label{app:native}
 
 PolicyEngine UK contains its own Energy Price Guarantee variable,
-which reads energy consumption: it pays \pounds\SsNativeEpgBn\ billion
-in the 2023 baseline and rises by \pounds\SsNativeEpgDeltaBn\ billion
-under the shocked inputs. That confirms the variable responds, but the
-change is measured around the dataset's unrebased energy levels and is
-not comparable to the \pounds\SsEpgBn\ billion computed here. The
+which reads energy consumption: under 2023 rules it pays
+\pounds\SsNativeEpgBn\ billion with spending at its rebased 2021--22
+level and \pounds\SsNativeEpgDeltaBn\ billion more on the realised
+path. That confirms the variable responds, but it applies the 2023
+subsidy schedule and is not comparable to the \pounds\SsEpgBn\ billion
+computed here. The
 paper classifies the Guarantee as discretionary and models it on the
 price paths of Section~\ref{sec:secondstage-method}.
 
@@ -197,17 +200,12 @@ the rebase, because a price cap scales with the bill, and across
 deciles. The full stack returns \SsGridPaperFullRatePct\ per cent of
 the counterfactual shock at the paper's rebase and
 \SsGridUnityFullRatePct\ per cent with none. In every cell that
-includes a flat-cash instrument the rate peaks in the third decile and
-is lower at the top than at the bottom, but levels move: on
+includes a flat-cash instrument the rate is highest in the bottom decile and lowest in the top, but levels move: on
 the full stack \numword{\SsGridLowDecilesAboveHundred} deciles are returned
 more than their cost at a factor of \SsGridLowRebase\ (aggregate rate
 \SsGridLowFullRatePct\ per cent) and none at one (the highest is
-\SsGridUnityFullMaxDecilePct). At the paper's rebase, on the headline
-path and the full sample, only decile \SsDecilesAboveHundredList\
-does (\SsGridPaperFullMaxDecilePct\ per cent), and only as a point
-estimate; on the equal-half-year paths the bottom decile also exceeds
-100 (Table~\ref{tab:paths}), and without the synthetic records
-\numword{\SsNoSynDecilesAboveHundred} deciles do. The
+\SsGridUnityFullMaxDecilePct). At the paper's rebase, on the headline path and the full sample,
+deciles \SsDecilesAboveHundredList\ are, by about four points at most. The
 highest decile rate reaches 100 per cent at a factor of
 \SsGridMaxDecileRebaseAtHundred, or
 \SsGridNoCtrMaxDecileRebaseAtHundred\ without the Council Tax energy
@@ -328,7 +326,7 @@ exact expectation over the independent job losses, computed from all
 \EThreeDispExactEffRecords\ effective; the largest record carries
 \EThreeDispExactMaxShare\ per cent of the loss). It has no Monte Carlo
 error; its standard error of \EThreeDispSamplingSe\ points is survey
-sampling error, clustered on households. Benefit units newly entitled to Universal Credit claim with an assumed
+sampling error, clustered on the source survey household. Benefit units newly entitled to Universal Credit claim with an assumed
 probability of 0.8, mixed exactly in the expectation. That lies between
 DWP's estimates of take-up by caseload (72 per cent) and by expenditure
 (87 per cent) for all entitled families \citep{dwptakeup2026}; none
@@ -352,7 +350,7 @@ student-loan repayments are held fixed.
 \caption{Tariff scenario: cushioning by component, per cent of the gross earnings loss}
 \label{tab:e3-split}
 \small
-\begin{tabular}{lrrrrr}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
  & \multicolumn{2}{c}{Tariff pattern} & Displacement, & \multicolumn{2}{c}{Uniform benchmark} \\
 \cmidrule(lr){2-3}\cmidrule(lr){5-6}
@@ -363,6 +361,7 @@ National Insurance & \EThreeWageNiOfGrossPct & \EThreeDispNiOfGrossPct & \EThree
 Universal Credit & \EThreeWageUcOfGrossPct & \EThreeDispUcOfGrossPct & \EThreeDispNoJsaUcOfGrossPct & \EThreeUnifWageUcOfGrossPct & \EThreeUnifDispUcOfGrossPct \\
 New Style JSA & \EThreeWageJsaContribOfGrossPct & \EThreeDispJsaContribOfGrossPct & \EThreeDispNoJsaJsaContribOfGrossPct & \EThreeUnifWageJsaContribOfGrossPct & \EThreeUnifDispJsaContribOfGrossPct \\
 Pension contributions & \EThreeWagePensionOfGrossPct & \EThreeDispPensionOfGrossPct & \EThreeDispNoJsaPensionOfGrossPct & \EThreeUnifWagePensionOfGrossPct & \EThreeUnifDispPensionOfGrossPct \\
+Negative-income floor & \EThreeWageFloorOfGrossPct & \EThreeDispFloorOfGrossPct & \EThreeDispNoJsaFloorOfGrossPct & \EThreeUnifWageFloorOfGrossPct & \EThreeUnifDispFloorOfGrossPct \\
 \midrule
 Cushioning rate & \EThreeWageRatePct & \EThreeDispRatePct & \EThreeDispNoJsaRatePct & \EThreeUnifWageRatePct & \EThreeUnifDispRatePct \\
 Taxes and benefits only & \EThreeWageTaxBenRatePct & \EThreeDispTaxBenRatePct & \EThreeSensJsaZeroTaxBenRatePct & \EThreeUnifWageTaxBenRatePct & \EThreeUnifDispTaxBenRatePct \\
@@ -370,9 +369,13 @@ Taxes and benefits only & \EThreeWageTaxBenRatePct & \EThreeDispTaxBenRatePct & 
 \end{tabular}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} Rows omit small items (other benefits, Child Benefit,
-statutory pay, the floor on negative incomes), so they do not sum
+statutory pay), so they do not sum
 exactly to the rate. The pension row is employee contributions
-ceasing, which HBAI income deducts. The uniform benchmark applies the
+ceasing, which HBAI income deducts. The floor row is the loss that
+does not lower income because HBAI resets negative incomes to zero;
+most of it is on
+synthetic records. Neither row is a tax or a
+benefit, so the last row leaves both out. The uniform benchmark applies the
 same \pounds\EThreeUnifGrossM\ million loss to all
 \EThreeUnifEmployeesM\ million employees, \EThreeUnifShockPct\ per
 cent of earnings each. JSA is Jobseeker's Allowance.
@@ -384,8 +387,12 @@ in proportion to earnings gives cushioning rates of
 \EThreeUnifWageRatePct\ per cent (wage cut) and
 \EThreeUnifDispRatePct\ per cent (displacement), against the tariff
 pattern's \EThreeWageRatePct\ and \EThreeDispRatePct\ (differences of \EThreeUnifWageGapPts\ and \EThreeUnifDispGapPts\
-points; Table~\ref{tab:e3-split}). The largest component difference is
-income tax under the wage cut (\EThreeUnifWageTaxGapPts\ points).
+points on unrounded values; Table~\ref{tab:e3-split}). The largest component difference is
+income tax under the wage cut (\EThreeUnifWageTaxGapPts\ points). On
+taxes and benefits alone the differences are
+$\EThreeUnifWageTaxBenGapPts$ and $\EThreeUnifDispTaxBenGapPts$ points.
+The standard errors of the two full-rate differences, computed on the
+same households, are \EThreeUnifWageGapSe\ and \EThreeUnifDispGapSe.
 
 \runin{Exposed earnings against ASHE.} Weighted by expected
 displacement, the exposed employees' mean earnings are
@@ -401,9 +408,8 @@ against \pounds\EThreeAsheMedianK\ thousand. The share above the
 \EThreeHigherRateSharePct\ per cent in the model against about
 \EThreeAsheHigherRateSharePct\ per cent implied by ASHE
 (\EThreeAsheHigherRateLowPct--\EThreeAsheHigherRateHighPct). Modelled
-exposed earnings are therefore, if anything, below ASHE, so the
-income-tax relief is not inflated by overstated pay; the
-division-level fit is noisy, and \EThreeHigherRateLossSharePct\ per
+exposed earnings are therefore, if anything, below ASHE on average,
+though more unequal; the division-level fit is noisy, and \EThreeHigherRateLossSharePct\ per
 cent of the gross loss falls on employees above the threshold.
 
 \runin{Sensitivity.} Universal Credit take-up of \EThreeSensTakeupLow\

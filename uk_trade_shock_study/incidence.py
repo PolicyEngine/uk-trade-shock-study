@@ -593,7 +593,7 @@ def module_three(e1, e2, e3, e4):
     add("E3 US tariffs 2025", D["ust_gross_shock_m"] / 1000,
         "GBP bn/yr, gross earnings shock (tariff scenario)",
         "cost", "earnings only (no UK retaliation)", 0.0, 0.0, "cost",
-        (f"automatic stabilisers: {D['ust_displacement_cushion_pct']:.1f}% "
+        (f"cushioning rate, pensions included: {D['ust_displacement_cushion_pct']:.1f}% "
          f"(displacement) / {D['ust_wage_cut_cushion_pct']:.1f}% (wage cut)"),
         None)
 

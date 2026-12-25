@@ -382,7 +382,7 @@
    "cross_check": {
     "obr_epg_cost_bn": 27.0,
     "obr_energy_price_subsidies_bn": 47.0,
-    "note": "Order-of-magnitude context anchor only. Our six-month cushion (GBP ~15.6bn) sits below the OBR's GBP 27bn lifetime EPG costing (March 2023 EFO) because the OBR priced the EPG against the higher caps then expected for 2023, over a longer window, on wholesale-price-dependent volumes; our counterfactual holds the Oct 2022 cap (GBP 3,549) fixed. Same order of magnitude."
+    "note": "Order-of-magnitude context only. The OBR's GBP 27bn (March 2023 EFO) is a costing over a longer window on price-dependent volumes; the cushion here is six months at fixed baskets against the caps Ofgem set."
    }
   },
   "E3_us_tariffs": {
@@ -402,9 +402,9 @@
     "note": "Zero row: the UK imposed no retaliatory tariffs, so there is no consumer-price first stage. The episode's household incidence runs through earnings only."
    },
    "earnings_side_declared": {
-    "gross_shock_gbp_m_per_year": 1007.1,
-    "displacement_cushioning_pct": 37.0,
-    "wage_cut_cushioning_pct": 41.8,
+    "gross_shock_gbp_m_per_year": 844.4,
+    "displacement_cushioning_pct": 37.1,
+    "wage_cut_cushioning_pct": 43.4,
     "source": "tariff earnings scenario (results/e3_constants.json)"
    }
   },
@@ -793,14 +793,14 @@
   },
   {
    "episode": "E3 US tariffs 2025",
-   "gross_shock": 1.0071,
+   "gross_shock": 0.8443999999999999,
    "gross_shock_label": "GBP bn/yr, gross earnings shock (tariff scenario)",
    "sign": "cost",
    "channel": "earnings only (no UK retaliation)",
    "bottom_decile_pct_of_spend": 0.0,
    "top_decile_pct_of_spend": 0.0,
    "regressivity_verdict": "n/a (zero row)",
-   "cushioning": "automatic stabilisers: 37.0% (displacement) / 41.8% (wage cut)",
+   "cushioning": "cushioning rate, pensions included: 37.1% (displacement) / 43.4% (wage cut)",
    "bottom_decile_pct_of_spend_per_gbp_bn": null
   },
   {
@@ -1043,6 +1043,130 @@
      "pct": 3.24
     }
    ]
+  },
+  "tca_post_entry": {
+   "basis": "GBP 250 (CEP Brexit Analysis 18) spread over the 27 months from TCA entry, Jan 2021-Mar 2023. Puts the whole cumulative after entry; the source measures it from December 2019.",
+   "cumulative_per_household": 250.0,
+   "window_years": 2.25,
+   "all_households_gbp_per_year": 111.1,
+   "scale_on_end_state": 0.429,
+   "per_decile": [
+    {
+     "decile": 1,
+     "gbp_per_year": 83.4,
+     "pct_of_total_spend": 0.512
+    },
+    {
+     "decile": 2,
+     "gbp_per_year": 90.5,
+     "pct_of_total_spend": 0.502
+    },
+    {
+     "decile": 3,
+     "gbp_per_year": 100.6,
+     "pct_of_total_spend": 0.527
+    },
+    {
+     "decile": 4,
+     "gbp_per_year": 107.4,
+     "pct_of_total_spend": 0.475
+    },
+    {
+     "decile": 5,
+     "gbp_per_year": 103.9,
+     "pct_of_total_spend": 0.431
+    },
+    {
+     "decile": 6,
+     "gbp_per_year": 121.4,
+     "pct_of_total_spend": 0.431
+    },
+    {
+     "decile": 7,
+     "gbp_per_year": 116.0,
+     "pct_of_total_spend": 0.39
+    },
+    {
+     "decile": 8,
+     "gbp_per_year": 120.8,
+     "pct_of_total_spend": 0.37
+    },
+    {
+     "decile": 9,
+     "gbp_per_year": 130.5,
+     "pct_of_total_spend": 0.355
+    },
+    {
+     "decile": 10,
+     "gbp_per_year": 135.3,
+     "pct_of_total_spend": 0.284
+    }
+   ],
+   "aggregate_gbp_bn_per_year": 3.16,
+   "realised_energy_to_tca_ratio": 10.0
+  },
+  "tca_revised": {
+   "basis": "$536.54 per household converted to pounds, food market only, over the authors' three years (2020-2023), which include the pre-entry year (Bakker et al., 3 March 2026 working paper).",
+   "cumulative_per_household": 413.0,
+   "window_years": 3.0,
+   "all_households_gbp_per_year": 137.7,
+   "scale_on_end_state": 0.532,
+   "per_decile": [
+    {
+     "decile": 1,
+     "gbp_per_year": 103.4,
+     "pct_of_total_spend": 0.635
+    },
+    {
+     "decile": 2,
+     "gbp_per_year": 112.2,
+     "pct_of_total_spend": 0.623
+    },
+    {
+     "decile": 3,
+     "gbp_per_year": 124.8,
+     "pct_of_total_spend": 0.654
+    },
+    {
+     "decile": 4,
+     "gbp_per_year": 133.2,
+     "pct_of_total_spend": 0.589
+    },
+    {
+     "decile": 5,
+     "gbp_per_year": 128.8,
+     "pct_of_total_spend": 0.535
+    },
+    {
+     "decile": 6,
+     "gbp_per_year": 150.5,
+     "pct_of_total_spend": 0.534
+    },
+    {
+     "decile": 7,
+     "gbp_per_year": 143.9,
+     "pct_of_total_spend": 0.484
+    },
+    {
+     "decile": 8,
+     "gbp_per_year": 149.8,
+     "pct_of_total_spend": 0.459
+    },
+    {
+     "decile": 9,
+     "gbp_per_year": 161.8,
+     "pct_of_total_spend": 0.44
+    },
+    {
+     "decile": 10,
+     "gbp_per_year": 167.7,
+     "pct_of_total_spend": 0.352
+    }
+   ],
+   "aggregate_gbp_bn_per_year": 3.92,
+   "realised_energy_to_tca_ratio": 8.1,
+   "cumulative_per_household_usd": 536.54,
+   "usd_per_gbp": 1.299
   }
  }
 }

@@ -72,6 +72,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tariff_pipeline.runner import tax_benefit_rate
+
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 
@@ -103,7 +105,9 @@ def _split(result: dict, key: str) -> dict:
     if missing:
         raise KeyError(f"split lines out of step with the result file: {missing}")
     total = sum(shares["share_of_cushion"].values())
-    if abs(total - 1.0) > 1e-6:
+    # a wage cut takes small differences of single-precision incomes, so its
+    # lines miss the total by about 1e-6; shares print to 1e-3
+    if abs(total - 1.0) > 1e-5:
         raise AssertionError(f"{key}: split shares sum to {total}, not 1")
     m = {}
     for line, stem in SPLIT_LINES.items():
@@ -240,6 +244,18 @@ def uniform_macros(unif: dict) -> dict:
         m[f"EThreeUnif{key}ExchequerM"] = f"{row['exchequer_cost'] / 1e6:,.0f}"
         m[f"EThreeUnif{key}GapPts"] = f"{100 * gap['cushioning_rate']:+.1f}"
         m[f"EThreeUnif{key}TaxBenGapPts"] = f"{100 * gap['tax_benefit_cushioning_rate']:+.1f}"
+        m[f"EThreeUnif{key}FloorOfGrossPct"] = (
+            f"{100 * row['share_of_gross_loss_all_lines']['negative_income_floor']:.1f}"
+        )
+        m[f"EThreeUnif{key}GapSe"] = f"{100 * gap['cushioning_rate_sampling_se']:.1f}"
+        nosyn = unif["no_synthetic"]
+        m[f"EThreeUnifNoSyn{key}TaxBenRatePct"] = (
+            f"{100 * nosyn['rows'][f'uniform_{margin}']['tax_benefit_cushioning_rate']:.1f}"
+        )
+        for field, tag in (("cushioning_rate", ""), ("tax_benefit_cushioning_rate", "TaxBen")):
+            m[f"EThreeUnifNoSyn{key}{tag}GapPts"] = (
+                f"{100 * nosyn['tariff_minus_uniform'][margin][field]:+.1f}"
+            )
         for line, stem in _LINES:
             m[f"EThreeUnif{key}{stem}OfGrossPct"] = f"{100 * row['share_of_gross_loss'][line]:.1f}"
             m[f"EThreeUnif{key}{stem}GapPts"] = f"{100 * gap['share_of_gross_loss'][line]:+.1f}"
@@ -280,9 +296,10 @@ VARIANTS = {
 
 
 def _tax_benefit_rate(result: dict) -> float:
-    """Cushioning rate net of employee pension contributions ceasing."""
-    lines = result["cushion_component_shares"]["share_of_gross_loss"]
-    return result["cushioning_rate"] - lines["pension_contributions"]
+    """Taxes and benefits only, from a run_scenarios result."""
+    return tax_benefit_rate(
+        result["cushioning_rate"], result["cushion_component_shares"]["share_of_gross_loss"]
+    )
 
 
 def variant_macros(stem: str, disp: dict, wage: dict, central: dict) -> dict:
@@ -345,10 +362,13 @@ def synthetic_sic_macros(sic: dict) -> dict:
 
 def industry_macros(industry: dict) -> dict:
     rows = industry["rows"]
+    by_division = {row["division"]: row["loss_share"] for row in rows}
     return {
         "EThreeIndDivisions": f"{len(rows)}",
         "EThreeIndRowsShown": f"{industry['top_rows_shown']}",
         "EThreeIndTopLossSharePct": f"{100 * rows[0]['loss_share']:.0f}",
+        "EThreeIndMachineryLossSharePct": f"{100 * by_division[28]:.0f}",
+        "EThreeIndVehiclesLossSharePct": f"{100 * by_division[29]:.0f}",
         "EThreeIndTopThreeLossSharePct": f"{100 * industry['top3_loss_share']:.0f}",
         "EThreeIndTopFiveLossSharePct": f"{100 * industry['top5_loss_share']:.0f}",
         "EThreeIndEmployeesM": f"{industry['total']['employees'] / 1e6:.2f}",
@@ -441,12 +461,12 @@ def main() -> None:
         "EThreeDispMaxShare": f"{100 * np.mean([x['max_record_loss_share'] for x in d]):.0f}",
         "EThreeDispBelowWage": "every" if (rates < wage_rate).all() else "not every",
     }
-    # Tax-and-benefit-only rates: the cushion net of employee pension
-    # contributions ceasing (HBAI deducts them; they are neither tax nor benefit).
+    # Tax-and-benefit-only rates: net of pension contributions ceasing and of
+    # the HBAI zero floor, neither of which is a tax or a benefit.
     for res, key in ((disp, "Disp"), (wage, "Wage")):
         g = res["cushion_component_shares"]["share_of_gross_loss"]
         rate = res["cushioning_rate"] if key == "Disp" else wage_rate
-        m[f"EThree{key}TaxBenRatePct"] = f"{100 * (rate - g['pension_contributions']):.1f}"
+        m[f"EThree{key}TaxBenRatePct"] = f"{100 * tax_benefit_rate(rate, g):.1f}"
     # Decile incidence of the tariff scenario (change in household income per
     # head, GBP a year, person-weighted deciles of equivalised income).
     def _dec(res):

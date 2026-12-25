@@ -357,19 +357,19 @@
  "microcosm": {
   "variance": {
    "untrimmed": {
-    "between_pct": 7.5,
-    "within_pct": 92.5
+    "between_pct": 6.9,
+    "within_pct": 93.1
    },
    "trimmed_1_99": {
-    "between_pct": 7.5,
-    "within_pct": 92.5
+    "between_pct": 6.5,
+    "within_pct": 93.5
    },
    "log": {
-    "between_pct": 10.2,
-    "within_pct": 89.8
+    "between_pct": 7.1,
+    "within_pct": 92.9
    }
   },
-  "raw_energy_share_of_spending_pct": 4.72,
+  "raw_energy_share_of_spending_pct": 5.6,
   "burden_basis": {
    "base_cap": 1227.4554,
    "realised_cap": 2311.4455
@@ -377,74 +377,80 @@
   "by_decile": [
    {
     "decile": 1,
-    "burden_pct_of_spending": 5.63,
-    "raw_energy_share_of_spending_pct": 6.75,
-    "p10_burden_pct_spending": 2.08,
-    "p90_burden_pct_spending": 15.88
+    "burden_pct_of_spending": 5.51,
+    "raw_energy_share_of_spending_pct": 7.83,
+    "p10_burden_pct_spending": 2.26,
+    "p90_burden_pct_spending": 13.58
    },
    {
     "decile": 2,
-    "burden_pct_of_spending": 5.56,
-    "raw_energy_share_of_spending_pct": 6.67,
-    "p10_burden_pct_spending": 2.2,
-    "p90_burden_pct_spending": 14.33
+    "burden_pct_of_spending": 5.05,
+    "raw_energy_share_of_spending_pct": 7.17,
+    "p10_burden_pct_spending": 2.08,
+    "p90_burden_pct_spending": 12.24
    },
    {
     "decile": 3,
-    "burden_pct_of_spending": 5.2,
-    "raw_energy_share_of_spending_pct": 6.24,
-    "p10_burden_pct_spending": 2.15,
-    "p90_burden_pct_spending": 14.34
+    "burden_pct_of_spending": 4.68,
+    "raw_energy_share_of_spending_pct": 6.65,
+    "p10_burden_pct_spending": 2.02,
+    "p90_burden_pct_spending": 11.63
    },
    {
     "decile": 4,
-    "burden_pct_of_spending": 5.22,
-    "raw_energy_share_of_spending_pct": 6.25,
+    "burden_pct_of_spending": 4.66,
+    "raw_energy_share_of_spending_pct": 6.62,
     "p10_burden_pct_spending": 1.99,
-    "p90_burden_pct_spending": 12.99
+    "p90_burden_pct_spending": 10.59
    },
    {
     "decile": 5,
-    "burden_pct_of_spending": 4.76,
-    "raw_energy_share_of_spending_pct": 5.7,
-    "p10_burden_pct_spending": 1.86,
-    "p90_burden_pct_spending": 11.82
+    "burden_pct_of_spending": 4.15,
+    "raw_energy_share_of_spending_pct": 5.9,
+    "p10_burden_pct_spending": 1.83,
+    "p90_burden_pct_spending": 9.56
    },
    {
     "decile": 6,
-    "burden_pct_of_spending": 4.03,
-    "raw_energy_share_of_spending_pct": 4.82,
-    "p10_burden_pct_spending": 1.57,
-    "p90_burden_pct_spending": 10.79
+    "burden_pct_of_spending": 4.09,
+    "raw_energy_share_of_spending_pct": 5.81,
+    "p10_burden_pct_spending": 1.79,
+    "p90_burden_pct_spending": 8.7
    },
    {
     "decile": 7,
-    "burden_pct_of_spending": 3.82,
-    "raw_energy_share_of_spending_pct": 4.57,
-    "p10_burden_pct_spending": 1.44,
-    "p90_burden_pct_spending": 10.13
+    "burden_pct_of_spending": 3.96,
+    "raw_energy_share_of_spending_pct": 5.63,
+    "p10_burden_pct_spending": 1.58,
+    "p90_burden_pct_spending": 8.83
    },
    {
     "decile": 8,
-    "burden_pct_of_spending": 3.49,
-    "raw_energy_share_of_spending_pct": 4.18,
-    "p10_burden_pct_spending": 1.29,
-    "p90_burden_pct_spending": 9.04
+    "burden_pct_of_spending": 3.44,
+    "raw_energy_share_of_spending_pct": 4.89,
+    "p10_burden_pct_spending": 1.39,
+    "p90_burden_pct_spending": 7.43
    },
    {
     "decile": 9,
-    "burden_pct_of_spending": 3.17,
-    "raw_energy_share_of_spending_pct": 3.8,
-    "p10_burden_pct_spending": 1.21,
-    "p90_burden_pct_spending": 9.53
+    "burden_pct_of_spending": 3.46,
+    "raw_energy_share_of_spending_pct": 4.92,
+    "p10_burden_pct_spending": 1.53,
+    "p90_burden_pct_spending": 8.22
    },
    {
     "decile": 10,
-    "burden_pct_of_spending": 2.5,
-    "raw_energy_share_of_spending_pct": 2.99,
-    "p10_burden_pct_spending": 0.81,
-    "p90_burden_pct_spending": 7.83
+    "burden_pct_of_spending": 2.88,
+    "raw_energy_share_of_spending_pct": 4.1,
+    "p10_burden_pct_spending": 1.15,
+    "p90_burden_pct_spending": 7.16
    }
   ]
+ },
+ "provenance": {
+  "policyengine_version": "6.31.4",
+  "model_version": "3.11.1",
+  "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+  "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
  }
 }

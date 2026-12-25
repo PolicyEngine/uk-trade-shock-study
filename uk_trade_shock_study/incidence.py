@@ -956,6 +956,9 @@ def latex_macros(res):
                 fmt(v["per_decile"][idx]["pct_of_total_spend"], 2))
         add(f"{tag}AggBn", fmt(v["aggregate_gbp_bn_per_year"], 1))
         add(f"{tag}EnergyRatio", fmt(v["realised_energy_to_tca_ratio"], 1))
+    add("TcaEndStateEnergyRatio", fmt(
+        rp["aggregate_gbp_bn_per_year"]
+        / e1["central"]["aggregate_end_state_gbp_bn_per_year"], 1))
     add("TcaPostEntryRisePct", fmt(100 * (D["tca_window_years"] / D["tca_post_entry_years"] - 1)))
     add("TcaRevisedCumulUsd", fmt(D["tca_revised_cumul_usd"]))
     add("TcaRevisedUsdPerGbp", fmt(D["usd_per_gbp_2020_22"], 2))

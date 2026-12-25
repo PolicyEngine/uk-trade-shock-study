@@ -76,6 +76,11 @@ P = {
     # Energy Bills Support Scheme outturn, all UK (DATA: NAO, Energy bills
     # support: an update, November 2024, GBP 11,692m; GB alone 11,364m).
     "ebss_outturn_gbp_bn": 11.69,
+    # Energy Price Guarantee grants, financial year 2022-23 (DATA: DESNZ
+    # annual report and accounts 2023-24, GBP 20,253m). The NAO's GBP 23,999m
+    # is the whole scheme: this plus the GBP 3,157m provision at 31 March
+    # 2023 and GBP 589m spent in 2023-24, for prices to 30 June 2023.
+    "epg_outturn_gbp_bn": 20.253,
     # ASSUMPTION: simulated year.
     "sim_year": 2023,
     # ONS UK household count, for the weight reconciliation (DATA).
@@ -627,6 +632,50 @@ if __name__ == "__main__":
     main()
 
 
+def scaled_quantity_rates(res, factor):
+    """Cushioning rates with every household's energy use scaled by ``factor``.
+
+    The shock and the Guarantee scale with the bill; the flat payments do not.
+    """
+    d, shock = res["discretionary"], res["shock"]["counterfactual_aggregate_gbp_bn"]
+    flat = d["total_gbp_bn"] - d["epg_gbp_bn"]
+    flat_specific = d["energy_specific_gbp_bn"] - d["epg_gbp_bn"]
+    guarantee = 100 * d["epg_gbp_bn"] / shock
+    deciles = [guarantee + (x["cushioning_rate_pct"] - guarantee) / factor
+               for x in res["by_decile"] if x["decile"] != "all"]
+    return {
+        "full": guarantee + 100 * flat / (shock * factor),
+        "energy_specific": guarantee + 100 * flat_specific / (shock * factor),
+        "deciles": deciles,
+    }
+
+
+def outturn_macros(res) -> dict:
+    """The Guarantee against its 2022-23 cost, and the rates at lower quantities."""
+    from incidence import ENERGY_OBSERVED_DEMAND_FALL
+
+    epg = res["discretionary"]["epg_gbp_bn"]
+    factor = P["epg_outturn_gbp_bn"] / epg
+    matched = scaled_quantity_rates(res, factor)
+    # the other extreme: the whole gap is in prices, so the shock falls by the
+    # same amount as the Guarantee and quantities do not change
+    d, gap = res["discretionary"], epg - P["epg_outturn_gbp_bn"]
+    price_shock = res["shock"]["counterfactual_aggregate_gbp_bn"] - gap
+    demand = scaled_quantity_rates(res, 1 - ENERGY_OBSERVED_DEMAND_FALL)
+    return {
+        "EpgOutturnBn": f"{P['epg_outturn_gbp_bn']:.1f}",
+        "EpgOutturnExcessPct": f"{100 * (1 / factor - 1):.0f}",
+        "DemandFullRatePct": f"{demand['full']:.1f}",
+        "OutturnRebase": f"{factor * res['meta']['energy_rebase_factor']:.2f}",
+        "OutturnFullRatePct": f"{matched['full']:.1f}",
+        "OutturnEnergySpecificRatePct": f"{matched['energy_specific']:.1f}",
+        "OutturnPriceFullRatePct": f"{100 * (d['total_gbp_bn'] - gap) / price_shock:.1f}",
+        "OutturnPriceEnergySpecificRatePct":
+            f"{100 * (d['energy_specific_gbp_bn'] - gap) / price_shock:.1f}",
+        "OutturnDecilesAboveHundred": str(sum(r > 100 for r in matched["deciles"])),
+    }
+
+
 def emit_macros(res, path=None):
     path = path or RESULTS_DIR / "generated_secondstage.tex"
     """LaTeX macros for the manuscript, prefixed Ss."""
@@ -662,6 +711,8 @@ def emit_macros(res, path=None):
     add("EbssOutturnBn", f"{P['ebss_outturn_gbp_bn']:,.1f}")
     add("EbssExcessPct",
         f"{100 * (d['ebss_gbp_bn'] / P['ebss_outturn_gbp_bn'] - 1):.0f}")
+    for k, val in outturn_macros(res).items():
+        add(k, val)
     add("BenefitIncomeBn", f"{u['benefit_income_base_gbp_bn']:,.0f}")
     add("UpratingGapPp", f"{u['uprating_gap_pp']:.1f}")
     add("UpratingShortfallBn", f"{u['shortfall_gbp_bn']:,.1f}")

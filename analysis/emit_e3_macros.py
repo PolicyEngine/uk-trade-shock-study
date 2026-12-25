@@ -480,6 +480,11 @@ def main() -> None:
         dc = _dec(res)
         for i, n in enumerate(names, start=1):
             m[f"EThree{key}DecGbp{n}"] = f"{abs(dc[str(i)]):.1f}"
+    nosyn = json.loads((RESULTS / "full_tariff_nosyn_displacement.json").read_text())
+    for i, n in enumerate(names, start=1):
+        m[f"EThreeNoSynDispDecGbp{n}"] = (
+            f"{abs(nosyn['decile_income_change'][str(i)]):.1f}"
+        )
     m.update(_split(disp, "Disp"))
     m.update(_split(no_jsa, "DispNoJsa"))
     m.update(_split(wage, "Wage"))

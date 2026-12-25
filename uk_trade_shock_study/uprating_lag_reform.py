@@ -480,6 +480,9 @@ def robustness_macros(m, rob, words, tex) -> None:
         add(f"NoSyn{wd}NetGbp", tex(x["col_minus_lag_gbp_per_household"]))
     add("NoSynNetNegativeCount", str(nosyn["net_negative_count"]))
     add("NoSynBn", f"{nosyn['lag_cost_gbp_bn']:,.1f}")
+    add("NoSynAllGbp", tex(nosyn["all_households"]["lag_gbp_per_household"]))
+    add("NoSynAllColGbp",
+        tex(nosyn["all_households"]["col_payments_gbp_per_household"]))
 
 
 def emit() -> None:

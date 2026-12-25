@@ -47,8 +47,8 @@ Scaling
 each to its official figure moves the full-stack rate from
 \SsDiscretionaryRatePct\ to \SsColOutturnCalFullRatePct\ per cent, with
 the highest decile at \SsColOutturnCalFullMaxDecilePct. The Warm Home
-Discount and discretionary council funds are not modelled, so the
-total is an approximation with omissions on both sides, not a bound.
+Discount and discretionary council funds are not modelled, so the total is an
+approximation with errors in both directions, not a bound.
 
 \runin{Weights and shares.} Person weights gross to \SsPersonsM\
 million and household weights to \SsWeightedHouseholdsM\ million,
@@ -213,15 +213,18 @@ more than their cost at a factor of \SsGridLowRebase\ (aggregate rate
 \SsGridUnityFullMaxDecilePct).
 
 At the paper's rebase, on the headline path and the full sample,
-deciles \SsDecilesAboveHundredList\ are, by about four points at most. The
+deciles \SsDecilesAboveHundredList\ are returned more than their cost,
+by about four points at most. The
 highest decile rate reaches 100 per cent at a factor of
 \SsGridMaxDecileRebaseAtHundred, or
 \SsGridNoCtrMaxDecileRebaseAtHundred\ without the Council Tax energy
 rebate. On the energy-specific stack no decile exceeds 100 per cent in
-any cell. One external figure bears on the choice of cell: the
-Guarantee's \pounds\SsEpgBn\ billion at the paper's rebase compares
-with an outturn of \pounds 24.0 billion \citep{nao2024}, and with no
-rebase it would be about a third higher.
+any cell. One external figure bears on the choice of cell. The Guarantee's
+\pounds\SsEpgBn\ billion at the paper's rebase is above the
+\pounds\SsEpgOutturnBn\ billion paid for 2022--23
+\citep{desnzaccounts2024}, and with no rebase it would be about a third
+higher again; a factor of \SsOutturnRebase\ would match it if the
+whole gap were energy use (Section~\ref{sec:results-sensitivity}).
 
 The price path is varied separately, across the four conventions of
 Table~\ref{tab:paths}. The
@@ -331,7 +334,7 @@ DWP's estimates of take-up by caseload (72 per cent) and by expenditure
 exists for the newly entitled. Others keep their baseline flags, and
 baseline poverty lines are frozen. The wage-cut rate mixes the same
 two take-up passes exactly; only \numword{\EThreeWageRedrawnUnits} benefit
-units are re-drawn.
+units become newly entitled under the wage cut.
 
 Displaced workers receive an approximation of
 contribution-based New Style Jobseeker's Allowance:
@@ -448,8 +451,10 @@ contributions, and poverty before housing costs rises
 
 This appendix aggregates the energy incidence into first-round demand
 and welfare quantities. Every behavioural parameter is taken from the
-literature and stated, nothing is estimated, and there is no
-general-equilibrium or intertemporal response.
+literature and stated, nothing is estimated, and there is
+no general-equilibrium or intertemporal response. The flows are at
+pre-shock energy use: the Guarantee's recorded cost was about a quarter
+lower (Section~\ref{sec:results-sensitivity}).
 
 \runin{Demand.} Each flow of the energy episode, the counterfactual
 burden and the four instruments, is weighted by a marginal propensity

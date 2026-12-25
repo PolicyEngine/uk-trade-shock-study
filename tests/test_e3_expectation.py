@@ -258,9 +258,9 @@ def test_ratio_se_clusters_on_the_source_household():
 def test_pass_cache_refuses_another_build(tmp_path, monkeypatch):
     from analysis import pass_cache
 
-    monkeypatch.setattr(pass_cache, "release_pins", lambda: {"model_version": "1"})
+    monkeypatch.setattr(pass_cache.microcosm, "release_pins", lambda: {"model_version": "1"})
     pass_cache.save([1, 2], tmp_path / "p.pkl")
     assert pass_cache.load(tmp_path / "p.pkl") == [1, 2]
-    monkeypatch.setattr(pass_cache, "release_pins", lambda: {"model_version": "2"})
+    monkeypatch.setattr(pass_cache.microcosm, "release_pins", lambda: {"model_version": "2"})
     with pytest.raises(RuntimeError, match="not written by the installed"):
         pass_cache.load(tmp_path / "p.pkl")

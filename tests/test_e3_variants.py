@@ -127,6 +127,8 @@ def toy(monkeypatch):
     monkeypatch.setattr(expectation, "build_shocked_simulation", _build)
     monkeypatch.setattr(expectation, "uc_takeup_redraw_diagnostic", lambda table: {})
     monkeypatch.setattr(microcosm, "release_pins", lambda: dict(PINS))
+    # each toy household is its own survey household; the real lookup reads the data
+    monkeypatch.setattr(run_scenarios, "source_households", lambda ids: np.arange(len(ids)))
     metrics = {"poverty_line_bhc": 9e3, "poverty_line_ahc": 8e3, "gini": runner.gini(
         baseline._household("equiv_hbai_household_net_income"), weight * size)}
     return SimpleNamespace(

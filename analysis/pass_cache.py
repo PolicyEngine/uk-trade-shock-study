@@ -10,20 +10,20 @@ from __future__ import annotations
 import pickle
 from pathlib import Path
 
-from uk_trade_shock_study.microcosm import release_pins
+from uk_trade_shock_study import microcosm
 
 
 def save(passes, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "wb") as f:
-        pickle.dump({"pins": release_pins(), "passes": passes}, f)
+        pickle.dump({"pins": microcosm.release_pins(), "passes": passes}, f)
 
 
 def load(path: Path):
     with open(path, "rb") as f:
         stored = pickle.load(f)
     pins = stored.get("pins") if isinstance(stored, dict) else None
-    if pins != release_pins():
+    if pins != microcosm.release_pins():
         raise RuntimeError(
             f"{path} was not written by the installed model and data build "
             f"({pins}); delete it and rerun"

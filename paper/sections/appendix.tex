@@ -75,15 +75,40 @@ Weights are not rescaled.
 
 \runin{Synthetic records.} \SsNoSynRecordsExcluded\ records,
 \SsNoSynWeightSharePct\ per cent of household weight, are synthetic
-records built from the Survey of Personal Incomes. Excluding them and
-rescaling the remaining \SsNoSynRecordsKept\ records to the same
-totals gives a full-stack rate of \SsNoSynDiscretionaryRatePct\ per
-cent (\SsNoSynFullRateDiffPp\ points), an energy-specific rate of
-\SsNoSynEnergySpecificRatePct\ per cent and a within-decile variance
-share of \SsNoSynWithinPct\ per cent; no decile rate moves by more
-than \SsNoSynMaxDecileDiffPp\ points, and
-\numword{\SsNoSynDecilesAboveHundred} deciles have point estimates above 100
-per cent.
+(Section~\ref{sec:results-secondstage}). Table~\ref{tab:synthetic}
+excludes them and rescales the remaining \SsNoSynRecordsKept\ records to
+the same totals. The full-stack energy rate
+changes by \SsNoSynFullRateDiffPp\ points and the tariff rates fall by one to
+three. The uprating shortfall moves most. No
+decile's full-stack rate moves by more than \SsNoSynMaxDecileDiffPp\
+points, and \numword{\SsNoSynDecilesAboveHundred} deciles still have point
+estimates above 100 per cent.
+
+\begin{table}[tbp]
+\centering
+\caption{Main results with and without the synthetic records}
+\label{tab:synthetic}
+\small
+\begin{tabular}{lrr}
+\toprule
+ & All records & Without synthetic \\
+\midrule
+\multicolumn{3}{l}{\emph{Energy episode, per cent}} \\
+\quad Energy-specific cushioning rate & \SsEnergySpecificRatePct & \SsNoSynEnergySpecificRatePct \\
+\quad Full-stack cushioning rate & \SsDiscretionaryRatePct & \SsNoSynDiscretionaryRatePct \\
+\quad Within-decile share of burden variance & \SsWithinPct & \SsNoSynWithinPct \\
+\addlinespace
+\multicolumn{3}{l}{\emph{April 2022 uprating}} \\
+\quad Shortfall (\pounds bn) & \SsLagReformBn & \SsLagNoSynBn \\
+\quad Shortfall per household (\pounds) & \SsLagDecAllGbp & \SsLagNoSynAllGbp \\
+\quad Payments less shortfall, bottom decile (\pounds) & \SsLagDecOneNetGbp & \SsLagNoSynOneNetGbp \\
+\addlinespace
+\multicolumn{3}{l}{\emph{Tariff scenario, per cent of earnings offset by taxes and benefits}} \\
+\quad Year out of work & \EThreeDispTaxBenRatePct & \EThreeNoSynDispTaxBenRatePct \\
+\quad Wage cut & \EThreeWageTaxBenRatePct & \EThreeNoSynWageTaxBenRatePct \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Imputed energy spending against the LCFS}
 
@@ -104,6 +129,7 @@ cent on the two LCFS years.
 \label{tab:lcfs}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{\input{table_lcfs}}
+\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} The energy share is electricity and gas over total
 household expenditure at each source's own prices. The realised burden
@@ -121,8 +147,7 @@ which reads energy consumption: under 2023 rules it pays
 level and \pounds\SsNativeEpgDeltaBn\ billion more on the realised
 path. That confirms the variable responds, but it applies the 2023
 subsidy schedule and is not comparable to the \pounds\SsEpgBn\ billion
-computed here. The
-paper classifies the Guarantee as discretionary and models it on the
+computed here. I classify the Guarantee as discretionary and model it on the
 price paths of Section~\ref{sec:secondstage-method}.
 
 The model's cost-of-living payment variable
@@ -135,10 +160,10 @@ part of HBAI income. Re-ranking on income net of the two moves the bottom decile
 
 \subsection{Reconciliations}\label{app:recon}
 
-\runin{Energy budget shares.} \citet{rf2022} reports energy budget shares of roughly 11 per cent in the second
-decile against 6 per cent in the ninth; the shares computed here are
+\runin{Energy budget shares.} \citet{rf2022} reports energy at roughly 11 per cent of income in the second
+decile against 6 per cent in the ninth; the shares of spending computed here are
 \MsEnergyBudgetSharePctDecTwo\ and \MsEnergyBudgetSharePctDecNine\ per
-cent. The gap is definitional: this paper measures electricity and gas
+cent. The gap is definitional: I measure electricity and gas
 only, as a share of total spending, on the FYE~2022 workbook, whereas
 the comparator includes other fuels, is expressed against income and
 is not a 2022--23 figure.
@@ -163,7 +188,7 @@ Guarantee absorbed.
 \input{figures/generated_table_decile.tex}
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_energy_epg.png}
+\includegraphics[width=\textwidth]{figures/fig_energy_epg.pdf}
 \caption{Energy shock by decile on the published tables: the part households bore net of the Energy Price Guarantee and the part it absorbed (a constant \MsEnergyCushionShareFyPct\ per cent; \pounds\MsEnergyCushionGbpDecOne\ to \pounds\MsEnergyCushionGbpDecTen\ a year).}
 \label{fig:energy-epg}
 \end{figure}
@@ -199,12 +224,12 @@ order-of-magnitude check only.
 \subsection{The rebase factor and the price path}\label{sec:results-grid}
 
 Table~\ref{tab:grid} and Figure~\ref{fig:grid} vary the rebase factor
-(\SsGridLowRebase, the paper's \SsRebaseFactor, 0.800 and 1.000, no
+(\SsGridLowRebase, the central \SsRebaseFactor, 0.800 and 1.000, no
 rebase) and build the stack up one instrument at a time. The
 Guarantee's rate, \SsGridPaperEpgRatePct\ per cent, is invariant to
 the rebase, because a price cap scales with the bill, and across
 deciles. The full stack returns \SsGridPaperFullRatePct\ per cent of
-the counterfactual shock at the paper's rebase and
+the counterfactual shock at the central rebase and
 \SsGridUnityFullRatePct\ per cent with none. In every cell that
 includes a flat-cash instrument the rate is highest in the bottom decile and lowest in the top, but levels move: on
 the full stack \numword{\SsGridLowDecilesAboveHundred} deciles are returned
@@ -212,7 +237,7 @@ more than their cost at a factor of \SsGridLowRebase\ (aggregate rate
 \SsGridLowFullRatePct\ per cent) and none at one (the highest is
 \SsGridUnityFullMaxDecilePct).
 
-At the paper's rebase, on the headline path and the full sample,
+At the central rebase, on the headline path and the full sample,
 deciles \SsDecilesAboveHundredList\ are returned more than their cost,
 by about four points at most. The
 highest decile rate reaches 100 per cent at a factor of
@@ -220,7 +245,7 @@ highest decile rate reaches 100 per cent at a factor of
 \SsGridNoCtrMaxDecileRebaseAtHundred\ without the Council Tax energy
 rebate. On the energy-specific stack no decile exceeds 100 per cent in
 any cell. One external figure bears on the choice of cell. The Guarantee's
-\pounds\SsEpgBn\ billion at the paper's rebase is above the
+\pounds\SsEpgBn\ billion at the central rebase is above the
 \pounds\SsEpgOutturnBn\ billion paid for 2022--23
 \citep{desnzaccounts2024}, and with no rebase it would be about a third
 higher again; a factor of \SsOutturnRebase\ would match it if the
@@ -246,6 +271,7 @@ are scalar multiples, so they differ in level, not shape.
 \label{tab:grid}
 \footnotesize\setlength{\tabcolsep}{4pt}
 \input{table_grid}
+\par\vspace{3pt}
 \begin{minipage}{.85\textwidth}\footnotesize
 \emph{Notes.} Each cell is arithmetic on the same simulated
 households. Rate is the cushioning rate against the counterfactual
@@ -260,7 +286,7 @@ stack.
 \end{table}
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_paths.png}
+\includegraphics[width=\textwidth]{figures/fig_paths.pdf}
 \caption{Energy burden as a share of spending by decile under three paths: no policy, Energy Price Guarantee (EPG) in force (realised), and cash outlay, the realised path scaled by the observed demand response.}
 \label{fig:paths}
 \end{figure}
@@ -288,7 +314,7 @@ below-inflation uprating in other years reflected freezes and caps
 months before the energy shock.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_uprating_lag.png}
+\includegraphics[width=\textwidth]{figures/fig_uprating_lag.pdf}
 \caption{Universal Credit standard allowance, single adult 25+, against a contemporaneous-CPI counterfactual. The shaded shortfall sums to \pounds\MsUcLagCostGbp\ over 2022--23.}
 \label{fig:uprating-lag}
 \end{figure}
@@ -370,6 +396,7 @@ Cushioning rate & \EThreeWageRatePct & \EThreeDispRatePct & \EThreeDispNoJsaRate
 Taxes and benefits only & \EThreeWageTaxBenRatePct & \EThreeDispTaxBenRatePct & \EThreeSensJsaZeroTaxBenRatePct & \EThreeUnifWageTaxBenRatePct & \EThreeUnifDispTaxBenRatePct \\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} Rows omit small items (other benefits, Child Benefit,
 statutory pay), so they do not sum
@@ -460,12 +487,16 @@ lower (Section~\ref{sec:results-sensitivity}).
 burden and the four instruments, is weighted by a marginal propensity
 to consume (MPC) assigned by income decile, under three assumed
 scenarios: a gradient falling from 0.8 in the bottom decile to 0.3 in
-the top, a deliberately steep stylisation of the gradients of
-\citet{jappelli2014} and \citet{fagereng2021}; a flat 0.5; and an
+the top, a deliberately steep assumption;
+a flat 0.5; and an
 asymmetric variant after \citet{bunn2018}, who report a mean MPC of
 0.64 out of negative income shocks and 0.14 out of positive ones, here
 0.5 for losses, below their estimate, and 0.14 for gains.
-Table~\ref{tab:mpc} reports the results.
+The
+gradient is by income decile for convenience: the evidence is that MPCs
+fall with cash on hand \citep{jappelli2014} and liquid wealth
+\citep{fagereng2021}, which income only proxies. Table~\ref{tab:mpc}
+reports the results.
 
 Under the gradient the
 counterfactual shock corresponds to a first-round consumption fall of
@@ -499,6 +530,7 @@ larger in pounds at the top.
 \label{tab:mpc}
 \small
 \input{table_mpc}
+\par\vspace{3pt}
 \begin{minipage}{.85\textwidth}\footnotesize
 \emph{Notes.} MPC gradient: 0.8 (bottom decile) to 0.3 (top), linear;
 MPC flat: 0.5 everywhere. The asymmetric variant (after

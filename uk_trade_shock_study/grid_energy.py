@@ -358,7 +358,7 @@ def main() -> None:
                 " & D1 (\\%) & D10 (\\%) & Max decile (\\%) \\\\\n\\midrule\n")
         last_rb = None
         for c in table_cells:
-            rb = (f"{c['rebase']:.3f}" + (" (paper)" if c["rebase_label"] == "paper" else ""))
+            rb = (f"{c['rebase']:.3f}" + (" (central)" if c["rebase_label"] == "paper" else ""))
             show_rb = rb if rb != last_rb else ""
             last_rb = rb
             which = "all" if c["max_decile"] is None else f"D{c['max_decile']}"

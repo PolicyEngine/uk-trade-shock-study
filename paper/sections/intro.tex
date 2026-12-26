@@ -7,8 +7,7 @@ against import-price rises in the same way. Benefits are set in cash
 and re-indexed once a year to past inflation, so when the price of
 food or energy jumps, any support within the year has to be
 legislated. Between 2021 and 2026 the United Kingdom met both kinds of
-shock in quick succession: a new customs border with the EU, the 2022
-terms-of-trade deterioration, US tariffs on its exports and a trade
+shock in quick succession: a new customs border with the EU, the 2022 surge in imported energy prices, US tariffs on its exports and a trade
 agreement with India.
 
 This paper asks how the costs and gains of these four shocks were
@@ -20,14 +19,42 @@ government's projection for the UK--India agreement) and build an
 assumed earnings scenario for the tariffs. I then compute their
 incidence by income decile, first on published expenditure tables and
 then on household microdata in the PolicyEngine UK tax--benefit model,
-where each legislated instrument and a counterfactual April 2022
-uprating are scored on the same households.
+where each legislated instrument and a counterfactual April 2022 uprating, the annual
+indexation of benefit rates, are scored on the same households.
 
-The results are conditional incidence, given the shock, not causal estimates of what
-each event did. For the energy episode the levels depend on two
-conventions, the path of the price cap that the Energy Price Guarantee (the Guarantee) replaced
-and the rebasing of the microdata to 2021--22 prices; I base the headline on the caps Ofgem actually set, weighted by seasonal
-consumption, and report every rate across the alternatives.
+The paper joins two literatures. Studies of trade and households
+measure exposure through spending and earnings but stop before the
+tax--benefit system \citep{porto2006, fajgelbaumkhandelwal2016}.
+Studies of automatic stabilisers measure the system against income
+and employment shocks \citep{dolls2012, brewertasseva2021}. The
+closest work on the 2022 episode scores fiscal measures against
+inflation in six euro-area countries \citep{amores2025} and UK tax--benefit policy over
+2019--23 \citep{popova2026}, and \citet{levell2025} study the welfare
+effects of the energy shock and its relief on bank-account data.
+
+I add three things. The first is a decomposition of the energy response by
+instrument and income decile that keeps energy-specific support apart from
+general support, so that each rate has a stated denominator. The second is
+the April 2022 indexation lag by decile, set beside the payments made that
+year on the same households; \citet{cribb2023} established the lag and its
+cost. The third is a comparison across episodes, which sets a cushioned
+price shock beside an uncushioned one and an earnings shock beside both.
+
+The comparison is descriptive, and one part of it holds by construction:
+benefit rules do not read prices, so the automatic response to a price
+shock within the year is zero whatever its size. What is measured is how
+much discretion put in its place, for whom, and what the indexation lag
+withheld. The comparison cannot rank the episodes on welfare, and it does
+not explain why policy responded to one price shock and not the other.
+
+The results are conditional incidence, given the shock, not causal
+estimates of what each event did. For the energy episode the levels depend
+on two conventions. One is the price households would have paid without the
+Energy Price Guarantee (the Guarantee), the government's limit on unit
+prices from October 2022; I use the caps that the regulator, Ofgem, set,
+weighted by seasonal consumption. The other is the rescaling of energy
+spending in the microdata to 2021--22 prices. I report every rate across
+the alternatives.
 
 There are four findings. First, both adverse price shocks were
 regressive, because of the goods they fell on. On its realised path
@@ -39,67 +66,50 @@ shock \MsTcaWindowAvgPctSpendDecOne\ against
 consumer-price gains fall on clothing and footwear and are small and, on the published tables, proportional. Yet \SsWithinPct\ per cent of the variance in the energy
 burden lies within income deciles.
 
-Second, the discretionary response to the energy shock was large and
-the response to the food shock was nil. The Energy Price Guarantee
-absorbed \SsEpgRatePct\ per cent of the counterfactual energy cost;
-energy-specific instruments together returned
-\SsEnergySpecificRatePct\ per cent
+Second, the discretionary response to the energy shock was large and the
+response to the food shock was nil. The Guarantee absorbed \SsEpgRatePct\
+per cent of the cost households would have faced without it. With two flat
+payments made through energy bills and Council Tax, energy-specific support
+returned \SsEnergySpecificRatePct\ per cent
 (\SsEnergySpecificRateMinPct--\SsEnergySpecificRateMaxPct\ across
-price-path conventions), or \SsDiscretionaryRatePct\ per cent with the
-Cost of Living Payments, which were paid against inflation in general. On the full stack support was close to the full cost in the bottom
-four deciles and fell to \SsSeasCwActualFullDTen\ per cent in the top. The modelled
-Guarantee is about a third above its recorded cost; if the whole gap were
-lower energy use, the two rates would be \SsOutturnEnergySpecificRatePct\
-and \SsOutturnFullRatePct\ per cent, an upper bound. No instrument was legislated
-against the food-price rise.
+price-path conventions), and \SsDiscretionaryRatePct\ per cent with the
+Cost of Living Payments, which were paid against inflation in general. No
+instrument was legislated against the food-price rise.
+
+On the full stack, support was close to the full cost in the bottom four
+deciles and fell to \SsSeasCwActualFullDTen\ per cent in the top. These
+rates are at pre-shock energy use. The modelled Guarantee is about a third
+above its recorded cost, and depending on whether that gap reflects lower
+energy use or lower prices the full-stack rate lies between
+\SsOutturnPriceFullRatePct\ and \SsOutturnFullRatePct\ per cent
+(Section~\ref{sec:results-sensitivity}).
 
 Third, the one automatic price-side channel, indexation, arrived a
 year late. Had the April 2022 uprating matched that year's inflation,
 benefit income would have been \pounds\SsLagReformBn\ billion higher,
 \pounds\SsLagDecAllGbp\ a household against \pounds\SsLagDecAllColGbp\
-of Cost of Living Payments. The
-shortfall exceeded the
+of Cost of Living Payments. Half of the shortfall
+is on the state pension, so the comparison is largely one about
+pensioners. The shortfall exceeded the
 payments in the upper nine deciles; in the bottom one the two are
 close, and which is larger depends on the inflation rate used.
 
 Fourth, in the tariff scenario taxes and benefits offset
-\EThreeDispTaxBenRatePct\ per cent of the earnings lost to a year out
-of work, \EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent for three
-months and \EThreeWageTaxBenRatePct\ per cent of a wage cut. The rates
-depend little on which industries the tariff hits: the same
-loss spread over all employees in proportion to earnings is cushioned
-within about two points of the wage-cut and full-year rates. The form of
-the loss and the sample matter more: without the synthetic records,
-which carry \EThreeSynSicLossPct\ per cent of the loss, the full-year rate is
-\EThreeNoSynDispTaxBenRatePct\ per cent and the wage-cut rate
+\EThreeDispTaxBenRatePct\ per cent of the earnings lost to a year out of
+work, \EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent for three months
+and \EThreeWageTaxBenRatePct\ per cent of a wage cut. The rates depend
+little on which industries the tariff hits: the same loss spread over all
+employees is cushioned within about two points of them. The sample matters
+somewhat more. Without the dataset's synthetic records the full-year rate
+is \EThreeNoSynDispTaxBenRatePct\ per cent and the wage-cut rate
 \EThreeNoSynWageTaxBenRatePct.
 
 The loss also falls on different households from the price shocks. As
 a share of household income it is smallest in the bottom decile (\EThreeDispSharePctDecOne\ per cent) and
-largest in the upper deciles, where the price shocks fell hardest on the bottom. The same loss
+largest in the upper deciles, whereas the price shocks fell hardest on the bottom. The same loss
 spread over all employees has the same broad shape, though the tariff
 pattern is lighter in the bottom two deciles and the top one and
 heavier in the ninth.
-
-The paper joins two literatures. Studies of trade and households
-measure exposure through spending and earnings but stop before the
-tax--benefit system \citep{porto2006, fajgelbaumkhandelwal2016}.
-Studies of automatic stabilisers measure the system against income
-and employment shocks \citep{dolls2012, brewertasseva2021}. The
-closest work on the 2022 episode scores fiscal measures against
-inflation in six euro-area countries \citep{amores2025} and UK tax--benefit policy over
-2019--23 \citep{popova2026}, and \citet{levell2025} study the welfare
-effects of the energy shock and its relief on transaction data.
-
-I add three things: a decomposition of the energy response by instrument
-and decile that separates energy-specific from general support; the
-indexation lag by decile on the same households; and a comparison
-across episodes that sets a cushioned price shock beside an
-uncushioned one and an earnings shock beside both. The comparison is
-descriptive. It cannot rank the episodes on welfare, and it does not
-explain why policy responded to one price shock and not the other; it
-records that it did, and what the difference was worth to households
-at each point of the income distribution.
 
 The estimates are first-round and static, they inherit the
 uncertainty of the shocks they condition on, and the energy levels

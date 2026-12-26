@@ -1,17 +1,17 @@
 """Three referee-round additions to the energy second stage.
 
-1. fig_decomp.png  -- additive decile decomposition of the counterfactual
+1. fig_decomp.pdf  -- additive decile decomposition of the counterfactual
    shock into the part households bore (realised burden) and what each
    discretionary instrument returned (EPG, EBSS, Council Tax energy
    rebate, cost-of-living payments),
    in pounds a year, with bootstrap intervals on the borne component.
-2. fig_paths.png   -- three shock paths by decile as a share of spending:
+2. fig_paths.pdf   -- three shock paths by decile as a share of spending:
    gross counterfactual, realised, and cash-outlay (the gross
    counterfactual scaled by the observed demand response -- the same
    convention as the first pass).
 3. Household-bootstrap (sampling) intervals on the headline second-stage
    quantities, emitted as macros.  These are SAMPLING intervals over the
-   53,508-record base only: imputation (donor-model) uncertainty is not
+   survey base only: imputation (donor-model) uncertainty is not
    captured and is flagged in the manuscript.
 
 Run:  python fig_extra.py   (certified Microcosm UK via policyengine.py)
@@ -196,7 +196,7 @@ def main() -> None:
     ax.set_ylabel("£ per household per year")
     ax.legend(fontsize=8, ncol=2, loc="upper center",
               bbox_to_anchor=(0.5, -0.14), frameon=False)
-    save(fig, "fig_decomp.png")
+    save(fig, "fig_decomp.pdf")
 
     # 2. Paths.
     fig, ax = plt.subplots(figsize=(WIDTH, 4.2))
@@ -212,7 +212,7 @@ def main() -> None:
     ax.set_ylabel("% of household expenditure")
     ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.18),
               ncol=2, frameon=False)
-    save(fig, "fig_paths.png")
+    save(fig, "fig_paths.pdf")
 
     import shutil
     shutil.copy(str(RESULTS_DIR / "generated_extra.tex"), str(PAPER_DIR / "generated_extra.tex"))

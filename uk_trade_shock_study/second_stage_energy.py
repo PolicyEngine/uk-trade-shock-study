@@ -654,6 +654,11 @@ def outturn_macros(res) -> dict:
     """The Guarantee against its 2022-23 cost, and the rates at lower quantities."""
     from incidence import ENERGY_OBSERVED_DEMAND_FALL
 
+    # rebased mean bill against mean energy spending in the 2021-22 LCFS,
+    # rounded up to a whole per cent
+    lcfs = json.loads((RESULTS_DIR / "lcfs_validation.json").read_text())["lcfs"]
+    recorded = lcfs["2021-22"]["energy_mean_gbp_week"] * 365 / 7
+    bill_gap = abs(lcfs["2021-22"]["burden_basis"]["base_cap"] / recorded - 1)
     epg = res["discretionary"]["epg_gbp_bn"]
     factor = P["epg_outturn_gbp_bn"] / epg
     matched = scaled_quantity_rates(res, factor)
@@ -662,7 +667,16 @@ def outturn_macros(res) -> dict:
     d, gap = res["discretionary"], epg - P["epg_outturn_gbp_bn"]
     price_shock = res["shock"]["counterfactual_aggregate_gbp_bn"] - gap
     demand = scaled_quantity_rates(res, 1 - ENERGY_OBSERVED_DEMAND_FALL)
+    # all consumer inflation at the September 2022 rate on mean 2021-22 spending;
+    # the measured rate already includes energy at the Guarantee price
+    all_cost = (P["ons_total_spend_yr"] * res["meta"]["weighted_households_m"] / 1e3
+                * P["cpi_sep_2022_yoy"])
+    cash = d["total_gbp_bn"] - epg
     return {
+        "AllInflationCostBn": f"{all_cost:.0f}",
+        "AllInflationFullRatePct": f"{100 * d['total_gbp_bn'] / (all_cost + epg):.0f}",
+        "AllInflationCashRatePct": f"{100 * cash / all_cost:.0f}",
+        "LcfsBillGapPct": f"{np.ceil(100 * bill_gap):.0f}",
         "EpgOutturnBn": f"{P['epg_outturn_gbp_bn']:.1f}",
         "EpgOutturnExcessPct": f"{100 * (1 / factor - 1):.0f}",
         "DemandFullRatePct": f"{demand['full']:.1f}",

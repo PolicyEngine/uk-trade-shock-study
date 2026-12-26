@@ -41,15 +41,14 @@ jp = int(np.argmin([abs(r - paper_rb) for r in rebases]))
 from matplotlib.patches import Rectangle
 ax.add_patch(Rectangle((jp - 0.5, -0.5), 1, len(stacks), fill=False,
                        edgecolor=INK, lw=1.4, ls=(0, (4, 2)), zorder=4))
-ax.annotate(f"paper ({paper_rb:.3f})", xy=(jp, -0.5), xytext=(jp, -0.62),
+ax.annotate(f"central ({paper_rb:.3f})", xy=(jp, -0.5), xytext=(jp, -0.62),
             ha="center", va="bottom", fontsize=8, color=INK,
             annotation_clip=False)
 ax.set_xticks(range(len(rebases)), [f"{r:.2f}" for r in rebases])
 ax.set_yticks(range(len(stacks)), stack_lab)
 ax.set_xlabel("Rebase factor")
 ax.set_title("")
-ax.set_ylabel("Discretionary stack")
 for spine in ax.spines.values():
     spine.set_visible(False)
-save(fig, "fig_grid.png")
+save(fig, "fig_grid.pdf")
 print("written")

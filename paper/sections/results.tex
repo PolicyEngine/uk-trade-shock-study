@@ -228,8 +228,9 @@ on \DataSyntheticRecords\ synthetic records.
 
 The synthetic records are copies of survey households whose incomes are
 imputed from HMRC's Survey of Personal Incomes, so that the high incomes
-household surveys miss are represented; calibration to official totals
-sets their weight, and their industry is imputed from survey adults.
+household surveys miss are represented; they span the whole income
+distribution, with more weight at the top than the survey records.
+Calibration to official totals sets their weight, and their industry is imputed from survey adults.
 Table~\ref{tab:synthetic} reports the main results without them.
 
 \runin{Price path.} The counterfactual and realised energy paths are
@@ -403,17 +404,19 @@ The shortfall exceeded the payments in the upper nine deciles under every
 variant tried, but the bottom one is close and depends on the variant. There payments
 less shortfall are \SsLagDecOneNetGbp\ pounds (95 per cent interval
 \SsLagDecOneNetLo\ to \SsLagDecOneNetHi) at 10.1 per cent inflation and
-\SsLagNoSynOneNetGbp\ without the synthetic records, but turn to \pounds\SsLagNineOneNetGbp\ (\SsLagNineOneNetLo\ to
+\SsLagNoSynOneNetGbp\ without the synthetic records, but turn to \SsLagNineOneNetGbp\ pounds (\SsLagNineOneNetLo\ to
 \SsLagNineOneNetHi) at 9.0 per cent. Half of the shortfall is on the
 state pension, so the comparison is largely one about pensioners; and
 the shortfall is before tax, while the payments were tax-free.
 
-The two sides line up differently by age. On benefits paid mainly to
+The two sides line up differently by type of benefit. On benefits paid mainly to
 pensioners the shortfall is \pounds\SsLagReformPensionerBn\ billion
 against \pounds\SsColModelPenBn\ billion of pensioner payments; on all
 others it is \pounds\SsLagReformWorkingAgeBn\ billion against
 \pounds\SsColModelNonPenBn\ billion of means-tested and disability
-payments, so away from pensions the two are close. Deflating the data to 2022--23 leaves the shortfall at
+payments. The split is approximate, because
+recipients of Pension Credit and Attendance Allowance also received the
+means-tested and disability payments. Deflating the data to 2022--23 leaves the shortfall at
 \pounds\SsLagReformDeflBn\ billion.
 
 The synthetic records matter for the level. Without them the shortfall
@@ -430,12 +433,14 @@ services and rents also did. The table scales it by that shock,
 \SsLagDecAllPctOfShock\ per cent on average, only to show its size. Nor can the
 two be added into one loss, because the inflation behind the shortfall
 already contains the energy prices.
+
 What the comparison establishes is narrower: the one automatic
 price-side channel delivered its April 2022 step below the inflation
 of the year in which the shock landed, and the general payments
 legislated that year did not
-make up the difference in any decile at 10.1 per cent, and in none but
-the bottom one at 9.0.
+make up the difference in any decile at
+10.1 per cent; at 9.0 they did so only in the bottom decile, and there the
+interval includes zero.
 
 \subsection{The discretionary response by income decile}
 
@@ -466,17 +471,19 @@ Every legislated instrument is counted as discretionary, so the contrast with th
 A wider denominator gives a lower rate. Inflation at 10.1 per cent on mean 2021--22 spending cost households roughly
 \pounds\SsAllInflationCostBn\ billion after the Guarantee. Against that
 total with the Guarantee added back, the full stack is about
-\SsAllInflationFullRatePct\ per cent; the cash payments alone are about
-\SsAllInflationCashRatePct\ per cent of the cost after the Guarantee,
-nearer the third of welfare losses that \citet{amores2025} find for the
-euro area.
+\SsAllInflationFullRatePct\ per cent, and the cash payments alone are about
+\SsAllInflationCashRatePct\ per cent of the cost after the Guarantee. Both
+are nearer than the energy-only rate to the third of welfare losses that
+\citet{amores2025} find fiscal measures offset in the euro area.
 
 On either attribution the rate is highest in the bottom decile and
 lowest in the top. On the full stack it is close to the full cost in the bottom four
 deciles and falls above them, from \SsGridPaperFullDOne\ per cent in the bottom decile through
 \SsCushionPctOneDpDecFive\ in the fifth to \SsSeasCwActualFullDTen\ in
 the top; on the energy-specific stack it is roughly flat across the
-lower half and falls above it. Flat payments are worth
+lower half and falls above it.
+
+Flat payments are worth
 more against a small bill, and the Cost of Living Payments concentrate
 in the lower deciles, so adding the flat-cash instruments turns the
 Guarantee's constant rate into one that declines with income.
@@ -531,7 +538,7 @@ disability payments differ from their official figures by
 scaling each to its figure gives \SsColOutturnCalFullRatePct\ per
 cent.
 
-Third, the modelled rebate for England,
+The modelled rebate for England,
 \pounds\SsCtrEnglandBn\ billion, compares with
 \pounds\SsCtrOutturnEnglandBn\ billion paid by September 2022
 \citep{dluhcctr}. Without the rebate the energy-specific and
@@ -671,6 +678,7 @@ Microcosm UK's, which are lower in the bottom two deciles (Appendix
 Table~\ref{tab:lcfs}). This checks the gradient, not the level, which
 the rebase removes: Microcosm UK's energy share is below the LCFS's
 overall and in the lower half of the distribution.
+
 Because the LCFS is the donor survey, the check is not independent. The
 LCFS's diary timing inflates within-decile spread too; \citet{levell2025} use transaction data for this reason.
 Excluding the synthetic records leaves the share at
@@ -702,8 +710,8 @@ The burden is \SsTcaSsPctSpendDecOne\ per cent of
 bottom-decile spending against \SsTcaSsPctSpendDecTen\ at the top
 (\MsTcaWindowAvgPctSpendDecOne\ and \MsTcaWindowAvgPctSpendDecTen\ on
 the published tables), and larger in pounds
-at the top, \pounds\SsTcaSsGbpDecOne\ against
-\pounds\SsTcaSsGbpDecTen\ a year. \SsTcaSsWithinPct\ per cent of its
+at the top, \pounds\SsTcaSsGbpDecTen\ a year against
+\pounds\SsTcaSsGbpDecOne. \SsTcaSsWithinPct\ per cent of its
 variance lies within deciles; within the bottom decile the burden runs
 from \SsTcaSsPTenDecOne\ per cent of spending at the tenth percentile
 to \SsTcaSsPNinetyDecOne\ at the ninetieth.
@@ -725,6 +733,7 @@ does not depend on the energy conventions: the energy-specific rate is
 between \SsEnergySpecificRateMinPct\ and \SsEnergySpecificRateMaxPct\
 per cent on every price path, and above one half at every rebase
 factor in Table~\ref{tab:grid}.
+
 The realised energy shock was \MsTcaRevisedEnergyRatio\ to
 \SsEnergyToTcaRatio\ times the size of the food shock on window-average paths,
 depending on the food estimate and window
@@ -764,7 +773,9 @@ shock of \EThreeIndMeanShockPct\ per cent; machinery carries
 \EThreeIndMachineryLossSharePct\ per cent of the
 \pounds\MsUSTariffGrossShockMillions\ million loss, motor vehicles
 \EThreeIndVehiclesLossSharePct\ and the three largest divisions
-\EThreeIndTopThreeLossSharePct\ per cent. The loss
+\EThreeIndTopThreeLossSharePct\ per cent.
+
+The loss
 is delivered either as a proportional wage cut to every employee in a
 division or as displacement, each employee losing the job for a year
 with probability equal to the shock; the displacement result is an
@@ -806,7 +817,9 @@ EU-average ordering: taxes and benefits offset
 \EThreeSensSixMonthAnnualTaxBenRatePct\ and
 \EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent, and a second way of
 approximating a part-year spell gives the same ordering
-(Appendix~\ref{app:e3}). Income tax then
+(Appendix~\ref{app:e3}).
+
+Income tax then
 falls nearer the marginal rate, and the fixed weeks of the New Style
 allowance cover \EThreeSensSixMonthAnnualJsaContribOfGrossPct\ per cent
 of a six-month loss against \EThreeDispJsaContribOfGrossPct\ for a full
@@ -857,11 +870,13 @@ per cent as displacement. The tariff pattern's rates are higher by
 \EThreeUnifWageGapPts\ and \EThreeUnifDispGapPts\ points (standard errors
 \EThreeUnifWageGapSe\ and \EThreeUnifDispGapSe), so the wage-cut gap is
 about twice its standard error and the displacement gap about equal to its
-own. On taxes and benefits
+own.
+
+On taxes and benefits
 alone the gaps are $\EThreeUnifWageTaxBenGapPts$ and
 $\EThreeUnifDispTaxBenGapPts$; the first is income-tax relief on the
 exposed workers' higher marginal rates. Without the synthetic records
-the full-rate gaps shrink to \EThreeUnifNoSynWageGapPts\ and
+the gaps on the HBAI concept shrink to \EThreeUnifNoSynWageGapPts\ and
 \EThreeUnifNoSynDispGapPts.
 
 Nor do the rates depend on the tariff schedule. The displacement rate is

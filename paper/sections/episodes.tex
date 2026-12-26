@@ -10,39 +10,45 @@ acts. Figure~\ref{fig:episode-map} places them by channel and sign, and
 Table~\ref{tab:first-stages} lists each with its source and status.
 
 \begin{figure}[!htb]\centering
-\includegraphics[width=0.9\textwidth]{figures/fig_episode_map.png}
+\includegraphics[width=0.9\textwidth]{figures/fig_episode_map.pdf}
 \caption{The four episodes by channel and sign. Bubble area is log-scaled in shock size (energy: the counterfactual shock). Positions are classifications, not measurements.}
 \label{fig:episode-map}
 \end{figure}
 
 \subsubsection{Episode 1: the TCA border (2021--23)}
 
-The TCA took effect in January 2021,
-replacing single-market membership with a border that is tariff-free
+The TCA applied from January 2021, replacing single-market membership with a border that is tariff-free
 but carries non-tariff barriers. The price evidence is
 quasi-experimental: exploiting cross-product variation in EU import
 intensity, \citet{bakker2023} attribute roughly 8 percentage points of
 the 25 per cent food-price rise between December 2019 and March 2023
 to those barriers, a cumulative \pounds 250 per household on food
 alone, \pounds 6.95 billion in aggregate (their household count;
-\pounds 250 on the ONS count used here gives \pounds 7.1 billion),
-with pass-through of barrier costs to consumers of 50--80 per cent and
-the largest effects in high-EU-import products such as meat and dairy.
-Their estimation window opens in December 2019, thirteen months before
-the TCA took effect; the episode is dated 2021--23 here and the
-pre-entry months enter as zeros. The March 2026 revision of the same
-study, an unpublished working paper, raises the estimate to a 4 per
-cent rise a year and 12 per cent over three years, with household
-losses of \pounds 14.8 billion \citep[\pounds 536 per household;][]{bakker2026}. The paper stays on the 2023 estimate, whose
-\pounds 250 cumulative anchors the headline path, so the level of the
-food episode should be read as the lower of the two.
+\pounds 250 on the ONS count used here gives \pounds 7.1 billion), with
+the largest effects in high-barrier products such as meat and cheese.
+
+The underlying discussion paper puts the pass-through of barrier costs
+to consumers at 50--80 per cent \citep{bakker2022}.
+Their window is
+measured from December 2019, twelve months before the TCA
+took effect, and I average the \pounds 250 over all 39 months; putting
+all of it after entry, over 27 months, raises the annual figure by
+\MsTcaPostEntryRisePct\ per cent.
+
+The March 2026 revision of the same study, an unpublished working
+paper, finds that prices began to rise before the barriers were in
+place and raises the estimate to 12 per cent over three years. The
+loss is \$\MsTcaRevisedCumulUsd\ per household and \$14.8 billion in
+aggregate \citep{bakker2026}, about \pounds\MsTcaRevisedCumulGbp\ per
+household at the average exchange rate of 2020--22 \citep{boexr}. I keep the 2023 estimate, so the level of the food episode is
+the lower of the two.
 
 The identification is relative, across products, so economy-wide
 effects may be missed. On the trade side, UK imports from the EU fell
 about 25 per cent in relative terms on entry \citep{freeman2022}, and
-in 2022 goods exports were an estimated \pounds 27 billion (6.4 per
-cent) below counterfactual, with some 16,400 firms exiting EU
-exporting entirely \citep{freeman2024}. The earnings side, by
+goods exports were an estimated 6.4 per cent below counterfactual
+within two years, with some 16,400 firms ceasing to export to the EU
+\citep{freeman2024}. The earnings side, by
 contrast, rests on assumptions rather than estimates (the standing assumptions of the Office for Budget Responsibility
 (OBR), a 15 per cent fall in trade intensity and a 4 per cent fall in
 productivity; \citealp{obrbrexit}) and is not carried here.
@@ -51,14 +57,14 @@ productivity; \citealp{obrbrexit}) and is not carried here.
 
 \subsubsection{Episode 2: the terms-of-trade shock (2022--23)}
 
-The 2022 energy and import-price surge was, in the Bank of England's
-description, a terms-of-trade shock of a size unseen since the
+The 2022 energy and import-price surge was, on
+the ONS's account, a terms-of-trade shock of a size unseen since the
 mid-1970s: the terms of trade deteriorated 6.2 per cent in the year to
 2022Q3 \citep{onstot2023}, and import prices rose 20 per cent relative
-to output prices over two years \citep{broadbent2022}. The energy
-import bill roughly doubled to \pounds 117 billion in 2022
-\citep{oeuk2023}, the increase of roughly \pounds 60 billion being a
-transfer abroad of about 2.5 per cent of GDP (author's calculation),
+to output prices over two years \citep{broadbent2022}. The energy import bill rose from \pounds 54 billion to
+\pounds 117 billion in 2022 \citep{oeuk2023}, the increase of
+\pounds 63 billion being a transfer abroad of about 2.4 per cent of GDP
+\citep{onsgdp},
 and of the roughly 17 per cent CPI rise to 2022Q4 more than 70 per
 cent (12.7 points) was imported \citep{dhingrapage2023}.
 
@@ -71,11 +77,13 @@ October 2022, at an ex-ante cost the OBR put at \pounds 27 billion
 within \pounds 47 billion of price subsidies and \pounds 78 billion of
 total energy support \citep{obrenergy2023}. \citet{levell2025} put
 counterfactual no-policy welfare losses at 6 per cent of income on
-average, with some households facing much larger losses. This is the
+average, with some households facing much larger losses.
+
+This is the
 best-measured shock of the four, with independent official figures for
 both the aggregate shock and the retail price vector and a published
-decomposition of the cap. The paper therefore measures the shock
-before policy and treats the Guarantee and the other legislated
+decomposition of the cap. I therefore measure the shock
+before policy and treat the Guarantee and the other legislated
 instruments as responses to it, so that automatic and discretionary
 cushioning can be separated.
 
@@ -83,31 +91,42 @@ cushioning can be separated.
 
 The April 2025 US schedule, before any mitigation, set a 10 per cent
 baseline and 25 per cent on motor vehicles and steel
-\citep{boempr2025}. Because
+\citep{eo14257, proc10896, proc10908}. Pharmaceuticals and refined petroleum were
+exempt and take a zero rate; divisions with only some exempt products,
+such as electronics, keep the baseline. Because
 pass-through of US tariffs to US import prices is close to complete
 \citep{amitireddingweinstein2019, fajgelbaumetal2020, cavalloetal2021},
 the UK effect runs through export demand and earnings rather than UK
-consumer prices; the UK had imposed no retaliatory tariffs as of
-November 2026, so the consumer-price side of this episode is zero. The
-earnings scenario is constructed here
+consumer prices; the UK has imposed no retaliatory tariffs, so the consumer-price side
+of this episode is zero.
+
+The legal base of the tariffs has since changed but the UK baseline has
+not. After the Supreme Court struck down the emergency-powers tariffs
+in February 2026, a 10 per cent surcharge and then, from July, a 10 per
+cent tariff under Section 301 took their place, and the first 100,000
+UK cars a year pay 10 per cent \citep{crstariffs2026}. The scenario
+keeps the April 2025 schedule.
+
+The earnings scenario is constructed here
 (Section~\ref{sec:results-tariff}; Appendix~\ref{app:e3}), on the same
 microdata and model version as the price episodes. Each Standard Industrial Classification (SIC) division's
 employee wage bill falls by the tariff rate times the US-export share
-of turnover times an export-demand elasticity times the wage-bill
-incidence, with the elasticity and the incidence both set to one as a
-benchmark, not an estimate. The resulting earnings loss is
+of turnover times an export-demand elasticity times the wage-bill incidence. No
+official source gives the wage-bill incidence, and the only official
+value for the elasticity, the 0.4 of the OBR scenario used below, is
+itself a scenario assumption. I set both to one as a benchmark, not an
+estimate. The resulting earnings loss is
 \pounds\MsUSTariffGrossShockMillions\ million a year.
 
-The external reference points are the OBR's March 2025 scenarios
-\citep[import-demand elasticity 0.4; peak GDP effects of $-0.6$ to
-$-1.0$ per cent;][]{obr2025} and the Bank of England's estimate of an
-effective US tariff on UK goods of about 11 per cent at April 2025
-\citep{boempr2025}. At the OBR's elasticity the loss falls to about
-\pounds\EThreeObrLowWageGrossM\ million a year, while the cushioning
-rate under wage cuts is \EThreeObrLowWageRatePct\ per cent and that under
-displacement is unchanged by construction. Indirect channels (exchange rates,
-trade diversion, the May 2025 UK--US Economic Prosperity Deal's own tariff changes)
-are outside the scenario.
+Three alternatives bound that loss. The import-demand elasticity of
+0.4 in the OBR's March 2025 scenarios \citep{obr2025} gives \pounds\EThreeObrLowWageGrossM\ million. The
+schedule after the May 2025 UK--US Economic Prosperity Deal
+\citep{eo14309} gives \pounds\EThreeEpdGrossM\ million. The falls in
+exports to the US that HMRC has recorded since May 2025, which reflect more than the tariffs, give
+\pounds\EThreeMeasuredGrossM\ million. The US took 14.9 per cent
+of UK goods exports between April 2025 and February 2026, against 17.2
+per cent in 2024 \citep{onsustrade2026}. Exchange rates and trade
+diversion are outside the scenario.
 
 \subsubsection{Episode 4: the UK--India agreement (2026--)}
 
@@ -115,15 +134,16 @@ The UK--India Comprehensive Economic and Trade Agreement entered into
 force on 15 July 2026. Its shock is taken from the government's impact
 assessment \citep{dbtindia2026}: long-run GDP $+\pounds 4.8$ billion a
 year ($+0.13$ per cent by 2040), real wages $+0.19$ per cent
-($\approx\pounds 2.2$ billion) and, on a different clock, after tariff
-staging of up to ten years, consumer duty reductions of \pounds 220
-million a year, \pounds 180 million of it on final goods, concentrated
-in clothing (\pounds 132 million), footwear (\pounds 13 million) and
-food and beverages (\pounds 12 million). Two parameters are assumed
+($\approx\pounds 2.2$ billion) and duty reductions on UK imports of
+\pounds 220 million a year. These apply in full from entry into force;
+the ten-year staging is on India's tariffs. Final goods account for
+\pounds 180 million, concentrated in textiles and clothing
+(\pounds 132 million), footwear (\pounds 13 million) and prepared food,
+beverages and tobacco (\pounds 12 million).
+
+Two parameters are assumed
 rather than estimated, following the assessment's own caveats:
 preference utilisation (the duty figures assume 100 per cent on static
 2022 trade) and consumer pass-through of the duty savings. Only the
-consumer-price gains are carried; the exercise computes what the
-government's central figures imply for households by decile, which the
-assessment does not report and its regulatory scrutineer asked for
-\citep{rpc2025}.
+consumer-price gains are carried; the exercise computes what the government's central figures imply for
+households by decile, which the assessment does not report.

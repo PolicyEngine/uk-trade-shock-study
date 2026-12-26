@@ -121,8 +121,8 @@ every run.
   stage is literally zero at every decile** (explicit zero row).
 - Earnings side: computed by the tariff pipeline (`analysis/run_scenarios.py`,
   `analysis/emit_e3_constants.py`) on the certified Microcosm UK 2024-25
-  dataset at 2026 (20 assignment draws for displacement; 3 for the wage-cut
-  scenario, which is deterministic up to UC take-up redraws). The gross
+  dataset at 2026 (displacement as the exact expectation over independent
+  job losses; Universal Credit take-up mixed exactly on both margins). The gross
   shock and the two cushioning rates are read from
   `results/e3_constants.json`, the source of record for the
   `\MsUSTariff…` macros; no values are hard-coded here.
@@ -216,14 +216,14 @@ input columns copied to 2022; TCA food second stage), `ceta_second_stage.py`
 Atkinson welfare). All write generated `.tex` to `results/` and copy to
 `paper/`; paper/pipeline sync is verifiable by diff (`make test` checks it).
 
-Model and data: policyengine.py 6.20.0 (`policyengine[uk]==6.20.0`,
-policyengine-uk 2.174.1), every simulation built with
+Model and data: policyengine.py 6.31.4 (`policyengine[uk]==6.31.4`,
+policyengine-uk 3.11.1), every simulation built with
 `policyengine.uk.managed_microsimulation()` (see
 `uk_trade_shock_study/microcosm.py`). Input dataset: the certified
 Microcosm UK 2024-25 build
-`microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e`,
-SHA256 `0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25`;
-78,181 household records; household weights 29.0m against an ONS count of
+`uk-frs-calibration-attempt-20261219T200441Z-ec078bb0`,
+SHA256 `50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b`;
+77,868 household records; household weights 29.0m against an ONS count of
 28.4m (2.1% above); person weights 69.0m. Private Hugging Face repository:
 `HUGGING_FACE_TOKEN` (or a saved `huggingface-cli login`) is required;
 `make second-stage` and `make grid` take no `DATASET` argument.

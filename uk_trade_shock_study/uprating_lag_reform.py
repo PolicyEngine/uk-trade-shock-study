@@ -31,6 +31,17 @@ cross-check and the comparison is reported.  Parameters that rose 3.1 per
 cent but are earnings rules or charge schedules rather than benefit amounts
 are excluded by name and listed.
 
+Robustness of "payments minus shortfall" by decile (central run only):
+
+* the same reform at 9.0 per cent, the twelve-month CPI rate of April 2022
+  itself, in place of 10.1 per cent (one more simulation);
+* 95 per cent sampling intervals at both rates from the clustered household
+  bootstrap of fig_extra.py: source survey households resampled with
+  replacement, same number of resamples and seed, deciles re-ranked inside
+  each resample.  Imputation and calibration uncertainty are not captured;
+* the SPI-synthetic records dropped as in second_stage_energy.py
+  --exclude-synthetic (zero weight, household total kept, deciles re-ranked).
+
 Run:  python uprating_lag_reform.py [--deflate]
 Emits results/uprating_lag_reform.json and results/generated_lagreform.tex
 (copied to paper/).
@@ -42,14 +53,20 @@ import shutil
 
 import numpy as np
 
+from fig_extra import N_BOOT, SEED, deciles_of
+from microcosm import release_pins
 from second_stage_energy import (P, PAPER_DIR, RESULTS_DIR, UPRATED_CASH,
                                  col_components, energy_convention, load_sim,
-                                 weighted, wmean)
+                                 synthetic_mask, weighted, wmean)
 
 RULE_YEAR = 2022
 APPLIED = P["uprating_applied_apr_2022"]      # 3.1%
 COUNTERFACTUAL = P["cpi_sep_2022_yoy"]        # 10.1%
 FACTOR = (1 + COUNTERFACTUAL) / (1 + APPLIED)
+# Robustness variant: the CPI twelve-month rate in the month the uprating took
+# effect, April 2022 (DATA: ONS series D7G7, 9.0 per cent).
+APRIL_2022_CPI = 0.090
+FACTOR_NINE = (1 + APRIL_2022_CPI) / (1 + APPLIED)
 RATIO_BAND = (1.024, 1.038)                   # 3.1% up to weekly-rate rounding
 ROOTS = ("gov.dwp.", "gov.hmrc.child_benefit.")
 UC_STANDARD_ALLOWANCE = "gov.dwp.universal_credit.standard_allowance.amount."
@@ -121,24 +138,145 @@ def lag_parameters():
     return selected, excluded, metadata_only
 
 
+def build_reform(selected, index_2022, factor):
+    """Reform dict setting every selected parameter, and the September CPI
+    index, to its 2022-23 value times ``factor`` for 2022 only."""
+    period = f"{RULE_YEAR}-01-01.{RULE_YEAR}-12-31"
+    reform = {name: {period: v["value_2022"] * factor}
+              for name, v in selected.items()}
+    reform[SEPTEMBER_CPI_INDEX] = {period: index_2022 * factor}
+    return reform
+
+
+def decile_means(values, w, dec):
+    """Weighted means of each column of ``values`` (records x variants) by
+    decile, with all households last: array of shape (11, variants)."""
+    mass = np.bincount(dec, weights=w, minlength=10)
+    tot = np.column_stack([np.bincount(dec, weights=w * v, minlength=10)
+                           for v in values.T])
+    return np.vstack([tot / mass[:, None], tot.sum(axis=0) / mass.sum()])
+
+
+def bootstrap_decile_means(values, w, equiv, src, n_boot=N_BOOT, seed=SEED):
+    """Clustered bootstrap of ``decile_means``: (n_boot, 11, variants).
+
+    The design and the random draws are those of fig_extra.py: source survey
+    households are drawn with replacement, every record of a drawn household
+    enters once per draw, and deciles are re-ranked inside each resample.
+    Records are put in income order once, so a resample only repeats them in
+    place and needs no sort.  All variants share the same resamples.
+    """
+    n = len(w)
+    if not len(src) == len(equiv) == len(values) == n:
+        raise RuntimeError("source-household ids do not align with records")
+    _, inverse = np.unique(src, return_inverse=True)
+    n_src = int(inverse.max()) + 1
+    order = np.argsort(equiv)
+    cluster, w_s, v_s = inverse[order], w[order], values[order]
+    rows = np.arange(n)
+    rng = np.random.default_rng(seed)
+    out = np.empty((n_boot, 11, values.shape[1]))
+    for b in range(n_boot):
+        times = np.bincount(rng.integers(0, n_src, n_src), minlength=n_src)
+        idx = np.repeat(rows, times[cluster])
+        wb = w_s[idx]
+        cum = np.cumsum(wb)
+        dec = np.minimum((cum / cum[-1] * 10).astype(int), 9)
+        out[b] = decile_means(v_s[idx], wb, dec)
+    return out
+
+
+def exclude_synthetic_weights(w, synthetic):
+    """Zero weight for synthetic records, the rest scaled to keep the
+    household total (second_stage_energy.py --exclude-synthetic)."""
+    if len(synthetic) != len(w):
+        raise RuntimeError("synthetic flag does not align with records")
+    kept = np.where(synthetic, 0.0, w)
+    return kept * float(w.sum() / kept.sum())
+
+
+def robustness(col_hh, lag_hh, lag_nine_hh, w, equiv, src, synthetic,
+               n_boot=N_BOOT, seed=SEED):
+    """The three robustness blocks, from household arrays: the 9.0 per cent
+    variant, the bootstrap intervals and the synthetic-free variant."""
+    labels = list(range(1, 11)) + ["all"]
+    net = np.column_stack([col_hh - lag_hh, col_hh - lag_nine_hh])
+    boot = bootstrap_decile_means(net, w, equiv, src, n_boot, seed)
+    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+
+    def rows(lag, weights):
+        dec = deciles_of(equiv, weights)
+        m = decile_means(np.column_stack([lag, col_hh, col_hh - lag]),
+                         weights, dec)
+        bn = np.bincount(dec, weights=weights * lag, minlength=10) / 1e9
+        return [{"decile": d,
+                 "lag_gbp_per_household": round(float(x[0]), 1),
+                 "col_payments_gbp_per_household": round(float(x[1]), 1),
+                 "col_minus_lag_gbp_per_household": round(float(x[2]), 1),
+                 "lag_gbp_bn": round(float(b), 3)}
+                for d, x, b in zip(labels, m, list(bn) + [bn.sum()])]
+
+    def block(lag, weights):
+        r = rows(lag, weights)
+        return {"lag_cost_gbp_bn": round(weighted(lag, weights) / 1e9, 2),
+                "by_decile": r[:10], "all_households": r[10],
+                "net_negative_count": sum(
+                    x["col_minus_lag_gbp_per_household"] < 0 for x in r[:10])}
+
+    def interval(j):
+        r = [{"decile": d,
+              "col_minus_lag_lo_gbp_per_household": round(float(lo[i, j]), 1),
+              "col_minus_lag_hi_gbp_per_household": round(float(hi[i, j]), 1)}
+             for i, d in enumerate(labels)]
+        return {"by_decile": r[:10], "all_households": r[10],
+                "deciles_entirely_below_zero": sum(
+                    x["col_minus_lag_hi_gbp_per_household"] < 0
+                    for x in r[:10])}
+
+    return {
+        "april_2022_cpi_variant": {
+            "counterfactual_uprating_pct": round(100 * APRIL_2022_CPI, 1),
+            "parameter_factor": round(FACTOR_NINE, 6),
+            **block(lag_nine_hh, w)},
+        "col_minus_lag_bootstrap": {
+            "resamples": n_boot, "seed": seed,
+            "source_households": int(len(np.unique(src))),
+            "interval_pct": 95,
+            "central": interval(0), "april_2022_cpi_variant": interval(1),
+            "note": "sampling intervals only (percentiles 2.5 and 97.5): "
+                    "source survey households resampled with replacement and "
+                    "deciles re-ranked in each resample, as in fig_extra.py; "
+                    "imputation and calibration uncertainty not captured"},
+        "exclude_synthetic": {
+            "records_excluded": int(np.sum(synthetic)),
+            "households_excluded_m": round(float(w[synthetic].sum()) / 1e6, 3),
+            **block(lag_hh, exclude_synthetic_weights(w, synthetic)),
+            "note": "10.1 per cent counterfactual; synthetic records at zero "
+                    "weight, remaining weights scaled to keep the household "
+                    "total, deciles re-ranked"},
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deflate", action="store_true",
                     help="sensitivity: inputs deflated to 2022-23 levels")
     args = ap.parse_args()
 
+    if not args.deflate:   # read first: a missing column fails before the runs
+        from microcosm import source_household_ids
+        src, synthetic = source_household_ids(), synthetic_mask()
+
     selected, excluded, metadata_only = lag_parameters()
-    period = f"{RULE_YEAR}-01-01.{RULE_YEAR}-12-31"
-    reform = {name: {period: v["counterfactual_2022"]}
-              for name, v in selected.items()}
     from policyengine_uk.system import system
     index_2022 = float(system.parameters.get_child(SEPTEMBER_CPI_INDEX)(
         f"{RULE_YEAR}-06-01"))
-    reform[SEPTEMBER_CPI_INDEX] = {period: index_2022 * FACTOR}
 
     hh_arrays = {}     # per-household benefit amounts of each run
 
-    def totals(reform_dict):
+    def totals(key, factor=None):
+        reform_dict = build_reform(selected, index_2022, factor) \
+            if factor else None
         # The baseline also holds inputs at the stage's rulebook year, for
         # the stage's decile ranking and energy shock (by-decile block).
         years = [RULE_YEAR] if reform_dict else [RULE_YEAR, P["sim_year"]]
@@ -147,7 +285,7 @@ def main() -> None:
         arrays = {v: np.asarray(sim.calculate(v, RULE_YEAR, map_to="household"))
                   for v in UPRATED_CASH + STATE_PENSION_PARTS
                   + ["household_benefits", "household_net_income"]}
-        hh_arrays["cf" if reform_dict else "base"] = arrays
+        hh_arrays[key] = arrays
         if not reform_dict:
             hh_arrays["sim"], hh_arrays["w"] = sim, w
         out = {v: weighted(a, w) / 1e9 for v, a in arrays.items()}
@@ -157,11 +295,16 @@ def main() -> None:
             f"{RULE_YEAR}-06-01"))
         return out
 
-    base = totals(None)
-    cf = totals(reform)
-    probe_ratio = cf["_probe"] / base["_probe"]
-    if abs(probe_ratio - FACTOR) > 1e-6:
-        raise RuntimeError(f"reform not applied: probe ratio {probe_ratio}")
+    def check_probe(run, factor):
+        probe_ratio = run["_probe"] / base["_probe"]
+        if abs(probe_ratio - factor) > 1e-6:
+            raise RuntimeError(f"reform not applied: probe ratio {probe_ratio}")
+
+    base = totals("base")
+    cf = totals("cf", FACTOR)
+    check_probe(cf, FACTOR)
+    if not args.deflate:
+        check_probe(totals("cf_nine", FACTOR_NINE), FACTOR_NINE)
 
     by = {}
     for v in UPRATED_CASH:
@@ -181,6 +324,7 @@ def main() -> None:
     addon_total = sum(addon.values())
     addon_sp = addon.get("additional_state_pension", 0.0)
     res = {
+        "provenance": release_pins(),
         "rule_year": RULE_YEAR,
         "inputs_deflated": bool(args.deflate),
         "applied_uprating_pct": 100 * APPLIED,
@@ -278,6 +422,18 @@ def main() -> None:
     if abs(sum(r["lag_gbp_bn"] for r in res["by_decile"]) - total) > 0.01:
         raise RuntimeError("decile lag costs do not add to the aggregate")
 
+    # --- Robustness of payments minus shortfall (central run only) ----------
+    if not args.deflate:
+        point = decile_means((col_hh - lag_hh)[:, None], w, dec)[:, 0]
+        for x, row in zip(point, res["by_decile"] + [res["all_households"]]):
+            if abs(x - row["col_minus_lag_gbp_per_household"]) > 0.051:
+                raise RuntimeError("bootstrap statistic does not reproduce "
+                                   f"the central estimate: {row['decile']}")
+        lag_nine_hh = sum(hh_arrays["cf_nine"][v] - hh_arrays["base"][v]
+                          for v in UPRATED_CASH)
+        res["robustness"] = robustness(col_hh, lag_hh, lag_nine_hh, w, equiv,
+                                       src, synthetic)
+
     suffix = "_deflated" if args.deflate else ""
     (RESULTS_DIR / f"uprating_lag_reform{suffix}.json").write_text(
         json.dumps(res, indent=1))
@@ -294,6 +450,41 @@ def main() -> None:
     emit()
 
 
+def robustness_macros(m, rob, words, tex) -> None:
+    """Append the macros of the ``robustness`` JSON block to ``m``."""
+    def add(k, v):
+        m.append(f"\\newcommand{{\\SsLag{k}}}{{{v}}}")
+
+    names = list(words) + ["All"]
+    every = lambda b: b["by_decile"] + [b["all_households"]]  # noqa: E731
+    boot = rob["col_minus_lag_bootstrap"]
+    nine, nosyn = rob["april_2022_cpi_variant"], rob["exclude_synthetic"]
+
+    def add_interval(prefix, block):
+        for wd, x in zip(names, every(block)):
+            add(f"{prefix}{wd}NetLo",
+                tex(x["col_minus_lag_lo_gbp_per_household"]))
+            add(f"{prefix}{wd}NetHi",
+                tex(x["col_minus_lag_hi_gbp_per_household"]))
+        add(f"{prefix}IntervalNegativeCount",
+            str(block["deciles_entirely_below_zero"]))
+
+    add_interval("Dec", boot["central"])
+    for wd, x in zip(names, every(nine)):
+        add(f"Nine{wd}Gbp", tex(x["lag_gbp_per_household"]))
+        add(f"Nine{wd}NetGbp", tex(x["col_minus_lag_gbp_per_household"]))
+    add_interval("Nine", boot["april_2022_cpi_variant"])
+    add("NineNetNegativeCount", str(nine["net_negative_count"]))
+    add("NineBn", f"{nine['lag_cost_gbp_bn']:,.1f}")
+    for wd, x in zip(names, every(nosyn)):
+        add(f"NoSyn{wd}NetGbp", tex(x["col_minus_lag_gbp_per_household"]))
+    add("NoSynNetNegativeCount", str(nosyn["net_negative_count"]))
+    add("NoSynBn", f"{nosyn['lag_cost_gbp_bn']:,.1f}")
+    add("NoSynAllGbp", tex(nosyn["all_households"]["lag_gbp_per_household"]))
+    add("NoSynAllColGbp",
+        tex(nosyn["all_households"]["col_payments_gbp_per_household"]))
+
+
 def emit() -> None:
     """Macros from the central (and, if present, deflated) JSON."""
     central = RESULTS_DIR / "uprating_lag_reform.json"
@@ -306,7 +497,8 @@ def emit() -> None:
         m.append(f"\\newcommand{{\\SsLagReform{k}}}{{{v}}}")
 
     add("Bn", f"{r['lag_cost_gbp_bn']:,.1f}")
-    add("PctOfBase", f"{r['lag_cost_pct_of_base']:.1f}")
+    # from the amounts: the stored percentage is already rounded once
+    add("PctOfBase", f"{100 * r['lag_cost_gbp_bn'] / r['benefit_base_gbp_bn']:.1f}")
     add("BaseBn", f"{r['benefit_base_gbp_bn']:,.1f}")
     add("StatePensionBn", f"{r['state_pension_gbp_bn']:,.1f}")
     add("NonStatePensionBn", f"{r['non_state_pension_gbp_bn']:,.1f}")
@@ -366,6 +558,9 @@ def emit() -> None:
         nets = [x["col_minus_lag_gbp_per_household"] for x in rows]
         addd("NetNegativeCount", str(sum(n < 0 for n in nets)))
         addd("BottomHalfSharePct", f"{100 * sum(x['lag_gbp_bn'] for x in rows[:5]) / sum(x['lag_gbp_bn'] for x in rows):.0f}")
+        rob = r.get("robustness")
+        if rob:
+            robustness_macros(m, rob, words, tex)
         t = ["% generated by uprating_lag_reform.py -- do not edit by hand.",
              "\\begin{tabular}{lrrrr}", "\\toprule",
              "Decile & Shortfall (\\pounds) & \\% of energy shock & "

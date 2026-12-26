@@ -85,6 +85,16 @@ D = {
     "tca_food_rise_low": 0.06,         # sensitivity
     "tca_window_years": 3.25,          # Dec 2019 - Mar 2023
     "tca_published_cumul_gbp": 250.0,  # published cumulative per household
+    # Variants only; the headline above does not read these.
+    "tca_post_entry_years": 2.25,      # Jan 2021 - Mar 2023 (27 months)
+    # Bakker et al. (3 March 2026 working paper), pp. 5 and 31: consumer
+    # surplus loss in the food market, average household, "over three years"
+    # (2020-2023).  The PDF prints it in dollars ($536.54) with no exchange
+    # rate; converted at the 2020-22 mean of the Bank of England's monthly
+    # average spot rate, US dollars per pound (series XUMAUSS).
+    "tca_revised_cumul_usd": 536.54,
+    "usd_per_gbp_2020_22": 1.299,
+    "tca_revised_years": 3.0,
     # E2 -- Ofgem price cap / EPG, typical-consumption annual bill (GBP)
     "cap_winter_2021_22": 1277.0,
     "cap_oct_2022": 3549.0,
@@ -383,12 +393,9 @@ def episode_e2(fs22, inc22):
             "share_of_gross_shock": round(cushion_share, 4),
             "cap_ratio_point_to_point": round(cushion_share_p2p, 4),
             "aggregate_gbp_bn_per_year": round(gross_bn - net_bn, 1),
-            # The financial-year mean caps already average the Guarantee's
-            # six months (Oct 2022 - Mar 2023) over the year: the FY cushion
-            # 2,760 - 2,235.5 = 524.5 = (3,549 - 2,500) / 2.  So the FY-basis
+            # The financial-year mean caps already average the Guarantee's six
+            # months (Oct 2022 - Mar 2023) over the year, so the FY-basis
             # aggregate IS the six-month Guarantee effect at annual spending.
-            # An earlier version divided it by two again and reported a
-            # quarter-year amount as "six months".
             "aggregate_gbp_bn_six_months": round(gross_bn - net_bn, 1),
             "note": ("Cushioning share is constant across deciles by "
                      "construction (both shocks proportional to the same "
@@ -400,13 +407,10 @@ def episode_e2(fs22, inc22):
         "cross_check": {
             "obr_epg_cost_bn": D["obr_epg_cost_bn"],
             "obr_energy_price_subsidies_bn": D["obr_energy_subsidy_bn"],
-            "note": ("Order-of-magnitude context anchor only. Our six-month "
-                     "cushion (GBP ~15.6bn) sits below the OBR's GBP 27bn "
-                     "lifetime EPG costing (March 2023 EFO) because the OBR "
-                     "priced the EPG against the higher caps then expected "
-                     "for 2023, over a longer window, on wholesale-price-"
-                     "dependent volumes; our counterfactual holds the Oct "
-                     "2022 cap (GBP 3,549) fixed. Same order of magnitude."),
+            "note": ("Order-of-magnitude context only. The OBR's GBP 27bn "
+                     "(March 2023 EFO) is a costing over a longer window on "
+                     "price-dependent volumes; the cushion here is six months "
+                     "at fixed baskets against the caps Ofgem set."),
         },
     }
 
@@ -589,7 +593,7 @@ def module_three(e1, e2, e3, e4):
     add("E3 US tariffs 2025", D["ust_gross_shock_m"] / 1000,
         "GBP bn/yr, gross earnings shock (tariff scenario)",
         "cost", "earnings only (no UK retaliation)", 0.0, 0.0, "cost",
-        (f"automatic stabilisers: {D['ust_displacement_cushion_pct']:.1f}% "
+        (f"cushioning rate, pensions included: {D['ust_displacement_cushion_pct']:.1f}% "
          f"(displacement) / {D['ust_wage_cut_cushion_pct']:.1f}% (wage cut)"),
         None)
 
@@ -622,6 +626,31 @@ def fmt(x, dp=0):
 ENERGY_OBSERVED_DEMAND_FALL = 0.127
 # Dhingra & Page: MORE than this share of the CPI rise was imported.
 IMPORTED_SHARE_LOWER_BOUND = 0.70
+
+
+def tca_cumulative_variant(res, derived, cumulative, years, basis):
+    """Annualise a cumulative per-household food cost over `years` and spread
+    it across deciles as the headline does: one scale on the end-state path,
+    so each decile keeps its share of food spending."""
+    c = res["episodes"]["E1_tca_food"]["central"]
+    annual = cumulative / years
+    scale = round(annual / c["all_households_end_state_gbp_per_year"], 3)
+    aggregate = c["aggregate_end_state_gbp_bn_per_year"] * scale
+    energy = derived["energy_realised_path"]["aggregate_gbp_bn_per_year"]
+    return {
+        "basis": basis,
+        "cumulative_per_household": cumulative,
+        "window_years": years,
+        "all_households_gbp_per_year": round(annual, 1),
+        "scale_on_end_state": scale,
+        "per_decile": [{
+            "decile": row["decile"],
+            "gbp_per_year": round(row["gbp_per_year"] * scale, 1),
+            "pct_of_total_spend": round(row["pct_of_total_spend"] * scale, 3),
+        } for row in c["per_decile_end_state_annual"]],
+        "aggregate_gbp_bn_per_year": round(aggregate, 2),
+        "realised_energy_to_tca_ratio": round(energy / aggregate, 1),
+    }
 
 
 def derived_variants(res):
@@ -738,6 +767,21 @@ def derived_variants(res):
         d["budget_shares_pct_of_spend"]["domestic_energy"].append({
             "decile": row["decile"],
             "pct": round(row["pct_of_total_spend"] / en["price_factors"]["gross"], 2)})
+
+    # Alternative annualisations of the food shock; the headline is untouched.
+    d["tca_post_entry"] = tca_cumulative_variant(
+        res, d, D["tca_published_cumul_gbp"], D["tca_post_entry_years"],
+        "GBP 250 (CEP Brexit Analysis 18) spread over the 27 months from TCA "
+        "entry, Jan 2021-Mar 2023. Puts the whole cumulative after entry; the "
+        "source measures it from December 2019.")
+    d["tca_revised"] = tca_cumulative_variant(
+        res, d, round(D["tca_revised_cumul_usd"] / D["usd_per_gbp_2020_22"], 1),
+        D["tca_revised_years"],
+        "$536.54 per household converted to pounds, food market only, over the authors' three years "
+        "(2020-2023), which include the pre-entry year (Bakker et al., 3 "
+        "March 2026 working paper).")
+    d["tca_revised"]["cumulative_per_household_usd"] = D["tca_revised_cumul_usd"]
+    d["tca_revised"]["usd_per_gbp"] = D["usd_per_gbp_2020_22"]
     return d
 
 
@@ -898,6 +942,26 @@ def latex_macros(res):
     for key, tag in (("food", "Tca"), ("domestic_energy", "Energy")):
         for idx, dn in ((0, "DecOne"), (1, "DecTwo"), (8, "DecNine"), (9, "DecTen")):
             add(f"{tag}BudgetSharePct{dn}", fmt(bs[key][idx]["pct"], 1))
+
+    # Alternative annualisations of the food shock
+    for key, tag in (("tca_post_entry", "TcaPostEntry"),
+                     ("tca_revised", "TcaRevised")):
+        v = dv[key]
+        add(f"{tag}CumulGbp", fmt(v["cumulative_per_household"]))
+        add(f"{tag}WindowMonths", fmt(12 * v["window_years"]))
+        add(f"{tag}GbpAll", fmt(v["all_households_gbp_per_year"]))
+        for idx, dn in ((0, "DecOne"), (9, "DecTen")):
+            add(f"{tag}Gbp{dn}", fmt(v["per_decile"][idx]["gbp_per_year"]))
+            add(f"{tag}PctSpend{dn}",
+                fmt(v["per_decile"][idx]["pct_of_total_spend"], 2))
+        add(f"{tag}AggBn", fmt(v["aggregate_gbp_bn_per_year"], 1))
+        add(f"{tag}EnergyRatio", fmt(v["realised_energy_to_tca_ratio"], 1))
+    add("TcaEndStateEnergyRatio", fmt(
+        rp["aggregate_gbp_bn_per_year"]
+        / e1["central"]["aggregate_end_state_gbp_bn_per_year"], 1))
+    add("TcaPostEntryRisePct", fmt(100 * (D["tca_window_years"] / D["tca_post_entry_years"] - 1)))
+    add("TcaRevisedCumulUsd", fmt(D["tca_revised_cumul_usd"]))
+    add("TcaRevisedUsdPerGbp", fmt(D["usd_per_gbp_2020_22"], 2))
     return m
 
 

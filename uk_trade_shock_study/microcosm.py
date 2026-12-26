@@ -222,6 +222,33 @@ def provenance(sim) -> dict:
     return out
 
 
+def release_pins() -> dict:
+    """The same pins without a simulation, for every results file written.
+
+    The build id is the release folder the certified file is materialised in
+    and the hash is computed from the file itself, so a results file always
+    names the data it was computed from.
+    """
+    path = dataset_path()
+    return {
+        "policyengine_version": _pkg_version("policyengine"),
+        "model_version": _pkg_version("policyengine-uk"),
+        "certified_data_build_id": path.parent.name,
+        "certified_data_artifact_sha256": _file_sha256(path),
+    }
+
+
+@lru_cache(maxsize=1)
+def _file_sha256(path: Path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def household_array(sim, name: str, period: int) -> np.ndarray:
     """Household-level values of ``name``; raises if the variable is absent."""
     if name not in sim.tax_benefit_system.variables:

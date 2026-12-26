@@ -9,255 +9,235 @@
   "coverage_note": "ASHE annual estimates: employee JOBS on adult rates, in the same job for more than a year, UK. Model: PERSONS with positive employment income in the survey-based Microcosm UK (FRS) data, classified by the SIC division of their main job; part-year and new-in-job workers are included.",
   "model": {
     "overall": {
-      "records": 5295,
-      "employees": 2158409.255115935,
-      "expected_displaced": 21117.37484601231,
-      "gross_earnings_loss": 1007106224.6537682,
+      "records": 4765,
+      "employees": 1982797.2106559277,
+      "expected_displaced": 17673.59655994649,
+      "gross_earnings_loss": 844383264.7371464,
       "employee_weighted": {
-        "mean": 45039.59219630562,
-        "median": 35438.16796875,
-        "share_above_higher_rate": 0.26578908983133465
+        "mean": 46115.86580858661,
+        "median": 34483.4140625,
+        "share_above_higher_rate": 0.24585625069735015
       },
       "expected_displaced_weighted": {
-        "mean": 47690.88165539405,
-        "median": 35775.13671875,
-        "share_above_higher_rate": 0.31898673994040566,
-        "share_of_gross_loss_above_higher_rate": 0.5821263053583363,
-        "mean_without_10_largest_loss_records": 46286.94949632503,
-        "loss_share_of_10_largest_loss_records": 0.13520985811618355,
-        "max_earnings": 11803830.0
+        "mean": 47776.53840140068,
+        "median": 34052.08984375,
+        "share_above_higher_rate": 0.3125464014491627,
+        "share_of_gross_loss_above_higher_rate": 0.583978233950597,
+        "mean_without_10_largest_loss_records": 44766.46497729933,
+        "loss_share_of_10_largest_loss_records": 0.13763527414546253,
+        "max_earnings": 6305492.0
       }
     },
     "by_division": {
       "10": {
         "description": "Food products",
         "shock": 0.0009900000000000002,
-        "records": 1015,
-        "employees": 380920.1888697166,
-        "wage_bill": 14221268081.266502,
-        "mean": 37333.983592375305,
-        "median": 34483.4140625,
-        "share_above_higher_rate": 0.11366830741214468
+        "records": 806,
+        "employees": 394075.2672156617,
+        "wage_bill": 15453717532.805079,
+        "mean": 39215.1419245194,
+        "median": 34371.08984375,
+        "share_above_higher_rate": 0.10630074365780337
       },
       "11": {
         "description": "Beverages",
         "shock": 0.006270000000000001,
-        "records": 85,
-        "employees": 43971.46756834537,
-        "wage_bill": 2255026469.807542,
-        "mean": 51283.85734004733,
-        "median": 35020.8828125,
-        "share_above_higher_rate": 0.24910563234033045
+        "records": 108,
+        "employees": 43769.92999994755,
+        "wage_bill": 2086864988.8765824,
+        "mean": 47678.051778448884,
+        "median": 32012.2890625,
+        "share_above_higher_rate": 0.3167952581722659
       },
       "12": {
         "description": "Tobacco",
         "shock": 0.00472,
-        "records": 14,
-        "employees": 1889.127514243126,
-        "wage_bill": 253314526.35988906,
-        "mean": 134090.75059783823,
+        "records": 16,
+        "employees": 1523.3888025283813,
+        "wage_bill": 165635273.63671553,
+        "mean": 108728.16799086961,
         "median": 102383.1640625,
         "share_above_higher_rate": 1.0
       },
       "13": {
         "description": "Textiles",
         "shock": 0.00478,
-        "records": 92,
-        "employees": 14711.43934058398,
-        "wage_bill": 504201021.06257325,
-        "mean": 34272.71862323151,
+        "records": 40,
+        "employees": 11962.728715777397,
+        "wage_bill": 342296252.64956766,
+        "mean": 28613.55973057553,
         "median": 24655.080078125,
-        "share_above_higher_rate": 0.06115790681563515
+        "share_above_higher_rate": 0.02212877059143132
       },
       "14": {
         "description": "Wearing apparel",
         "shock": 0.01465,
-        "records": 96,
-        "employees": 47701.33854841348,
-        "wage_bill": 2309462126.6718593,
-        "mean": 48415.038171893626,
-        "median": 25681.810546875,
-        "share_above_higher_rate": 0.3465954319271825
+        "records": 100,
+        "employees": 45598.30875902809,
+        "wage_bill": 1938408152.9368768,
+        "mean": 42510.527379002575,
+        "median": 28037.3984375,
+        "share_above_higher_rate": 0.22717672444650303
       },
       "15": {
         "description": "Leather",
         "shock": 0.007850000000000001,
         "records": 2,
-        "employees": 213.96073293685913,
-        "wage_bill": 4974807.687787816,
-        "mean": 23251.03125,
+        "employees": 227.71357488632202,
+        "wage_bill": 5291492.001707258,
+        "mean": 23237.49036195514,
         "median": 23251.03125,
         "share_above_higher_rate": 0.0
       },
       "16": {
         "description": "Wood products",
         "shock": 0.00017,
-        "records": 94,
-        "employees": 30719.73579706438,
-        "wage_bill": 1140745158.2158148,
-        "mean": 37133.950817533594,
-        "median": 28361.765625,
-        "share_above_higher_rate": 0.15758423734433558
+        "records": 144,
+        "employees": 35139.25378493313,
+        "wage_bill": 1631880892.3089132,
+        "mean": 46440.39689336331,
+        "median": 47119.84375,
+        "share_above_higher_rate": 0.23760537372346396
       },
       "17": {
         "description": "Paper",
         "shock": 0.0015900000000000003,
-        "records": 111,
-        "employees": 55959.31744709052,
-        "wage_bill": 2383138758.662046,
-        "mean": 42586.98760783316,
-        "median": 33528.66015625,
-        "share_above_higher_rate": 0.1771207102473398
+        "records": 109,
+        "employees": 57264.920578449965,
+        "wage_bill": 1944607873.0584881,
+        "mean": 33958.099538346105,
+        "median": 27687.822265625,
+        "share_above_higher_rate": 0.11152576590422876
       },
       "18": {
         "description": "Printing",
         "shock": 0.0047,
-        "records": 153,
-        "employees": 57290.211444824934,
-        "wage_bill": 2504376529.533635,
-        "mean": 43713.864312502155,
-        "median": 36292.13671875,
-        "share_above_higher_rate": 0.17761610151407148
-      },
-      "19": {
-        "description": "Coke and refined petroleum",
-        "shock": 0.00255,
-        "records": 10,
-        "employees": 5417.720474809408,
-        "wage_bill": 383111034.23567593,
-        "mean": 70714.43349966362,
-        "median": 49313.8984375,
-        "share_above_higher_rate": 0.47282159128131934
+        "records": 162,
+        "employees": 53118.13855292648,
+        "wage_bill": 2010917528.5528536,
+        "mean": 37857.45478541557,
+        "median": 37740.03515625,
+        "share_above_higher_rate": 0.0748911256247874
       },
       "20": {
         "description": "Chemicals",
         "shock": 0.012520000000000002,
-        "records": 128,
-        "employees": 61440.524504523724,
-        "wage_bill": 2579874912.1011147,
-        "mean": 41989.793103266304,
+        "records": 210,
+        "employees": 54373.34259603731,
+        "wage_bill": 3478572581.484837,
+        "mean": 63975.69866779448,
         "median": 30756.79296875,
-        "share_above_higher_rate": 0.1265911612536671
-      },
-      "21": {
-        "description": "Pharmaceuticals",
-        "shock": 0.01301,
-        "records": 321,
-        "employees": 132984.31591805536,
-        "wage_bill": 6988871788.421132,
-        "mean": 52554.10564902751,
-        "median": 39083.71875,
-        "share_above_higher_rate": 0.36273441558455627
+        "share_above_higher_rate": 0.12760245503775647
       },
       "22": {
         "description": "Rubber and plastic products",
         "shock": 0.00196,
-        "records": 313,
-        "employees": 146671.6839196682,
-        "wage_bill": 5878051599.910549,
-        "mean": 40076.25359459258,
-        "median": 34125.515625,
-        "share_above_higher_rate": 0.248796894095365
+        "records": 300,
+        "employees": 163793.59877596516,
+        "wage_bill": 7955604673.176812,
+        "mean": 48570.91322633669,
+        "median": 33753.30859375,
+        "share_above_higher_rate": 0.16400392401746303
       },
       "23": {
         "description": "Other non-metallic mineral products",
         "shock": 0.0025000000000000005,
-        "records": 166,
-        "employees": 67504.42758641392,
-        "wage_bill": 2223384284.940403,
-        "mean": 32936.86598696359,
-        "median": 27270.1171875,
-        "share_above_higher_rate": 0.19248697670564036
+        "records": 176,
+        "employees": 71014.62285665795,
+        "wage_bill": 2789353797.9959393,
+        "mean": 39278.58356195472,
+        "median": 32854.71875,
+        "share_above_higher_rate": 0.2912350472846579
       },
       "24": {
         "description": "Basic metals (incl. steel)",
         "shock": 0.012625,
-        "records": 176,
-        "employees": 78990.4760920927,
-        "wage_bill": 4332811826.112172,
-        "mean": 54852.33208444867,
-        "median": 55993.42578125,
-        "share_above_higher_rate": 0.5661404717379617
+        "records": 108,
+        "employees": 74160.75390699506,
+        "wage_bill": 3896789073.2285194,
+        "mean": 52545.16530556687,
+        "median": 47962.2734375,
+        "share_above_higher_rate": 0.42184388339383166
       },
       "25": {
         "description": "Fabricated metal products",
         "shock": 0.0030800000000000003,
-        "records": 502,
-        "employees": 211638.8823608486,
-        "wage_bill": 10607015493.927376,
-        "mean": 50118.46299510408,
-        "median": 42851.5390625,
-        "share_above_higher_rate": 0.34408823559105395
+        "records": 535,
+        "employees": 210373.76100682653,
+        "wage_bill": 12091700202.75863,
+        "mean": 57477.22598526088,
+        "median": 44030.9375,
+        "share_above_higher_rate": 0.35018357827672664
       },
       "26": {
         "description": "Computer electronic and optical products",
         "shock": 0.01786,
-        "records": 327,
-        "employees": 92896.85054034181,
-        "wage_bill": 6433625338.21327,
-        "mean": 69255.5807951678,
-        "median": 57874.5,
-        "share_above_higher_rate": 0.5508150911402551
+        "records": 370,
+        "employees": 124685.77373440191,
+        "wage_bill": 6158251402.033691,
+        "mean": 49390.1687224689,
+        "median": 32980.8359375,
+        "share_above_higher_rate": 0.3967396109125545
       },
       "27": {
         "description": "Electrical equipment",
         "shock": 0.01263,
-        "records": 232,
-        "employees": 69841.6220670268,
-        "wage_bill": 2895851469.251637,
-        "mean": 41463.118747048815,
-        "median": 32293.099609375,
-        "share_above_higher_rate": 0.18117620603394002
+        "records": 196,
+        "employees": 50529.16276977956,
+        "wage_bill": 2231690088.4764132,
+        "mean": 44166.37771427989,
+        "median": 40637.203125,
+        "share_above_higher_rate": 0.26325569545783933
       },
       "28": {
         "description": "Machinery and equipment n.e.c.",
         "shock": 0.01801,
-        "records": 398,
-        "employees": 141238.86397940386,
-        "wage_bill": 7648163877.241596,
-        "mean": 54150.56211693184,
-        "median": 39425.66015625,
-        "share_above_higher_rate": 0.32511133134721254
+        "records": 384,
+        "employees": 156615.8619374279,
+        "wage_bill": 8726515276.292313,
+        "mean": 55719.23027680799,
+        "median": 40051.83984375,
+        "share_above_higher_rate": 0.3902498083134546
       },
       "29": {
         "description": "Motor vehicles trailers and semi-trailers",
         "shock": 0.027425,
-        "records": 311,
-        "employees": 190281.82989082625,
-        "wage_bill": 7815164111.629894,
-        "mean": 41071.520681264345,
-        "median": 31450.669921875,
-        "share_above_higher_rate": 0.29756469126704166
+        "records": 240,
+        "employees": 119810.93122297898,
+        "wage_bill": 5397505135.721491,
+        "mean": 45050.18933269324,
+        "median": 32293.099609375,
+        "share_above_higher_rate": 0.3619066912740799
       },
       "30": {
         "description": "Other transport equipment (incl. aerospace)",
         "shock": 0.015690000000000003,
-        "records": 380,
-        "employees": 140475.0016689822,
-        "wage_bill": 6857666134.620251,
-        "mean": 48817.69747744711,
-        "median": 46641.1953125,
-        "share_above_higher_rate": 0.3688053736535926
+        "records": 354,
+        "employees": 132834.92994456738,
+        "wage_bill": 6311746718.554388,
+        "mean": 47515.71534074892,
+        "median": 38648.62890625,
+        "share_above_higher_rate": 0.34913875234054986
       },
       "31": {
         "description": "Furniture",
         "shock": 0.006350000000000001,
-        "records": 165,
-        "employees": 51194.925898715854,
-        "wage_bill": 1511977165.778485,
-        "mean": 29533.730916415112,
-        "median": 30327.431640625,
-        "share_above_higher_rate": 0.058943795714493194
+        "records": 181,
+        "employees": 55777.72086956538,
+        "wage_bill": 2316389954.5074797,
+        "mean": 41528.94593747012,
+        "median": 31292.85546875,
+        "share_above_higher_rate": 0.15170477892105383
       },
       "32": {
         "description": "Other manufacturing",
         "shock": 0.01391,
-        "records": 204,
-        "employees": 134455.3429510072,
-        "wage_bill": 5481796127.502269,
-        "mean": 40770.385223737256,
-        "median": 28080.955078125,
-        "share_above_higher_rate": 0.21112583134653287
+        "records": 224,
+        "employees": 126147.10105058551,
+        "wage_bill": 4504671201.191294,
+        "mean": 35709.66882056926,
+        "median": 28078.955078125,
+        "share_above_higher_rate": 0.15331225839264068
       }
     }
   },
@@ -274,62 +254,62 @@
       "sha256": "5ec5fe60b9aaae2555996cbb66f8d4c29868105e59384b95d85db36462728baf",
       "licence": "Open Government Licence v3.0",
       "manufacturing_section_c": {
-        "mean_uprated": 47391.149046926694,
-        "median_uprated": 40209.768615131565
+        "mean_uprated": 47391.1490429542,
+        "median_uprated": 40209.768611761036
       },
-      "uprating_factor": 1.0800367610833081,
+      "uprating_factor": 1.0800367609927757,
       "expected_displaced_weighted_mean": {
-        "model": 47654.38443050254,
-        "ashe": 52016.73006882034,
-        "divisions": 22,
-        "weight_covered": 0.9995777561400386
+        "model": 47751.73050908966,
+        "ashe": 49499.617061095945,
+        "divisions": 20,
+        "weight_covered": 0.9995931560888839
       },
       "expected_displaced_weighted_mean_of_division_medians": {
-        "model": 37878.17599167877,
-        "ashe": 45362.942627417484,
-        "divisions": 21,
-        "weight_covered": 0.9994982201292513
+        "model": 35379.5242200784,
+        "ashe": 43594.38679305322,
+        "divisions": 19,
+        "weight_covered": 0.9994920135989107
       },
-      "model_over_ashe_mean": 0.916135719555108,
-      "model_over_ashe_median": 0.8350026210333432,
+      "model_over_ashe_mean": 0.9646888873938375,
+      "model_over_ashe_median": 0.8115614606079546,
       "ashe_mean_with_ashe_job_counts": {
-        "ashe": 51930.396921383755,
-        "divisions": 21
+        "ashe": 50905.985779268856,
+        "divisions": 19
       },
-      "loss_weighted_ratio_of_means": 0.9680023830821233,
-      "loss_weighted_ratio_of_medians": 0.8802294876908873,
+      "loss_weighted_ratio_of_means": 0.9899118915364155,
+      "loss_weighted_ratio_of_medians": 0.8334436322659251,
       "share_above_higher_rate": {
-        "model": 0.32602632817632304,
-        "ashe_interpolated": 0.4346959747027898,
-        "ashe_lower_bound": 0.3840545967426933,
-        "ashe_upper_bound": 0.4773424664704632,
-        "divisions": 15,
-        "weight_covered": 0.921070104386893
+        "model": 0.3271439406908297,
+        "ashe_interpolated": 0.40620796611973836,
+        "ashe_lower_bound": 0.35479436035421724,
+        "ashe_upper_bound": 0.4470056921755452,
+        "divisions": 13,
+        "weight_covered": 0.9057900912749003
       },
       "by_division": {
         "10": {
-          "ashe_mean": 38811.87703526143,
-          "ashe_median": 33390.52450932766,
+          "ashe_mean": 38811.87703200809,
+          "ashe_median": 33390.52450652875,
           "ashe_jobs_thousand": 315.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.18812946819729193,
+            "interpolated": 0.18812946816466092,
             "lower_bound": 0.09999999999999998,
             "upper_bound": 0.19999999999999996
           },
-          "model_over_ashe_mean": 0.9619216189533057,
-          "model_over_ashe_median": 1.0327305296706866
+          "model_over_ashe_mean": 1.0103902445166137,
+          "model_over_ashe_median": 1.0293665748505842
         },
         "11": {
-          "ashe_mean": 50067.80415191946,
-          "ashe_median": 42369.086111565426,
+          "ashe_mean": 50067.8041477226,
+          "ashe_median": 42369.0861080139,
           "ashe_jobs_thousand": 48.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.38198249692261055,
+            "interpolated": 0.3819824968726919,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 1.024288127045437,
-          "model_over_ashe_median": 0.8265668681237003
+          "model_over_ashe_mean": 0.9522696788893943,
+          "model_over_ashe_median": 0.7555576955540005
         },
         "12": {
           "ashe_mean": null,
@@ -340,216 +320,192 @@
           "model_over_ashe_median": null
         },
         "13": {
-          "ashe_mean": 32700.057007967105,
-          "ashe_median": 29549.26576485877,
+          "ashe_mean": 32700.05700522607,
+          "ashe_median": 29549.265762381845,
           "ashe_jobs_thousand": 37.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.0480935435336163,
-          "model_over_ashe_median": 0.8343720034981668
+          "model_over_ashe_mean": 0.8750308822398247,
+          "model_over_ashe_median": 0.8343720035681068
         },
         "14": {
-          "ashe_mean": 30536.419364488913,
-          "ashe_median": 26585.536888770064,
+          "ashe_mean": 30536.419361929242,
+          "ashe_median": 26585.536886541573,
           "ashe_jobs_thousand": 14.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.5854851085846668,
-          "model_over_ashe_median": 0.9660068425296009
+          "model_over_ashe_mean": 1.3921254772916123,
+          "model_over_ashe_median": 1.0546109547140048
         },
         "15": {
-          "ashe_mean": 35511.392697066956,
+          "ashe_mean": 35511.39269409027,
           "ashe_median": null,
           "ashe_jobs_thousand": null,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.6547485041869509,
+          "model_over_ashe_mean": 0.6543671931465047,
           "model_over_ashe_median": null
         },
         "16": {
-          "ashe_mean": 40474.809636301405,
-          "ashe_median": 34950.20559600807,
+          "ashe_mean": 40474.80963290867,
+          "ashe_median": 34950.20559307842,
           "ashe_jobs_thousand": 58.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.9174583191672029,
-          "model_over_ashe_median": 0.8114906662591826
+          "model_over_ashe_mean": 1.1473901252299956,
+          "model_over_ashe_median": 1.348199329600844
         },
         "17": {
-          "ashe_mean": 46428.404278097034,
-          "ashe_median": 38290.003272305985,
+          "ashe_mean": 46428.40427420525,
+          "ashe_median": 38290.00326909638,
           "ashe_jobs_thousand": 45.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.28251246850949874,
+            "interpolated": 0.2825124684744508,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 0.917261496922131,
-          "model_over_ashe_median": 0.8756504907509444
+          "model_over_ashe_mean": 0.7314078540754972,
+          "model_over_ashe_median": 0.7231083808230351
         },
         "18": {
-          "ashe_mean": 38429.65202551406,
-          "ashe_median": 33172.89710196938,
+          "ashe_mean": 38429.65202229275,
+          "ashe_median": 33172.8970991887,
           "ashe_jobs_thousand": 54.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.137503516385728,
-          "model_over_ashe_median": 1.094029761922586
-        },
-        "19": {
-          "ashe_mean": 70412.88863515017,
-          "ashe_median": 67731.0493537042,
-          "ashe_jobs_thousand": 10.0,
-          "ashe_share_above_higher_rate": {
-            "interpolated": 0.6333653411291349,
-            "lower_bound": 0.6,
-            "upper_bound": 0.7
-          },
-          "model_over_ashe_mean": 1.0042825237021011,
-          "model_over_ashe_median": 0.7280840752957126
+          "model_over_ashe_mean": 0.985110527762644,
+          "model_over_ashe_median": 1.1376767920934163
         },
         "20": {
-          "ashe_mean": 54217.08938064931,
-          "ashe_median": 42415.74369964422,
+          "ashe_mean": 54217.08937610465,
+          "ashe_median": 42415.743696088786,
           "ashe_jobs_thousand": 89.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.3746971999151788,
+            "interpolated": 0.37469719985057626,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 0.7744752361836107,
-          "model_over_ashe_median": 0.7251268110856673
-        },
-        "21": {
-          "ashe_mean": 72035.64386867783,
-          "ashe_median": 56068.38039282221,
-          "ashe_jobs_thousand": 76.0,
-          "ashe_share_above_higher_rate": {
-            "interpolated": 0.5913617071027244,
-            "lower_bound": 0.5,
-            "upper_bound": 0.6
-          },
-          "model_over_ashe_mean": 0.7295569641167435,
-          "model_over_ashe_median": 0.6970723690638911
+          "model_over_ashe_mean": 1.1799913902421844,
+          "model_over_ashe_median": 0.72512681114645
         },
         "22": {
-          "ashe_mean": 40620.182584343216,
-          "ashe_median": 35185.54560624812,
+          "ashe_mean": 40620.18258093829,
+          "ashe_median": 35185.54560329874,
           "ashe_jobs_thousand": 142.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.986609390821392,
-          "model_over_ashe_median": 0.9698731407177645
+          "model_over_ashe_mean": 1.1957335034020604,
+          "model_over_ashe_median": 0.9592947335335773
         },
         "23": {
-          "ashe_mean": 45189.926124162805,
-          "ashe_median": 40054.351325211675,
+          "ashe_mean": 45189.926120374825,
+          "ashe_median": 40054.35132185418,
           "ashe_jobs_thousand": 80.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.31539625024924944,
+            "interpolated": 0.31539625018741746,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 0.7288541675520117,
-          "model_over_ashe_median": 0.6808278323143181
+          "model_over_ashe_mean": 0.8691889306772986,
+          "model_over_ashe_median": 0.8202534223060564
         },
         "24": {
-          "ashe_mean": 51778.58238147542,
-          "ashe_median": 47328.61491845998,
+          "ashe_mean": 51778.58237713516,
+          "ashe_median": 47328.614914492726,
           "ashe_jobs_thousand": 69.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.44330123028912194,
+            "interpolated": 0.4433012302078957,
             "lower_bound": 0.4,
             "upper_bound": 0.5
           },
-          "model_over_ashe_mean": 1.0593633421696949,
-          "model_over_ashe_median": 1.1830776344864133
+          "model_over_ashe_mean": 1.014805019628545,
+          "model_over_ashe_median": 1.0133884865245282
         },
         "25": {
-          "ashe_mean": 45075.982245868516,
-          "ashe_median": 38318.94825750302,
+          "ashe_mean": 45075.98224209009,
+          "ashe_median": 38318.94825429099,
           "ashe_jobs_thousand": 251.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.27877135753435,
+            "interpolated": 0.27877135746889226,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 1.1118662422425134,
-          "model_over_ashe_median": 1.1182858875598047
+          "model_over_ashe_mean": 1.2751186580154212,
+          "model_over_ashe_median": 1.1490643534317093
         },
         "26": {
-          "ashe_mean": 49798.874998409716,
-          "ashe_median": 42671.06438996432,
+          "ashe_mean": 49798.8749942354,
+          "ashe_median": 42671.06438638748,
           "ashe_jobs_thousand": 126.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.38447789529443466,
+            "interpolated": 0.3844778952502306,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 1.3907057297454897,
-          "model_over_ashe_median": 1.3562937983241714
+          "model_over_ashe_mean": 0.9917928613484982,
+          "model_over_ashe_median": 0.7729086773851659
         },
         "27": {
-          "ashe_mean": 48297.83990785613,
-          "ashe_median": 43052.1013592745,
+          "ashe_mean": 48297.83990380763,
+          "ashe_median": 43052.10135566572,
           "ashe_jobs_thousand": 94.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.38187233917771435,
+            "interpolated": 0.3818723391239963,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 0.8584880571502417,
-          "model_over_ashe_median": 0.7500934586185596
+          "model_over_ashe_mean": 0.9144586549262624,
+          "model_over_ashe_median": 0.9439075409881725
         },
         "28": {
-          "ashe_mean": 50234.56182783072,
-          "ashe_median": 42126.40185135,
+          "ashe_mean": 50234.561823619886,
+          "ashe_median": 42126.401847818815,
           "ashe_jobs_thousand": 185.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.3477065379248876,
+            "interpolated": 0.3477065378535953,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 1.0779543037027466,
-          "model_over_ashe_median": 0.9358895709956427
+          "model_over_ashe_mean": 1.1091811743565216,
+          "model_over_ashe_median": 0.9507538761187545
         },
         "29": {
-          "ashe_mean": 56840.714680672885,
-          "ashe_median": 50890.14414180829,
+          "ashe_mean": 56840.7146759083,
+          "ashe_median": 50890.1441375425,
           "ashe_jobs_thousand": 164.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.5115948384418206,
+            "interpolated": 0.5115948383630349,
             "lower_bound": 0.5,
             "upper_bound": 0.6
           },
-          "model_over_ashe_mean": 0.7225722074748927,
-          "model_over_ashe_median": 0.6180110206454891
+          "model_over_ashe_mean": 0.7925690165853523,
+          "model_over_ashe_median": 0.6345649075407481
         },
         "30": {
-          "ashe_mean": 56941.374106805844,
-          "ashe_median": 54440.548986517446,
+          "ashe_mean": 56941.374102032816,
+          "ashe_median": 54440.548981954045,
           "ashe_jobs_thousand": 169.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.5884343981329988,
+            "interpolated": 0.5884343980436471,
             "lower_bound": 0.5,
             "upper_bound": 0.6
           },
-          "model_over_ashe_mean": 0.8573326204927717,
-          "model_over_ashe_median": 0.8567363147651393
+          "model_over_ashe_mean": 0.8344673111612282,
+          "model_over_ashe_median": 0.7099235703714385
         },
         "31": {
-          "ashe_mean": 35573.81882185757,
-          "ashe_median": 31381.5481300366,
+          "ashe_mean": 35573.81881887565,
+          "ashe_median": 31381.54812740609,
           "ashe_jobs_thousand": 64.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.8302097411669715,
-          "model_over_ashe_median": 0.9664096721728441
+          "model_over_ashe_mean": 1.167401963475303,
+          "model_over_ashe_median": 0.9971737322105332
         },
         "32": {
-          "ashe_mean": 41082.00630338244,
-          "ashe_median": 36733.88630693715,
+          "ashe_mean": 41082.0062999388,
+          "ashe_median": 36733.88630385799,
           "ashe_jobs_thousand": 70.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.23026182229583425,
+            "interpolated": 0.23026182225588143,
             "lower_bound": 0.19999999999999996,
             "upper_bound": 0.25
           },
-          "model_over_ashe_mean": 0.9924146577130648,
-          "model_over_ashe_median": 0.7644428047576862
+          "model_over_ashe_mean": 0.8692289407643282,
+          "model_over_ashe_median": 0.7643883591803898
         }
       }
     },
@@ -565,62 +521,62 @@
       "sha256": "d9d2ad3b89e303b33e754811383ed668746bb725d886bb1d6c66aba15a329bd0",
       "licence": "Open Government Licence v3.0",
       "manufacturing_section_c": {
-        "mean_uprated": 46968.94398603735,
-        "median_uprated": 40254.91600803326
+        "mean_uprated": 46968.94398158547,
+        "median_uprated": 40254.91600421776
       },
-      "uprating_factor": 1.0372999996916377,
+      "uprating_factor": 1.0372999995933188,
       "expected_displaced_weighted_mean": {
-        "model": 47654.38443050254,
-        "ashe": 51035.18305970446,
-        "divisions": 22,
-        "weight_covered": 0.9995777561400386
+        "model": 47751.73050908966,
+        "ashe": 49036.32680357146,
+        "divisions": 20,
+        "weight_covered": 0.9995931560888839
       },
       "expected_displaced_weighted_mean_of_division_medians": {
-        "model": 37869.52193299833,
-        "ashe": 44728.72269537741,
-        "divisions": 21,
-        "weight_covered": 0.998923546641391
+        "model": 35378.297014818796,
+        "ashe": 43168.377670744994,
+        "divisions": 20,
+        "weight_covered": 0.9995931560888839
       },
-      "model_over_ashe_mean": 0.9337555304691113,
-      "model_over_ashe_median": 0.8466488567291917,
+      "model_over_ashe_mean": 0.9738031704612052,
+      "model_over_ashe_median": 0.8195419639036957,
       "ashe_mean_with_ashe_job_counts": {
-        "ashe": 50918.306666674165,
-        "divisions": 22
+        "ashe": 50069.14902018161,
+        "divisions": 20
       },
-      "loss_weighted_ratio_of_means": 0.9808870074308085,
-      "loss_weighted_ratio_of_medians": 0.8852293691315855,
+      "loss_weighted_ratio_of_means": 1.00455632902539,
+      "loss_weighted_ratio_of_medians": 0.8385340521966171,
       "share_above_higher_rate": {
-        "model": 0.3259219896310925,
-        "ashe_interpolated": 0.42211468672847846,
-        "ashe_lower_bound": 0.3651159438361979,
-        "ashe_upper_bound": 0.4550160022632107,
-        "divisions": 14,
-        "weight_covered": 0.9204158948882453
+        "model": 0.3271439406908297,
+        "ashe_interpolated": 0.3964237173154254,
+        "ashe_lower_bound": 0.347935922331549,
+        "ashe_upper_bound": 0.4362480132245677,
+        "divisions": 13,
+        "weight_covered": 0.9057900912749003
       },
       "by_division": {
         "10": {
-          "ashe_mean": 40559.46728794272,
-          "ashe_median": 34795.191189656296,
+          "ashe_mean": 40559.467284098355,
+          "ashe_median": 34795.191186358286,
           "ashe_jobs_thousand": 330.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.21570927672285378,
+            "interpolated": 0.21570927667547535,
             "lower_bound": 0.19999999999999996,
             "upper_bound": 0.25
           },
-          "model_over_ashe_mean": 0.920475195774421,
-          "model_over_ashe_median": 0.9910396489716953
+          "model_over_ashe_mean": 0.9668554483183261,
+          "model_over_ashe_median": 0.9878114955501507
         },
         "11": {
-          "ashe_mean": 50751.56216491288,
-          "ashe_median": 43494.507637070215,
+          "ashe_mean": 50751.56216010247,
+          "ashe_median": 43494.50763294765,
           "ashe_jobs_thousand": 51.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.3799499476034701,
+            "interpolated": 0.3799499475357334,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 1.0104882520345837,
-          "model_over_ashe_median": 0.8051794287389938
+          "model_over_ashe_mean": 0.9394400832045762,
+          "model_over_ashe_median": 0.7360076203794127
         },
         "12": {
           "ashe_mean": null,
@@ -631,214 +587,200 @@
           "model_over_ashe_median": null
         },
         "13": {
-          "ashe_mean": 35092.377639567945,
-          "ashe_median": 30468.612890942473,
+          "ashe_mean": 35092.37763624177,
+          "ashe_median": 30468.61288805455,
           "ashe_jobs_thousand": 37.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.9766428189974725,
-          "model_over_ashe_median": 0.8091960131684995
+          "model_over_ashe_mean": 0.8153782005646941,
+          "model_over_ashe_median": 0.809196013245198
         },
         "14": {
-          "ashe_mean": 27661.99028177681,
-          "ashe_median": 26324.288202174474,
+          "ashe_mean": 27661.99027915491,
+          "ashe_median": 26324.288199679366,
           "ashe_jobs_thousand": 13.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.7502369742277195,
-          "model_over_ashe_median": 0.9755937311442137
+          "model_over_ashe_mean": 1.5367848426668342,
+          "model_over_ashe_median": 1.065077172261072
         },
         "15": {
-          "ashe_mean": 35010.32720959234,
-          "ashe_median": 26967.310471983317,
+          "ashe_mean": 35010.32720627394,
+          "ashe_median": 26967.310469427262,
           "ashe_jobs_thousand": 7.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.6641192214744438,
-          "model_over_ashe_median": 0.862193182896596
+          "model_over_ashe_mean": 0.6637324531428808,
+          "model_over_ashe_median": 0.8621931829783176
         },
         "16": {
-          "ashe_mean": 36697.91057909067,
-          "ashe_median": 33675.42583998917,
+          "ashe_mean": 36697.91057561231,
+          "ashe_median": 33675.425836797294,
           "ashe_jobs_thousand": 50.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.0118818818718078,
-          "model_over_ashe_median": 0.8422095613508394
+          "model_over_ashe_mean": 1.2654779567811523,
+          "model_over_ashe_median": 1.399235275549565
         },
         "17": {
-          "ashe_mean": 47270.69455594765,
-          "ashe_median": 39853.27344815266,
+          "ashe_mean": 47270.69455146717,
+          "ashe_median": 39853.27344437522,
           "ashe_jobs_thousand": 51.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.27940060026604685,
+            "interpolated": 0.27940060020251034,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 0.9009173232567791,
-          "model_over_ashe_median": 0.8413025394229987
+          "model_over_ashe_mean": 0.7183753033578417,
+          "model_over_ashe_median": 0.6947439914633357
         },
         "18": {
-          "ashe_mean": 38197.12026864499,
-          "ashe_median": 32136.072640446782,
+          "ashe_mean": 38197.12026502453,
+          "ashe_median": 32136.07263740081,
           "ashe_jobs_thousand": 54.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 1.1444282711643505,
-          "model_over_ashe_median": 1.1293270688301953
-        },
-        "19": {
-          "ashe_mean": 87558.907893971,
-          "ashe_median": null,
-          "ashe_jobs_thousand": 7.0,
-          "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.8076212369539246,
-          "model_over_ashe_median": null
+          "model_over_ashe_mean": 0.9911075631552261,
+          "model_over_ashe_median": 1.17438230807106
         },
         "20": {
-          "ashe_mean": 47189.57769597176,
-          "ashe_median": 39589.79924823098,
+          "ashe_mean": 47189.57769149897,
+          "ashe_median": 39589.79924447852,
           "ashe_jobs_thousand": 79.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.29805343502821113,
+            "interpolated": 0.29805343494374203,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 0.8898107411300413,
-          "model_over_ashe_median": 0.7768868130879529
-        },
-        "21": {
-          "ashe_mean": 67844.39901983163,
-          "ashe_median": 55312.67399355698,
-          "ashe_jobs_thousand": 70.0,
-          "ashe_share_above_higher_rate": {
-            "interpolated": 0.5840656048425351,
-            "lower_bound": 0.5,
-            "upper_bound": 0.6
-          },
-          "model_over_ashe_mean": 0.7746270349253943,
-          "model_over_ashe_median": 0.7065960823834446
+          "model_over_ashe_mean": 1.3557167026591015,
+          "model_over_ashe_median": 0.776886813161589
         },
         "22": {
-          "ashe_mean": 40780.10099787713,
-          "ashe_median": 35214.88276953153,
+          "ashe_mean": 40780.10099401185,
+          "ashe_median": 35214.88276619374,
           "ashe_jobs_thousand": 132.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.9827404203015291,
-          "model_over_ashe_median": 0.9690651491966895
+          "model_over_ashe_mean": 1.1910444565468055,
+          "model_over_ashe_median": 0.9584955547872263
         },
         "23": {
-          "ashe_mean": 44660.64029672355,
-          "ashe_median": 39705.4581981966,
+          "ashe_mean": 44660.64029249046,
+          "ashe_median": 39705.45819443317,
           "ashe_jobs_thousand": 77.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.2946517630020541,
+            "interpolated": 0.29465176292350437,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 0.7374920235834582,
-          "model_over_ashe_median": 0.6868102881819557
+          "model_over_ashe_mean": 0.8794899335233957,
+          "model_over_ashe_median": 0.8274610152869696
         },
         "24": {
-          "ashe_mean": 51046.881474825095,
-          "ashe_median": 46184.84891627044,
+          "ashe_mean": 51046.88146998669,
+          "ashe_median": 46184.848911892885,
           "ashe_jobs_thousand": 71.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.4283523895579916,
+            "interpolated": 0.42835238947442456,
             "lower_bound": 0.4,
             "upper_bound": 0.5
           },
-          "model_over_ashe_mean": 1.07454815063483,
-          "model_over_ashe_median": 1.2123765064764367
+          "model_over_ashe_mean": 1.0293511335547716,
+          "model_over_ashe_median": 1.0384850133210983
         },
         "25": {
-          "ashe_mean": 45416.20961649894,
-          "ashe_median": 38936.50770842519,
+          "ashe_mean": 45416.20961219423,
+          "ashe_median": 38936.50770473465,
           "ashe_jobs_thousand": 260.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.28301964344459096,
+            "interpolated": 0.28301964336988406,
             "lower_bound": 0.25,
             "upper_bound": 0.30000000000000004
           },
-          "model_over_ashe_mean": 1.1035368961503313,
-          "model_over_ashe_median": 1.1005491140446493
+          "model_over_ashe_mean": 1.2655663358095006,
+          "model_over_ashe_median": 1.1308394125610262
         },
         "26": {
-          "ashe_mean": 51977.235844548515,
-          "ashe_median": 44412.62186679728,
+          "ashe_mean": 51977.235839621935,
+          "ashe_median": 44412.62186258769,
           "ashe_jobs_thousand": 130.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.4108036361987477,
+            "interpolated": 0.41080363612618975,
             "lower_bound": 0.4,
             "upper_bound": 0.5
           },
-          "model_over_ashe_mean": 1.3324213892846222,
-          "model_over_ashe_median": 1.3031092866703007
+          "model_over_ashe_mean": 0.9502269200090682,
+          "model_over_ashe_median": 0.7426005165725736
         },
         "27": {
-          "ashe_mean": 49719.65612521964,
-          "ashe_median": 43348.24833711369,
+          "ashe_mean": 49719.65612050704,
+          "ashe_median": 43348.248333004994,
           "ashe_jobs_thousand": 89.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.3961906754780312,
+            "interpolated": 0.3961906754217779,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 0.8339381640658048,
-          "model_over_ashe_median": 0.7449689629494545
+          "model_over_ashe_mean": 0.8883081895665671,
+          "model_over_ashe_median": 0.9374589444265773
         },
         "28": {
-          "ashe_mean": 49415.41603531008,
-          "ashe_median": 42714.769227302015,
+          "ashe_mean": 49415.416030626315,
+          "ashe_median": 42714.76922325336,
           "ashe_jobs_thousand": 189.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.3424054460848047,
+            "interpolated": 0.3424054460083953,
             "lower_bound": 0.30000000000000004,
             "upper_bound": 0.4
           },
-          "model_over_ashe_mean": 1.0958232564153305,
-          "model_over_ashe_median": 0.922998318133258
+          "model_over_ashe_mean": 1.12756776634795,
+          "model_over_ashe_median": 0.9376578774056985
         },
         "29": {
-          "ashe_mean": 54677.431473745826,
-          "ashe_median": 49672.977625233514,
+          "ashe_mean": 54677.43146856331,
+          "ashe_median": 49672.97762052534,
           "ashe_jobs_thousand": 153.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.4852878453217996,
+            "interpolated": 0.4852878452043837,
             "lower_bound": 0.4,
             "upper_bound": 0.5
           },
-          "model_over_ashe_mean": 0.7511603887425736,
-          "model_over_ashe_median": 0.6331545122815083
+          "model_over_ashe_mean": 0.8239265840165657,
+          "model_over_ashe_median": 0.6501140289208511
         },
         "30": {
-          "ashe_mean": 58290.45110267177,
-          "ashe_median": 52668.492564343025,
+          "ashe_mean": 58290.45109714679,
+          "ashe_median": 52668.49255935092,
           "ashe_jobs_thousand": 128.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.5612320797848134,
+            "interpolated": 0.5612320796631718,
             "lower_bound": 0.5,
             "upper_bound": 0.6
           },
-          "model_over_ashe_mean": 0.8374904732073609,
-          "model_over_ashe_median": 0.8855616145747913
+          "model_over_ashe_mean": 0.8151543597005158,
+          "model_over_ashe_median": 0.7338092857451302
         },
         "31": {
-          "ashe_mean": 35861.01693933945,
-          "ashe_median": 31567.73597061573,
+          "ashe_mean": 35861.01693594042,
+          "ashe_median": 31567.73596762363,
           "ashe_jobs_thousand": 61.0,
           "ashe_share_above_higher_rate": null,
-          "model_over_ashe_mean": 0.823560886919988,
-          "model_over_ashe_median": 0.9607097470928785
+          "model_over_ashe_mean": 1.158052656779212,
+          "model_over_ashe_median": 0.9912923594154629
         },
         "32": {
-          "ashe_mean": 40382.29644799539,
-          "ashe_median": 34704.94608968312,
+          "ashe_mean": 40382.29644416781,
+          "ashe_median": 34704.94608639366,
           "ashe_jobs_thousand": 67.0,
           "ashe_share_above_higher_rate": {
-            "interpolated": 0.22506229116552956,
+            "interpolated": 0.22506229110586684,
             "lower_bound": 0.19999999999999996,
             "upper_bound": 0.25
           },
-          "model_over_ashe_mean": 1.0096103691438563,
-          "model_over_ashe_median": 0.8091340930355958
+          "model_over_ashe_mean": 0.8842901955796674,
+          "model_over_ashe_median": 0.8090764644389857
         }
       }
     }
+  },
+  "provenance": {
+    "policyengine_version": "6.31.4",
+    "model_version": "3.11.1",
+    "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+    "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
   }
 }

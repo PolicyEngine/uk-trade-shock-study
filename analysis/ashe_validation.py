@@ -55,6 +55,7 @@ from pathlib import Path
 import numpy as np
 
 from tariff_pipeline.exposure import load_us_export_intensity, sector_earnings_shocks
+from uk_trade_shock_study.microcosm import release_pins
 from tariff_pipeline.runner import _baseline_and_persons, _weighted_median, json_value
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -363,7 +364,7 @@ def main() -> None:
     }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "e3_ashe.json").write_text(
-        json.dumps(json_value(out), indent=2, allow_nan=False) + "\n"
+        json.dumps(json_value({**out, "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
     )
 
     bench = editions[BENCHMARK]

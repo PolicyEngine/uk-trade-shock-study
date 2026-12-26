@@ -1041,7 +1041,7 @@ def apply_partial_year_spell(
 
 #: NEW STYLE (CONTRIBUTION-BASED) JSA -- A LABELLED APPROXIMATION.
 #:
-#: policyengine-uk 2.174.1 has no entitlement formula for contributory JSA:
+#: policyengine-uk 3.11.1 has no entitlement formula for contributory JSA:
 #: ``jsa_contrib`` is ``adds = ["jsa_contrib_reported"]``, the amount the
 #: survey respondent reported. A worker the shock displaces was in work at
 #: interview, reports none, and so receives none in the shocked simulation.

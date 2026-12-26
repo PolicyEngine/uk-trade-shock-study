@@ -76,6 +76,11 @@ P = {
     # Energy Bills Support Scheme outturn, all UK (DATA: NAO, Energy bills
     # support: an update, November 2024, GBP 11,692m; GB alone 11,364m).
     "ebss_outturn_gbp_bn": 11.69,
+    # Energy Price Guarantee grants, financial year 2022-23 (DATA: DESNZ
+    # annual report and accounts 2023-24, GBP 20,253m). The NAO's GBP 23,999m
+    # is the whole scheme: this plus the GBP 3,157m provision at 31 March
+    # 2023 and GBP 589m spent in 2023-24, for prices to 30 June 2023.
+    "epg_outturn_gbp_bn": 20.253,
     # ASSUMPTION: simulated year.
     "sim_year": 2023,
     # ONS UK household count, for the weight reconciliation (DATA).
@@ -363,16 +368,23 @@ def main() -> None:
     epg_cushion = dE_counter - dE_realised
 
     # --- MEASURED automatic response ---------------------------------------
-    shocked = load_sim()
-    for var, raw in (("electricity_consumption", elec_raw),
-                     ("gas_consumption", gas_raw),
-                     ("domestic_energy_consumption", energy_raw)):
-        if var in shocked.tax_benefit_system.variables:
-            shocked.set_input(var, yr, raw * rebase * (1.0 + realised_rise))
+    # Both runs hold energy at the 2021-22 rebased level, so the only
+    # difference between them is the realised price rise.
+    def energy_run(scale):
+        run = load_sim()
+        for var, raw in (("electricity_consumption", elec_raw),
+                         ("gas_consumption", gas_raw),
+                         ("domestic_energy_consumption", energy_raw)):
+            if var not in run.tax_benefit_system.variables:
+                raise KeyError(f"energy input missing from this build: {var}")
+            run.set_input(var, yr, raw * rebase * scale)
+        return run
+
+    unshocked, shocked = energy_run(1.0), energy_run(1.0 + realised_rise)
 
     automatic, auto_change = {}, 0.0
     for v in UPRATED_CASH:
-        base_v = weighted(hh(v), w)
+        base_v = weighted(hh(v, unshocked), w)
         shock_v = weighted(hh(v, shocked), w)
         automatic[v] = {
             "baseline_gbp_bn": round(base_v / 1e9, 3),
@@ -384,7 +396,7 @@ def main() -> None:
     # --- The model's own instruments respond to the shocked input ----------
     native = {}
     for v in NATIVE_INSTRUMENTS:
-        base_v = weighted(hh(v), w)  # hh() raises if the variable is absent
+        base_v = weighted(hh(v, unshocked), w)  # hh() raises if the variable is absent
         shock_v = weighted(hh(v, shocked), w)
         native[v] = {
             "baseline_gbp_bn": round(base_v / 1e9, 3),
@@ -620,6 +632,64 @@ if __name__ == "__main__":
     main()
 
 
+def scaled_quantity_rates(res, factor):
+    """Cushioning rates with every household's energy use scaled by ``factor``.
+
+    The shock and the Guarantee scale with the bill; the flat payments do not.
+    """
+    d, shock = res["discretionary"], res["shock"]["counterfactual_aggregate_gbp_bn"]
+    flat = d["total_gbp_bn"] - d["epg_gbp_bn"]
+    flat_specific = d["energy_specific_gbp_bn"] - d["epg_gbp_bn"]
+    guarantee = 100 * d["epg_gbp_bn"] / shock
+    deciles = [guarantee + (x["cushioning_rate_pct"] - guarantee) / factor
+               for x in res["by_decile"] if x["decile"] != "all"]
+    return {
+        "full": guarantee + 100 * flat / (shock * factor),
+        "energy_specific": guarantee + 100 * flat_specific / (shock * factor),
+        "deciles": deciles,
+    }
+
+
+def outturn_macros(res) -> dict:
+    """The Guarantee against its 2022-23 cost, and the rates at lower quantities."""
+    from incidence import ENERGY_OBSERVED_DEMAND_FALL
+
+    # rebased mean bill against mean energy spending in the 2021-22 LCFS,
+    # rounded up to a whole per cent
+    lcfs = json.loads((RESULTS_DIR / "lcfs_validation.json").read_text())["lcfs"]
+    recorded = lcfs["2021-22"]["energy_mean_gbp_week"] * 365 / 7
+    bill_gap = abs(lcfs["2021-22"]["burden_basis"]["base_cap"] / recorded - 1)
+    epg = res["discretionary"]["epg_gbp_bn"]
+    factor = P["epg_outturn_gbp_bn"] / epg
+    matched = scaled_quantity_rates(res, factor)
+    # the other extreme: the whole gap is in prices, so the shock falls by the
+    # same amount as the Guarantee and quantities do not change
+    d, gap = res["discretionary"], epg - P["epg_outturn_gbp_bn"]
+    price_shock = res["shock"]["counterfactual_aggregate_gbp_bn"] - gap
+    demand = scaled_quantity_rates(res, 1 - ENERGY_OBSERVED_DEMAND_FALL)
+    # all consumer inflation at the September 2022 rate on mean 2021-22 spending;
+    # the measured rate already includes energy at the Guarantee price
+    all_cost = (P["ons_total_spend_yr"] * res["meta"]["weighted_households_m"] / 1e3
+                * P["cpi_sep_2022_yoy"])
+    cash = d["total_gbp_bn"] - epg
+    return {
+        "AllInflationCostBn": f"{all_cost:.0f}",
+        "AllInflationFullRatePct": f"{100 * d['total_gbp_bn'] / (all_cost + epg):.0f}",
+        "AllInflationCashRatePct": f"{100 * cash / all_cost:.0f}",
+        "LcfsBillGapPct": f"{np.ceil(100 * bill_gap):.0f}",
+        "EpgOutturnBn": f"{P['epg_outturn_gbp_bn']:.1f}",
+        "EpgOutturnExcessPct": f"{100 * (1 / factor - 1):.0f}",
+        "DemandFullRatePct": f"{demand['full']:.1f}",
+        "OutturnRebase": f"{factor * res['meta']['energy_rebase_factor']:.2f}",
+        "OutturnFullRatePct": f"{matched['full']:.1f}",
+        "OutturnEnergySpecificRatePct": f"{matched['energy_specific']:.1f}",
+        "OutturnPriceFullRatePct": f"{100 * (d['total_gbp_bn'] - gap) / price_shock:.1f}",
+        "OutturnPriceEnergySpecificRatePct":
+            f"{100 * (d['energy_specific_gbp_bn'] - gap) / price_shock:.1f}",
+        "OutturnDecilesAboveHundred": str(sum(r > 100 for r in matched["deciles"])),
+    }
+
+
 def emit_macros(res, path=None):
     path = path or RESULTS_DIR / "generated_secondstage.tex"
     """LaTeX macros for the manuscript, prefixed Ss."""
@@ -655,6 +725,8 @@ def emit_macros(res, path=None):
     add("EbssOutturnBn", f"{P['ebss_outturn_gbp_bn']:,.1f}")
     add("EbssExcessPct",
         f"{100 * (d['ebss_gbp_bn'] / P['ebss_outturn_gbp_bn'] - 1):.0f}")
+    for k, val in outturn_macros(res).items():
+        add(k, val)
     add("BenefitIncomeBn", f"{u['benefit_income_base_gbp_bn']:,.0f}")
     add("UpratingGapPp", f"{u['uprating_gap_pp']:.1f}")
     add("UpratingShortfallBn", f"{u['shortfall_gbp_bn']:,.1f}")
@@ -692,6 +764,7 @@ def emit_macros(res, path=None):
     add("OnsHouseholdsM", f"{mt['ons_uk_households_m']:.1f}")
     add("WeightExcessPct", f"{mt['weight_excess_pct']:.1f}")
     add("RebaseFactor", f"{mt['energy_rebase_factor']:.3f}")
+    add("EnergyMeanRaw", f"{mt['energy_mean_before_rebase']:,.0f}")
     add("SpendRebase", f"{mt['spend_rebase_factor']:.3f}")
     add("PersonsM", f"{res['meta']['weighted_persons_m']:.1f}")
     add("PolicyEngineVersion", mt["policyengine_uk_version"])

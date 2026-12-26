@@ -56,23 +56,27 @@ Usage: PYTHONPATH=. .venv/bin/python analysis/sensitivity_duration_takeup.py
 from __future__ import annotations
 
 import json
-import pickle
+import os
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
+from analysis.pass_cache import load_or_build
+from analysis.run_scenarios import source_households
 from tariff_pipeline.expectation import (
     _clustered_ratio_se,
     expected_household_changes,
     run_passes,
 )
+from uk_trade_shock_study.microcosm import release_pins
 from tariff_pipeline.runner import (
     _baseline_and_persons,
     _metrics,
     component_shares,
     cushion_components,
     json_value,
+    tax_benefit_rate,
 )
 from tariff_pipeline.shocks import (
     TradeShockScenario,
@@ -83,7 +87,8 @@ from tariff_pipeline.shocks import (
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-CACHE = ROOT / ".cache" / "e3_passes"
+#: Set E3_PASS_CACHE to share the passes ``run_scenarios.py --pass-cache`` wrote.
+CACHE = Path(os.environ.get("E3_PASS_CACHE") or ROOT / ".cache" / "e3_passes")
 PERIOD = 2026
 TAKEUP_GRID = (0.6, 0.8, 1.0)
 SPELLS = {"6m": 0.5, "3m": 0.25}
@@ -104,19 +109,12 @@ CENTRAL = TradeShockScenario(
 
 
 def _cached(key: str, build):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / f"{key}_{PERIOD}.pkl"
-    if path.exists():
-        print(f"[sensitivity] {key}: passes read from {path}")
-        with open(path, "rb") as f:
-            return pickle.load(f)
-    passes = build()
-    with open(path, "wb") as f:
-        pickle.dump(passes, f)
-    return passes
+    return load_or_build(CACHE / f"{key}_{PERIOD}.pkl", build)
 
 
-def summarise(expected: dict, weight_h: np.ndarray, gross_target: float) -> dict:
+def summarise(
+    expected: dict, weight_h: np.ndarray, gross_target: float, cluster: np.ndarray
+) -> dict:
     """Cushioning rate and split from expected household changes."""
     totals = {name: float((weight_h * values).sum()) for name, values in expected.items()}
     components = cushion_components(totals)
@@ -129,9 +127,9 @@ def summarise(expected: dict, weight_h: np.ndarray, gross_target: float) -> dict
         "gross_vs_target": gross / gross_target,
         "net_disposable_loss": net,
         "cushioning_rate": rate,
-        "tax_benefit_cushioning_rate": rate - shares["pension_contributions"],
+        "tax_benefit_cushioning_rate": tax_benefit_rate(rate, shares),
         "cushioning_rate_sampling_se": _clustered_ratio_se(
-            -weight_h * expected[NET], -weight_h * expected["employment_income"]
+            -weight_h * expected[NET], -weight_h * expected["employment_income"], cluster
         ),
         "share_of_gross_loss": {line: shares[line] for line in REPORTED_LINES},
         "share_of_gross_loss_all_lines": shares,
@@ -159,6 +157,9 @@ def main() -> None:
         baseline.calculate("hours_worked", period=PERIOD, map_to="person").values,
         dtype=float,
     )
+    cluster = source_households(
+        baseline.calculate("household_id", period=PERIOD, map_to="household").values
+    )
     shock = _person_shock(persons, CENTRAL)
     weight = persons["weight"].to_numpy(dtype=float)
     earnings = persons["employment_income"].to_numpy(dtype=float)
@@ -180,7 +181,7 @@ def main() -> None:
     central = passes_for("jsa26")
     w = central.household_weight
     takeup = {
-        f"{t:.1f}": summarise(expected(central, t), w, target) for t in TAKEUP_GRID
+        f"{t:.1f}": summarise(expected(central, t), w, target, cluster) for t in TAKEUP_GRID
     }
     stored = json.loads((RESULTS / "full_tariff_displacement.json").read_text())
     central_row = takeup[f"{CENTRAL.uc_takeup:.1f}"]
@@ -199,12 +200,13 @@ def main() -> None:
         "0": {
             "source": "results/full_tariff_displacement_no_jsa.json",
             "cushioning_rate": no_jsa["cushioning_rate"],
-            "tax_benefit_cushioning_rate": no_jsa["cushioning_rate"]
-            - no_jsa_shares["pension_contributions"],
+            "tax_benefit_cushioning_rate": tax_benefit_rate(
+                no_jsa["cushioning_rate"], no_jsa_shares
+            ),
             "cushioning_rate_sampling_se": no_jsa["cushioning_rate_sampling_se"],
             "share_of_gross_loss": {line: no_jsa_shares[line] for line in REPORTED_LINES},
         },
-        "13": summarise(expected(jsa13), w, target),
+        "13": summarise(expected(jsa13), w, target, cluster),
         "26": central_row,
     }
 
@@ -228,9 +230,10 @@ def main() -> None:
             )
 
         annual = expected(passes_for(f"annual_averaging_{label}", build_table=spell_table))
-        annual_row = summarise(annual, w, fraction * target)
+        annual_row = summarise(annual, w, fraction * target, cluster)
         mix_row = summarise(
-            monthly_state_mix(out_of_work, annual, fraction), w, fraction * target
+            monthly_state_mix(out_of_work, annual, fraction), w, fraction * target,
+            cluster,
         )
         for row in (annual_row, mix_row):
             if abs(row["gross_vs_target"] - 1.0) > 1e-3:
@@ -283,7 +286,7 @@ def main() -> None:
     }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "e3_sensitivity.json").write_text(
-        json.dumps(json_value(out), indent=2, allow_nan=False) + "\n"
+        json.dumps(json_value({**out, "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
     )
 
     def line(name, row):

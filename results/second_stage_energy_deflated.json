@@ -2,24 +2,24 @@
  "meta": {
   "dataset": "microcosm_uk_2024_25",
   "provenance": {
-   "bundle_id": "uk-6.20.0",
-   "policyengine_version": "6.20.0",
-   "model_version": "2.174.1",
+   "bundle_id": "uk-6.31.4",
+   "policyengine_version": "6.31.4",
+   "model_version": "3.11.1",
    "default_dataset": "microcosm_uk_2024_25",
-   "certified_data_build_id": "microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e",
-   "certified_data_artifact_sha256": "0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25"
+   "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+   "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
   },
-  "policyengine_uk_version": "2.174.1",
-  "policyengine_version": "6.20.0",
+  "policyengine_uk_version": "3.11.1",
+  "policyengine_version": "6.31.4",
   "sim_year": 2023,
-  "records": 78181,
-  "weighted_persons_m": 69.0,
+  "records": 77868,
+  "weighted_persons_m": 69.1,
   "weighted_households_m": 28.99,
   "ons_uk_households_m": 28.4,
   "weight_excess_pct": 2.1,
-  "energy_rebase_factor": 0.6409,
-  "spend_rebase_factor": 0.8158,
-  "energy_mean_before_rebase": 1915.3,
+  "energy_rebase_factor": 0.6426,
+  "spend_rebase_factor": 0.9705,
+  "energy_mean_before_rebase": 1910.2,
   "energy_mean_after_rebase": 1227.5,
   "inputs_deflated": true,
   "deflation": {
@@ -35,6 +35,7 @@
      "corporate_wealth": 1.0944,
      "non_residential_property_value": 1.0944,
      "consumer_debt": 1.0944,
+     "buy_to_let_property_value": 1.0106,
      "rent_paid_as_boarder": 1.0944,
      "unit_and_investment_trusts": 1.0944,
      "employment_income_before_lsr": 1.1164,
@@ -52,7 +53,6 @@
      "non_residential_property_secured_debt": 1.0944,
      "trading_loss": 1.0216,
      "owned_land": 1.0944,
-     "self_employment_gross_receipts": 1.0216,
      "lump_sum_income": 1.0944,
      "other_residential_property_value": 1.0106,
      "other_investment_income": 3.0315,
@@ -92,6 +92,20 @@
      "housing_service_charges": 1.1274,
      "employer_pension_contributions": 1.1164,
      "personal_pension_contributions": 1.1164,
+     "uk_total_housing_water_and_electricity_consumption": 1.1254,
+     "uk_total_clothing_and_footwear_consumption": 1.1254,
+     "uk_total_alcohol_and_tobacco_consumption": 1.1254,
+     "uk_total_private_pension_wealth": 1.1198,
+     "uk_total_miscellaneous_consumption": 1.1254,
+     "uk_total_transport_consumption": 1.1254,
+     "uk_total_communication_consumption": 1.1254,
+     "uk_total_recreation_consumption": 1.1254,
+     "uk_total_corporate_wealth": 1.1198,
+     "uk_total_education_consumption": 1.1254,
+     "uk_total_health_consumption": 1.1254,
+     "uk_total_food_and_non_alcoholic_beverages_consumption": 1.1254,
+     "uk_total_restaurants_and_hotels_consumption": 1.1254,
+     "uk_total_household_furnishings_consumption": 1.1254,
      "owned_company_income_share": 1.0216,
      "net_financial_wealth": 1.0944,
      "savings": 1.0944,
@@ -149,6 +163,7 @@
      "corporate_wealth": 1.0401,
      "non_residential_property_value": 1.0401,
      "consumer_debt": 1.0401,
+     "buy_to_let_property_value": 1.007,
      "rent_paid_as_boarder": 1.0401,
      "unit_and_investment_trusts": 1.0401,
      "employment_income_before_lsr": 1.051,
@@ -166,7 +181,6 @@
      "non_residential_property_secured_debt": 1.0401,
      "trading_loss": 1.028,
      "owned_land": 1.0401,
-     "self_employment_gross_receipts": 1.028,
      "lump_sum_income": 1.0401,
      "other_residential_property_value": 1.007,
      "other_investment_income": 1.3366,
@@ -206,6 +220,20 @@
      "housing_service_charges": 1.0622,
      "employer_pension_contributions": 1.051,
      "personal_pension_contributions": 1.051,
+     "uk_total_housing_water_and_electricity_consumption": 1.0349,
+     "uk_total_clothing_and_footwear_consumption": 1.0349,
+     "uk_total_alcohol_and_tobacco_consumption": 1.0349,
+     "uk_total_private_pension_wealth": 1.0502,
+     "uk_total_miscellaneous_consumption": 1.0349,
+     "uk_total_transport_consumption": 1.0349,
+     "uk_total_communication_consumption": 1.0349,
+     "uk_total_recreation_consumption": 1.0349,
+     "uk_total_corporate_wealth": 1.0502,
+     "uk_total_education_consumption": 1.0349,
+     "uk_total_health_consumption": 1.0349,
+     "uk_total_food_and_non_alcoholic_beverages_consumption": 1.0349,
+     "uk_total_restaurants_and_hotels_consumption": 1.0349,
+     "uk_total_household_furnishings_consumption": 1.0349,
      "owned_company_income_share": 1.028,
      "net_financial_wealth": 1.0401,
      "savings": 1.0401,
@@ -252,7 +280,7 @@
     "projected_columns_not_scaled": []
    }
   },
-  "raw_energy_share_of_spending_pct": 5.68
+  "raw_energy_share_of_spending_pct": 6.74
  },
  "parameters": {
   "cap_apr_2021": 1138.0,
@@ -296,12 +324,12 @@
    0.099,
    0.099
   ],
-  "base_fy_mean_cap": 1227.4554455318596,
-  "counterfactual_fy_mean_cap": 3239.514851217063,
-  "realised_fy_mean_cap": 2311.445544506142,
+  "base_fy_mean_cap": 1227.4554455490602,
+  "counterfactual_fy_mean_cap": 3239.5148515284777,
+  "realised_fy_mean_cap": 2311.445544571603,
   "counterfactual_rise": 1.6392,
   "realised_rise": 0.8831,
-  "counterfactual_aggregate_gbp_bn": 58.33,
+  "counterfactual_aggregate_gbp_bn": 58.32,
   "realised_aggregate_gbp_bn": 31.42
  },
  "automatic_response": {
@@ -309,85 +337,85 @@
   "measured_rate_pct": 0.0,
   "by_instrument": {
    "universal_credit": {
-    "baseline_gbp_bn": 67.535,
-    "shocked_gbp_bn": 67.535,
+    "baseline_gbp_bn": 68.865,
+    "shocked_gbp_bn": 68.865,
     "change_gbp_bn": 0.0
    },
    "pension_credit": {
-    "baseline_gbp_bn": 5.847,
-    "shocked_gbp_bn": 5.847,
+    "baseline_gbp_bn": 5.819,
+    "shocked_gbp_bn": 5.819,
     "change_gbp_bn": 0.0
    },
    "tax_credits": {
-    "baseline_gbp_bn": 0.371,
-    "shocked_gbp_bn": 0.371,
+    "baseline_gbp_bn": 0.188,
+    "shocked_gbp_bn": 0.188,
     "change_gbp_bn": 0.0
    },
    "income_support": {
-    "baseline_gbp_bn": 0.109,
-    "shocked_gbp_bn": 0.109,
+    "baseline_gbp_bn": 0.103,
+    "shocked_gbp_bn": 0.103,
     "change_gbp_bn": 0.0
    },
    "housing_benefit": {
-    "baseline_gbp_bn": 7.699,
-    "shocked_gbp_bn": 7.699,
+    "baseline_gbp_bn": 7.596,
+    "shocked_gbp_bn": 7.596,
     "change_gbp_bn": 0.0
    },
    "jsa_income": {
-    "baseline_gbp_bn": 0.028,
-    "shocked_gbp_bn": 0.028,
+    "baseline_gbp_bn": 0.027,
+    "shocked_gbp_bn": 0.027,
     "change_gbp_bn": 0.0
    },
    "esa_income": {
-    "baseline_gbp_bn": 3.778,
-    "shocked_gbp_bn": 3.778,
+    "baseline_gbp_bn": 3.525,
+    "shocked_gbp_bn": 3.525,
     "change_gbp_bn": 0.0
    },
    "state_pension": {
-    "baseline_gbp_bn": 126.097,
-    "shocked_gbp_bn": 126.097,
+    "baseline_gbp_bn": 125.478,
+    "shocked_gbp_bn": 125.478,
     "change_gbp_bn": 0.0
    },
    "child_benefit": {
-    "baseline_gbp_bn": 12.547,
-    "shocked_gbp_bn": 12.547,
+    "baseline_gbp_bn": 12.304,
+    "shocked_gbp_bn": 12.304,
     "change_gbp_bn": 0.0
    },
    "pip": {
-    "baseline_gbp_bn": 28.847,
-    "shocked_gbp_bn": 28.847,
+    "baseline_gbp_bn": 28.046,
+    "shocked_gbp_bn": 28.046,
     "change_gbp_bn": 0.0
    },
    "dla": {
-    "baseline_gbp_bn": 8.061,
-    "shocked_gbp_bn": 8.061,
+    "baseline_gbp_bn": 9.125,
+    "shocked_gbp_bn": 9.125,
     "change_gbp_bn": 0.0
    },
    "attendance_allowance": {
-    "baseline_gbp_bn": 8.396,
-    "shocked_gbp_bn": 8.396,
+    "baseline_gbp_bn": 8.43,
+    "shocked_gbp_bn": 8.43,
     "change_gbp_bn": 0.0
    },
    "carers_allowance": {
-    "baseline_gbp_bn": 4.355,
-    "shocked_gbp_bn": 4.355,
+    "baseline_gbp_bn": 4.375,
+    "shocked_gbp_bn": 4.375,
     "change_gbp_bn": 0.0
    },
    "winter_fuel_allowance": {
-    "baseline_gbp_bn": 2.149,
-    "shocked_gbp_bn": 2.149,
+    "baseline_gbp_bn": 2.156,
+    "shocked_gbp_bn": 2.156,
     "change_gbp_bn": 0.0
    }
   },
   "native_instruments": {
    "epg_subsidy": {
-    "baseline_gbp_bn": 10.129,
-    "shocked_gbp_bn": 12.214,
-    "change_gbp_bn": 2.084
+    "baseline_gbp_bn": 6.507,
+    "shocked_gbp_bn": 12.215,
+    "change_gbp_bn": 5.708
    },
    "cost_of_living_support_payment": {
-    "baseline_gbp_bn": 11.277,
-    "shocked_gbp_bn": 11.277,
+    "baseline_gbp_bn": 11.311,
+    "shocked_gbp_bn": 11.311,
     "change_gbp_bn": 0.0
    },
    "energy_bills_rebate": {
@@ -396,14 +424,14 @@
     "change_gbp_bn": 0.0
    },
    "household_benefits": {
-    "baseline_gbp_bn": 642.114,
-    "shocked_gbp_bn": 644.198,
-    "change_gbp_bn": 2.084
+    "baseline_gbp_bn": 641.581,
+    "shocked_gbp_bn": 647.289,
+    "change_gbp_bn": 5.708
    },
    "household_net_income": {
-    "baseline_gbp_bn": 1723.401,
-    "shocked_gbp_bn": 1725.485,
-    "change_gbp_bn": 2.084
+    "baseline_gbp_bn": 1734.565,
+    "shocked_gbp_bn": 1740.272,
+    "change_gbp_bn": 5.708
    }
   },
   "note": "calculator re-run with shocked energy inputs. The fourteen cash benefits condition on nominal income, which the price shock does not move, so none responds. The model's own Energy Price Guarantee variable (epg_subsidy) reads energy consumption and does respond; its change is reported under native_instruments and classified as discretionary in the paper's taxonomy."
@@ -418,242 +446,242 @@
  "discretionary": {
   "epg_gbp_bn": 26.9,
   "epg_rate_pct": 46.1,
-  "ebss_gbp_bn": 11.6,
+  "ebss_gbp_bn": 11.59,
   "ctr_gbp_bn": 3.36,
-  "ctr_households_m": 22.39,
+  "ctr_households_m": 22.42,
   "energy_specific_gbp_bn": 41.86,
   "energy_specific_rate_pct": 71.8,
-  "col_payments_gbp_bn": 9.23,
-  "total_gbp_bn": 51.08,
+  "col_payments_gbp_bn": 9.26,
+  "total_gbp_bn": 51.11,
   "rate_pct_of_counterfactual": 87.6,
   "without_ctr": {
-   "total_gbp_bn": 47.72,
-   "rate_pct_of_counterfactual": 81.8,
+   "total_gbp_bn": 47.75,
+   "rate_pct_of_counterfactual": 81.9,
    "energy_specific_gbp_bn": 38.5,
    "energy_specific_rate_pct": 66.0
   }
  },
  "checks": {
-  "equiv_income_mean": 43165.0,
-  "net_income_mean": 59452.0,
-  "means_tested_households_m": 7.74,
+  "equiv_income_mean": 43197.0,
+  "net_income_mean": 59963.0,
+  "means_tested_households_m": 7.78,
   "col_components_gbp_bn": [
-   5.33,
-   2.75,
-   1.15
+   5.34,
+   2.76,
+   1.16
   ]
  },
  "by_decile": [
   {
    "decile": 1,
-   "realised_gbp_per_year": 970.2,
-   "counterfactual_gbp_per_year": 1800.8,
-   "discretionary_gbp_per_year": 1784.6,
-   "cushioning_rate_pct": 99.1,
-   "energy_specific_rate_pct": 75.2,
-   "cushioning_rate_pct_without_ctr": 92.2,
-   "energy_specific_rate_pct_without_ctr": 68.3,
-   "burden_pct_of_spending": 5.59,
-   "raw_energy_share_of_spending_pct": 8.05
+   "realised_gbp_per_year": 897.1,
+   "counterfactual_gbp_per_year": 1665.2,
+   "discretionary_gbp_per_year": 1730.0,
+   "cushioning_rate_pct": 103.9,
+   "energy_specific_rate_pct": 77.9,
+   "cushioning_rate_pct_without_ctr": 96.2,
+   "energy_specific_rate_pct_without_ctr": 70.1,
+   "burden_pct_of_spending": 5.51,
+   "raw_energy_share_of_spending_pct": 9.42
   },
   {
    "decile": 2,
-   "realised_gbp_per_year": 1012.6,
-   "counterfactual_gbp_per_year": 1879.5,
-   "discretionary_gbp_per_year": 1847.8,
-   "cushioning_rate_pct": 98.3,
-   "energy_specific_rate_pct": 74.3,
-   "cushioning_rate_pct_without_ctr": 91.5,
-   "energy_specific_rate_pct_without_ctr": 67.4,
-   "burden_pct_of_spending": 5.53,
-   "raw_energy_share_of_spending_pct": 7.98
+   "realised_gbp_per_year": 1008.3,
+   "counterfactual_gbp_per_year": 1871.6,
+   "discretionary_gbp_per_year": 1859.2,
+   "cushioning_rate_pct": 99.3,
+   "energy_specific_rate_pct": 74.4,
+   "cushioning_rate_pct_without_ctr": 92.4,
+   "energy_specific_rate_pct_without_ctr": 67.5,
+   "burden_pct_of_spending": 5.15,
+   "raw_energy_share_of_spending_pct": 8.8
   },
   {
    "decile": 3,
-   "realised_gbp_per_year": 976.6,
-   "counterfactual_gbp_per_year": 1812.8,
-   "discretionary_gbp_per_year": 1836.3,
-   "cushioning_rate_pct": 101.3,
-   "energy_specific_rate_pct": 75.2,
-   "cushioning_rate_pct_without_ctr": 94.3,
-   "energy_specific_rate_pct_without_ctr": 68.2,
-   "burden_pct_of_spending": 5.28,
-   "raw_energy_share_of_spending_pct": 7.61
+   "realised_gbp_per_year": 957.0,
+   "counterfactual_gbp_per_year": 1776.4,
+   "discretionary_gbp_per_year": 1796.5,
+   "cushioning_rate_pct": 101.1,
+   "energy_specific_rate_pct": 76.0,
+   "cushioning_rate_pct_without_ctr": 93.8,
+   "energy_specific_rate_pct_without_ctr": 68.6,
+   "burden_pct_of_spending": 4.6,
+   "raw_energy_share_of_spending_pct": 7.87
   },
   {
    "decile": 4,
-   "realised_gbp_per_year": 1014.6,
-   "counterfactual_gbp_per_year": 1883.3,
-   "discretionary_gbp_per_year": 1855.3,
-   "cushioning_rate_pct": 98.5,
-   "energy_specific_rate_pct": 74.2,
-   "cushioning_rate_pct_without_ctr": 91.7,
-   "energy_specific_rate_pct_without_ctr": 67.4,
-   "burden_pct_of_spending": 5.16,
-   "raw_energy_share_of_spending_pct": 7.43
+   "realised_gbp_per_year": 1000.4,
+   "counterfactual_gbp_per_year": 1856.9,
+   "discretionary_gbp_per_year": 1872.7,
+   "cushioning_rate_pct": 100.9,
+   "energy_specific_rate_pct": 74.7,
+   "cushioning_rate_pct_without_ctr": 93.9,
+   "energy_specific_rate_pct_without_ctr": 67.7,
+   "burden_pct_of_spending": 4.57,
+   "raw_energy_share_of_spending_pct": 7.81
   },
   {
    "decile": 5,
-   "realised_gbp_per_year": 1054.0,
-   "counterfactual_gbp_per_year": 1956.4,
-   "discretionary_gbp_per_year": 1801.1,
-   "cushioning_rate_pct": 92.1,
-   "energy_specific_rate_pct": 72.9,
-   "cushioning_rate_pct_without_ctr": 85.7,
-   "energy_specific_rate_pct_without_ctr": 66.6,
-   "burden_pct_of_spending": 4.77,
-   "raw_energy_share_of_spending_pct": 6.88
+   "realised_gbp_per_year": 956.1,
+   "counterfactual_gbp_per_year": 1774.7,
+   "discretionary_gbp_per_year": 1726.6,
+   "cushioning_rate_pct": 97.3,
+   "energy_specific_rate_pct": 75.8,
+   "cushioning_rate_pct_without_ctr": 90.2,
+   "energy_specific_rate_pct_without_ctr": 68.7,
+   "burden_pct_of_spending": 4.15,
+   "raw_energy_share_of_spending_pct": 7.1
   },
   {
    "decile": 6,
-   "realised_gbp_per_year": 1046.9,
-   "counterfactual_gbp_per_year": 1943.2,
-   "discretionary_gbp_per_year": 1739.8,
-   "cushioning_rate_pct": 89.5,
-   "energy_specific_rate_pct": 73.1,
-   "cushioning_rate_pct_without_ctr": 83.1,
-   "energy_specific_rate_pct_without_ctr": 66.7,
-   "burden_pct_of_spending": 4.04,
-   "raw_energy_share_of_spending_pct": 5.83
+   "realised_gbp_per_year": 1079.1,
+   "counterfactual_gbp_per_year": 2003.0,
+   "discretionary_gbp_per_year": 1772.4,
+   "cushioning_rate_pct": 88.5,
+   "energy_specific_rate_pct": 72.2,
+   "cushioning_rate_pct_without_ctr": 82.4,
+   "energy_specific_rate_pct_without_ctr": 66.1,
+   "burden_pct_of_spending": 4.14,
+   "raw_energy_share_of_spending_pct": 7.08
   },
   {
    "decile": 7,
-   "realised_gbp_per_year": 1056.6,
-   "counterfactual_gbp_per_year": 1961.1,
-   "discretionary_gbp_per_year": 1702.6,
-   "cushioning_rate_pct": 86.8,
-   "energy_specific_rate_pct": 72.3,
-   "cushioning_rate_pct_without_ctr": 81.0,
-   "energy_specific_rate_pct_without_ctr": 66.5,
-   "burden_pct_of_spending": 3.84,
-   "raw_energy_share_of_spending_pct": 5.53
+   "realised_gbp_per_year": 1112.5,
+   "counterfactual_gbp_per_year": 2065.1,
+   "discretionary_gbp_per_year": 1727.9,
+   "cushioning_rate_pct": 83.7,
+   "energy_specific_rate_pct": 71.0,
+   "cushioning_rate_pct_without_ctr": 78.2,
+   "energy_specific_rate_pct_without_ctr": 65.5,
+   "burden_pct_of_spending": 3.94,
+   "raw_energy_share_of_spending_pct": 6.74
   },
   {
    "decile": 8,
-   "realised_gbp_per_year": 1116.3,
-   "counterfactual_gbp_per_year": 2072.0,
-   "discretionary_gbp_per_year": 1661.4,
-   "cushioning_rate_pct": 80.2,
-   "energy_specific_rate_pct": 70.9,
-   "cushioning_rate_pct_without_ctr": 74.7,
-   "energy_specific_rate_pct_without_ctr": 65.4,
-   "burden_pct_of_spending": 3.45,
-   "raw_energy_share_of_spending_pct": 4.97
+   "realised_gbp_per_year": 1124.2,
+   "counterfactual_gbp_per_year": 2086.6,
+   "discretionary_gbp_per_year": 1652.6,
+   "cushioning_rate_pct": 79.2,
+   "energy_specific_rate_pct": 70.6,
+   "cushioning_rate_pct_without_ctr": 73.9,
+   "energy_specific_rate_pct_without_ctr": 65.3,
+   "burden_pct_of_spending": 3.47,
+   "raw_energy_share_of_spending_pct": 5.93
   },
   {
    "decile": 9,
-   "realised_gbp_per_year": 1204.6,
-   "counterfactual_gbp_per_year": 2235.9,
-   "discretionary_gbp_per_year": 1639.0,
-   "cushioning_rate_pct": 73.3,
-   "energy_specific_rate_pct": 68.5,
-   "cushioning_rate_pct_without_ctr": 68.8,
-   "energy_specific_rate_pct_without_ctr": 64.0,
-   "burden_pct_of_spending": 3.18,
-   "raw_energy_share_of_spending_pct": 4.58
+   "realised_gbp_per_year": 1253.4,
+   "counterfactual_gbp_per_year": 2326.5,
+   "discretionary_gbp_per_year": 1691.8,
+   "cushioning_rate_pct": 72.7,
+   "energy_specific_rate_pct": 67.5,
+   "cushioning_rate_pct_without_ctr": 68.5,
+   "energy_specific_rate_pct_without_ctr": 63.3,
+   "burden_pct_of_spending": 3.45,
+   "raw_energy_share_of_spending_pct": 5.9
   },
   {
    "decile": 10,
-   "realised_gbp_per_year": 1386.8,
-   "counterfactual_gbp_per_year": 2574.2,
-   "discretionary_gbp_per_year": 1754.1,
-   "cushioning_rate_pct": 68.1,
-   "energy_specific_rate_pct": 64.6,
-   "cushioning_rate_pct_without_ctr": 65.2,
-   "energy_specific_rate_pct_without_ctr": 61.7,
-   "burden_pct_of_spending": 2.51,
-   "raw_energy_share_of_spending_pct": 3.61
+   "realised_gbp_per_year": 1451.4,
+   "counterfactual_gbp_per_year": 2694.1,
+   "discretionary_gbp_per_year": 1803.8,
+   "cushioning_rate_pct": 67.0,
+   "energy_specific_rate_pct": 63.6,
+   "cushioning_rate_pct_without_ctr": 64.3,
+   "energy_specific_rate_pct_without_ctr": 61.0,
+   "burden_pct_of_spending": 2.89,
+   "raw_energy_share_of_spending_pct": 4.94
   }
  ],
  "within_decile_dispersion": [
   {
    "decile": 1,
-   "p10_burden_pct_spending": 2.06,
-   "p50_burden_pct_spending": 6.19,
-   "p90_burden_pct_spending": 15.51,
-   "p90_p10_ratio": 7.5
+   "p10_burden_pct_spending": 2.22,
+   "p50_burden_pct_spending": 5.77,
+   "p90_burden_pct_spending": 13.72,
+   "p90_p10_ratio": 6.2
   },
   {
    "decile": 2,
-   "p10_burden_pct_spending": 2.15,
-   "p50_burden_pct_spending": 5.91,
-   "p90_burden_pct_spending": 14.34,
-   "p90_p10_ratio": 6.7
+   "p10_burden_pct_spending": 2.24,
+   "p50_burden_pct_spending": 5.41,
+   "p90_burden_pct_spending": 12.24,
+   "p90_p10_ratio": 5.5
   },
   {
    "decile": 3,
-   "p10_burden_pct_spending": 2.15,
-   "p50_burden_pct_spending": 5.52,
-   "p90_burden_pct_spending": 14.09,
-   "p90_p10_ratio": 6.5
+   "p10_burden_pct_spending": 1.92,
+   "p50_burden_pct_spending": 4.75,
+   "p90_burden_pct_spending": 11.36,
+   "p90_p10_ratio": 5.9
   },
   {
    "decile": 4,
-   "p10_burden_pct_spending": 1.99,
-   "p50_burden_pct_spending": 5.6,
-   "p90_burden_pct_spending": 13.44,
-   "p90_p10_ratio": 6.8
+   "p10_burden_pct_spending": 1.93,
+   "p50_burden_pct_spending": 4.74,
+   "p90_burden_pct_spending": 10.36,
+   "p90_p10_ratio": 5.4
   },
   {
    "decile": 5,
-   "p10_burden_pct_spending": 1.86,
-   "p50_burden_pct_spending": 5.18,
-   "p90_burden_pct_spending": 11.82,
-   "p90_p10_ratio": 6.4
+   "p10_burden_pct_spending": 1.88,
+   "p50_burden_pct_spending": 4.43,
+   "p90_burden_pct_spending": 9.45,
+   "p90_p10_ratio": 5.0
   },
   {
    "decile": 6,
-   "p10_burden_pct_spending": 1.59,
-   "p50_burden_pct_spending": 4.08,
-   "p90_burden_pct_spending": 10.7,
-   "p90_p10_ratio": 6.7
+   "p10_burden_pct_spending": 1.82,
+   "p50_burden_pct_spending": 4.18,
+   "p90_burden_pct_spending": 8.9,
+   "p90_p10_ratio": 4.9
   },
   {
    "decile": 7,
-   "p10_burden_pct_spending": 1.45,
-   "p50_burden_pct_spending": 3.98,
-   "p90_burden_pct_spending": 10.34,
-   "p90_p10_ratio": 7.1
+   "p10_burden_pct_spending": 1.55,
+   "p50_burden_pct_spending": 3.96,
+   "p90_burden_pct_spending": 8.95,
+   "p90_p10_ratio": 5.8
   },
   {
    "decile": 8,
-   "p10_burden_pct_spending": 1.26,
-   "p50_burden_pct_spending": 3.57,
-   "p90_burden_pct_spending": 8.89,
-   "p90_p10_ratio": 7.0
+   "p10_burden_pct_spending": 1.43,
+   "p50_burden_pct_spending": 3.63,
+   "p90_burden_pct_spending": 7.43,
+   "p90_p10_ratio": 5.2
   },
   {
    "decile": 9,
-   "p10_burden_pct_spending": 1.21,
-   "p50_burden_pct_spending": 3.39,
-   "p90_burden_pct_spending": 9.72,
-   "p90_p10_ratio": 8.0
+   "p10_burden_pct_spending": 1.53,
+   "p50_burden_pct_spending": 3.48,
+   "p90_burden_pct_spending": 8.22,
+   "p90_p10_ratio": 5.4
   },
   {
    "decile": 10,
-   "p10_burden_pct_spending": 0.81,
-   "p50_burden_pct_spending": 2.76,
-   "p90_burden_pct_spending": 7.88,
-   "p90_p10_ratio": 9.7
+   "p10_burden_pct_spending": 1.15,
+   "p50_burden_pct_spending": 3.18,
+   "p90_burden_pct_spending": 7.17,
+   "p90_p10_ratio": 6.2
   }
  ],
  "variance_decomposition": {
   "preferred_basis": "share of household expenditure",
   "expenditure_share": {
-   "between_pct": 7.4,
-   "within_pct": 92.6
+   "between_pct": 6.8,
+   "within_pct": 93.2
   },
   "expenditure_share_trimmed_1_99": {
-   "between_pct": 7.3,
-   "within_pct": 92.7
+   "between_pct": 6.4,
+   "within_pct": 93.6
   },
   "expenditure_share_log": {
-   "between_pct": 10.1,
-   "within_pct": 89.9
+   "between_pct": 6.9,
+   "within_pct": 93.1
   },
   "income_share_untrimmed": {
-   "between_pct": 3.3,
-   "within_pct": 96.7,
+   "between_pct": 0.2,
+   "within_pct": 99.8,
    "caveat": "ratio with income in the denominator; dominated by very low incomes and reported only for comparison"
   },
   "caveat": "computed on IMPUTED consumption (QRF from LCFS donors), so part of the within-decile dispersion is donor-model variation; this is a bound, not a measurement of true exposure dispersion"

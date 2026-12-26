@@ -187,6 +187,21 @@ def component_shares(components: dict[str, float]) -> dict[str, dict[str, float]
         },
     }
 
+
+def tax_benefit_rate(cushioning_rate: float, share_of_gross_loss: dict) -> float:
+    """The part of the cushioning rate that taxes and benefits account for.
+
+    Takes out employee pension contributions that cease and the HBAI zero
+    floor (households whose income would otherwise fall below zero): both
+    raise the rate, and neither is a tax or a benefit.
+    """
+    return (
+        cushioning_rate
+        - share_of_gross_loss["pension_contributions"]
+        - share_of_gross_loss[CUSHION_FLOOR]
+    )
+
+
 PERSON_VARIABLES = ("person_id", "age", "employment_income")
 
 
@@ -330,8 +345,8 @@ def _metrics(sim, period: int, poverty_lines: tuple[float, float] | None = None)
     returned under ``poverty_line_bhc`` / ``poverty_line_ahc``; shocked calls
     pass the baseline pair so shocked incomes are scored against the frozen
     baseline line. The median mirrors policyengine-uk's
-    ``in_relative_poverty_*`` construction (household-weighted median of
-    equivalised HBAI income).
+    ``in_relative_poverty_*`` construction and HBAI: equivalised HBAI income
+    weighted by household weight times household size (a median over people).
 
     The model's own variable-based rates remain available under
     ``poverty_bhc_model_line`` / ``poverty_ahc_model_line`` for reference.
@@ -344,8 +359,9 @@ def _metrics(sim, period: int, poverty_lines: tuple[float, float] | None = None)
     hh_count = sim.calculate("household_count_people", period=period, map_to="household").values
     p_w = sim.calculate("person_weight", period=period, map_to="person").values
     if poverty_lines is None:
-        line_bhc = 0.6 * _weighted_median(equiv, hh_w)
-        line_ahc = 0.6 * _weighted_median(equiv_ahc, hh_w)
+        # HBAI medians are over people: household weight times household size.
+        line_bhc = 0.6 * _weighted_median(equiv, hh_w * hh_count)
+        line_ahc = 0.6 * _weighted_median(equiv_ahc, hh_w * hh_count)
     else:
         line_bhc, line_ahc = (float(x) for x in poverty_lines)
     equiv_p = np.asarray(
@@ -387,13 +403,13 @@ def _metrics(sim, period: int, poverty_lines: tuple[float, float] | None = None)
     # versions that expose only the relative measures
     try:
         out["abs_poverty_bhc"] = float(np.average(
-            sim.calculate("in_absolute_poverty_bhc", period=period, map_to="person").values,
+            sim.calculate("in_absolute_poverty_fye2011_bhc", period=period, map_to="person").values,
             weights=p_w,
         ))
     except ValueError as exc:
         # policyengine-uk 2.89.2 reports an unavailable optional variable as a
         # ValueError.  Do not hide unrelated calculation/data failures.
-        if "Variable in_absolute_poverty_bhc does not exist" not in str(exc):
+        if "Variable in_absolute_poverty_fye2011_bhc does not exist" not in str(exc):
             raise
         out["abs_poverty_bhc"] = float("nan")
     return out

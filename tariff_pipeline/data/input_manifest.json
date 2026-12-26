@@ -48,12 +48,12 @@
     },
     {
       "id": "microcosm_uk_2024_25",
-      "source": "Microcosm UK 2024-25 (certified build), derived from FRS, LCFS, WAS and SPI microdata; resolved by policyengine.py 6.20.0 managed_microsimulation()",
+      "source": "Microcosm UK 2024-25 (certified build), derived from FRS, LCFS, WAS and SPI microdata; resolved by policyengine.py 6.31.4 managed_microsimulation()",
       "url": "https://huggingface.co/policyengine/populace-uk-private",
       "vintage": "FRS 2024-25 base year",
-      "build_id": "microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e",
-      "local_path": "uk_trade_shock_study/data/microcosm_uk_2024_25.h5",
-      "sha256": "0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25",
+      "build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+      "local_path": "uk_trade_shock_study/data/releases/microcosm-uk-2024-25-national/uk-frs-calibration-attempt-20261219T200441Z-ec078bb0/microcosm_uk_2024_25.h5",
+      "sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b",
       "distributed": false,
       "exclusions": "Licensed microdata are not redistributed; access on request to PolicyEngine subject to UK Data Service licences"
     }
@@ -75,17 +75,17 @@
       "path": "results/deflated_inputs.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "5aedfeff6ef38438b2cb6df08b5ad672a6272eb2128ac6c84e1509269945f3fc"
+      "sha256": "f33235bb81dd102190820414b766370866f4bcc4854b5041a7af916fac4a85b5"
     },
     {
       "path": "results/e3_ashe.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "181d70288eeb0a63eb94ca3acaeef9bd9c71b2327cec5a2389a593267afe559d"
+      "sha256": "af571af730e3e0d81274128a5c5a54829af8346ec6608ba533d3a9c5d17412c4"
     },
     {
       "path": "results/e3_constants.json",
-      "sha256": "583f5a2e8ca1060db805cef5a24405751af69f2f6bc2279ef3f93fd473b78312",
+      "sha256": "f62c2c79deb9c0772e9bf74290ffe38f384142e4f66e8e0d37b01e2c62abef30",
       "quoted_by": "paper (generated macros)",
       "produced_by": "analysis/emit_e3_constants.py"
     },
@@ -93,35 +93,53 @@
       "path": "results/e3_income_shares.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "38a13cebc1ecb1ca6f1f25a4a898f5cf29d8f8e325bf1895b418ea8e1cc36479"
+      "sha256": "cffc483a4fd535d0348f3926a2df7a4662fb2a542b95fe858eb8ebbec18570ab"
     },
     {
       "path": "results/e3_industry.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "761e429ddef433994c011b69e4c197486122b1295f704f0b49f65210e5eb272a"
+      "sha256": "6f656dfdb334ca44a6efef88f451b153b1e646eedaab440569cb71630db4314e"
     },
     {
       "path": "results/e3_sensitivity.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "7aa0e8e574f79b535a5cbb875a8f0606a836219f290edb9bc965e042bc868702"
+      "sha256": "0ac006a7b83016780868846f58dad84ca8274eaeea82b771a881868b6b9d677d"
+    },
+    {
+      "path": "results/e3_synthetic_sic.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "07d381acbb668269f84644fcce7630da97611f87f65fe64d008b97cdbc74d2ca"
     },
     {
       "path": "results/e3_uniform.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "2909ad8fbad2c79cd4100c576d9f3c6599d7831ea587d4a426899d61f618fc82"
+      "sha256": "74368c8c0a8556fea21626154d80d5da6560afb5090bbd8d86e103f0a7934501"
     },
     {
       "path": "results/energy_referee_checks.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "9db1d3a26a51f52edeb51bfa18fd0c918a324356488e4d8455a00ea5c99c4560"
+      "sha256": "1599250a60af0165947640afc0c5dda704632314c925e5564d335b293bc606b6"
+    },
+    {
+      "path": "results/epd_displacement.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "529061490618f9c5b28071a7d5792d37476fa2dfadeaecf067ba47b5ea20ae4d"
+    },
+    {
+      "path": "results/epd_wage_cut.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "2273662afb5272b3f334b26742613086acc671e75812efe78833f9c2e53a7efc"
     },
     {
       "path": "results/full_tariff_displacement.json",
-      "sha256": "6931a8621ee14810292f0974bc14c33a3b0f120f7bc0a881af13def6aed368cf",
+      "sha256": "8558490d6a316474c87b0dcb3e48a141b956fdf278473a9a4e0cd972c3eee156",
       "quoted_by": "analysis/emit_e3_macros.py",
       "produced_by": "make e3"
     },
@@ -129,17 +147,29 @@
       "path": "results/full_tariff_displacement_bernoulli.json",
       "produced_by": "make e3",
       "quoted_by": "analysis/emit_e3_macros.py",
-      "sha256": "d925558fb29a2875657465fb8f261b401c00e406e949a368c2ecfcddf717befb"
+      "sha256": "65b3578c6b5ba0aad7b77cbd625fc20ba037c5a4be4ebb2ef5600ed2d31d51c1"
     },
     {
       "path": "results/full_tariff_displacement_no_jsa.json",
       "produced_by": "make e3",
       "quoted_by": "analysis/emit_e3_macros.py",
-      "sha256": "5643f9f4f0f755cd8a88daeb1ae2ec384b2212d55bd590b8f2217d4e736efe5d"
+      "sha256": "787cf98d65660d84ec59c2800ee0116ba3043b8a0ba977d8c67f0498fbe22f40"
+    },
+    {
+      "path": "results/full_tariff_nosyn_displacement.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "df9eaa5b9ead67174db6e381ec27243e2235fd3b1da41556e3b536919c337a6f"
+    },
+    {
+      "path": "results/full_tariff_nosyn_wage_cut.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "3cdc9b50eedec15677a0f482088d52717ec309ee84e2afb28a29b50217231e08"
     },
     {
       "path": "results/full_tariff_obr_low_displacement.json",
-      "sha256": "6a4c75113f5d934ee83c2cdfb06767654c450e66f300c6d1c07acb4e1ae035bd",
+      "sha256": "a720e77986c1f0e7cbba2c1cfacfc3b6940fb11c2331360573f346933da09d30",
       "quoted_by": "analysis/emit_e3_macros.py",
       "produced_by": "make e3"
     },
@@ -147,23 +177,35 @@
       "path": "results/full_tariff_obr_low_displacement_no_jsa.json",
       "produced_by": "make e3",
       "quoted_by": "analysis/emit_e3_macros.py",
-      "sha256": "3d6e0fa18143bff2772fbe241731ea66f8f24be211e0c082268d523337c7cf89"
+      "sha256": "9510c0cdf50db64b166046e7016b3fe649da20c621443d6a80b110dfc3f8f1bd"
     },
     {
       "path": "results/full_tariff_obr_low_wage_cut.json",
-      "sha256": "6409b7b650f9db905312a7bcd9ae8429437f67f18571291ea9f33489da2b1354",
+      "sha256": "7426863cd48ff6c44f4c7b831440343c30b7016aefaf5a20b939a304f80b545f",
       "quoted_by": "analysis/emit_e3_macros.py",
       "produced_by": "make e3"
     },
     {
+      "path": "results/full_tariff_pharma_displacement.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "6f1908465929f892083640dde7fab53b9dbc72d111dfe05a5ddae46a26ad093c"
+    },
+    {
+      "path": "results/full_tariff_pharma_wage_cut.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "c1d341ad52563d428c408e5fa73a5220f426e56915a63e040c44359066ca932c"
+    },
+    {
       "path": "results/full_tariff_wage_cut.json",
-      "sha256": "776248abd1bf7b7ab9d1bcf36c882d8a5027695f162245cead3af87094104fef",
+      "sha256": "b4fdcfb65caeb0fd02ad4e8bca536a881cebbce0000cf148030319d5a153f808",
       "quoted_by": "analysis/emit_e3_macros.py",
       "produced_by": "make e3"
     },
     {
       "path": "results/grid_energy.json",
-      "sha256": "82a9cf71929587682971e1595e4167548a133b03aa552bc26cddf7846c57f2cb",
+      "sha256": "85bf97d53c50e6f8b81c920886e3dc5e3db53c9be00feead568737cde85798d9",
       "quoted_by": "paper (generated macros)",
       "produced_by": "uk_trade_shock_study/grid_energy.py"
     },
@@ -171,11 +213,23 @@
       "path": "results/lcfs_validation.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "8af786ba844925fe654803793a031f698d7ab001f0f3aeeaacff86311bfb297e"
+      "sha256": "54758d8d75c3014ad5dc867a2fb7b23e94fa36396e875c55a041646235f99ea7"
+    },
+    {
+      "path": "results/measured_displacement.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "dfe50d2b844f0fcfe91ac8a598f1fa4751e49217ff7163e2121e231d7b78102e"
+    },
+    {
+      "path": "results/measured_wage_cut.json",
+      "produced_by": "make e3",
+      "quoted_by": "analysis/emit_e3_macros.py",
+      "sha256": "2b20950d21f7528be362dbc65ba89e4f88dc0ca0f35cbdc35dbbb6c0b5df9ced"
     },
     {
       "path": "results/results.json",
-      "sha256": "0ed01792e43aad497c0471a0dbb2ca3fc196acd108d2fe3edc1e35d24e96c38a",
+      "sha256": "a4555d1d06c7080e79b7ea1d94738c52ecb922aa9f095a36a7b282f5bf898321",
       "quoted_by": "paper (generated macros)",
       "produced_by": "uk_trade_shock_study/incidence.py"
     },
@@ -183,11 +237,11 @@
       "path": "results/seasonal_energy.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "5252607ddc91bff615929e3438d2ac31c9c166e675f5fc019b946bacb00a4392"
+      "sha256": "45f16f4025f5e8acb67797a2b3d2699304c93d805e8bf3051aa238c378143fd6"
     },
     {
       "path": "results/second_stage_energy.json",
-      "sha256": "bdd427ad56b8004ddf3187d4cd8072f8e72b64d0ba067d256d462d16489be743",
+      "sha256": "6849c71ae0928549835335171c86c6167009252c96ccafb977d7dcdef5933bf4",
       "quoted_by": "paper (generated macros)",
       "produced_by": "uk_trade_shock_study/second_stage_energy.py"
     },
@@ -195,37 +249,37 @@
       "path": "results/second_stage_energy_deflated.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "21ff9eb1b227143d296e2f47c425ae4ea11a2fbc08e84e74cc65e1b76ac382e8"
+      "sha256": "3804b6c8dcee3760d368f41278cd4c9c263efdbd14a546f76faa97a6c215422f"
     },
     {
       "path": "results/second_stage_energy_nosyn.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "432bbf72531ea441df9ecb2c1b6b6b4ee0bedae9c2a7ded9390a5152c2e556bb"
+      "sha256": "11184bff199a565c51c198cc0564df27370adaf160b96c1cc87728175c254198"
     },
     {
       "path": "results/second_stage_energy_rules2022.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "224cca55c0778e47af2df8f017b68b250fead445d51cd9bf10b3901b126ab8f9"
+      "sha256": "f571f375a2d1c25a0bc56188ac72e5cf358b4adca7a3d3dd946dd330bed9f124"
     },
     {
       "path": "results/second_stage_energy_rules2022_deflated.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "c264ea5b3db87f3215244d492fd8894f03a2d2d8a3f511829c402e7b982c23a2"
+      "sha256": "cf5cee30801ec942c875df2ab306dbaf2d363bfd9d4e4e64483ef2a0f3db757a"
     },
     {
       "path": "results/uprating_lag_reform.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "e76ab2ec0e943d07e8017eb02a0ff2a74a68f603afc623ac7b76821a624c25e1"
+      "sha256": "21b7c1482ab95e405b2c3c1980befb2f6df30cce73dd3706d3c4cc1ab69f2d65"
     },
     {
       "path": "results/uprating_lag_reform_deflated.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "fcb16ed86631adb7ac1f4a3024cea880c0c63b395345086af6a1e5d39ad2daf1"
+      "sha256": "fd83be3c3c6c6e8a898bc5cffc69e04a20a601656af5b9bb1e141ad5e823fccf"
     }
   ]
 }

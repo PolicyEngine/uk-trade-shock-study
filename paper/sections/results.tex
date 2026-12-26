@@ -15,14 +15,17 @@ UK--India gains are under 0.02 per cent of spending in every decile,
 two orders of magnitude below the energy shock and one below the food
 shock.
 
-The rows are not on one clock. The energy row is the cost of one
+The rows cover different periods. The energy row is the cost of one
 crisis year on the realised path, after the Guarantee; without it the
 bottom decile would have faced \MsEnergyGrossPctSpendDecOne\ per cent
 of spending and the top \MsEnergyGrossPctSpendDecTen. The food row
-averages a cumulative effect over a 39-month window, and at its
-end-state rate is more than three times as large. The tariff row has no
-entry for spending because its incidence runs through earnings, and
-the last column records how each shock was cushioned: the food shock
+averages a cumulative effect over a 39-month window; it is \pounds\MsTcaPostEntryAggBn\ billion a year if the whole effect
+is placed in the 27 months after entry,
+and more than three times as large at its end-state rate.
+
+The tariff row shows zero for spending because the
+scenario has no consumer-price side and its incidence runs through
+earnings. The last column records how each shock was cushioned: the food shock
 by no instrument, the energy shock by legislated support, and the
 tariff scenario by the tax--benefit system without any decision.
 
@@ -35,14 +38,15 @@ tariff scenario by the tax--benefit system without any decision.
 \toprule
 Episode & Type, channel & Shock & \multicolumn{2}{c}{\% of spending} & Cushioning rate \\
 \cmidrule(lr){4-5}
-  & & (per year) & D1 & D10 & (of counterfactual) \\
+  & & (per year) & D1 & D10 & (how) \\
 \midrule
 TCA food, 2021--23 & policy, prices & \pounds\MsTcaWindowAvgAggBn\,bn & \MsTcaWindowAvgPctSpendDecOne & \MsTcaWindowAvgPctSpendDecTen & none legislated$^{t}$ \\
-Energy, 2022--23 & market, prices & \pounds\MsEnergyRealisedAggBn\,bn & \MsEnergyRealisedPctSpendDecOne & \MsEnergyRealisedPctSpendDecTen & \SsEpgRatePct--\SsDiscretionaryRatePct\%$^{i}$ \\
-US tariffs, 2025--26 & policy, earnings & \pounds\MsUSTariffGrossShockMillions\,m & \multicolumn{2}{c}{zero$^{z}$} & \EThreeDispTaxBenRatePct--\EThreeWageTaxBenRatePct\%$^{m}$ \\
+Energy, 2022--23 & market, prices & \pounds\MsEnergyRealisedAggBn\,bn$^{e}$ & \MsEnergyRealisedPctSpendDecOne & \MsEnergyRealisedPctSpendDecTen & \SsEnergySpecificRateMinPct--\SsEnergySpecificRateMaxPct\%, legislated$^{i}$ \\
+US tariffs, 2025--26 & policy, earnings & \pounds\EThreeObrLowWageGrossM--\MsUSTariffGrossShockMillions\,m & \multicolumn{2}{c}{zero$^{z}$} & \EThreeDispTaxBenRatePct--\EThreeSensThreeMonthAnnualTaxBenRatePct\%, automatic$^{m}$ \\
 UK--India, 2026-- & policy, prices & \pounds\MsCetaTotalMillions\,m$^{g}$ & \MsCetaBottomPctSpend & \MsCetaTopPctSpend & --- \\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} Deciles are of equivalised disposable income; entries
 are first-order incidence at fixed baskets on realised paths. Energy
@@ -54,20 +58,19 @@ cumulative averaged over its window, and reads
 \MsTcaPctSpendDecOne\ against \MsTcaPctSpendDecTen\ per cent at the
 end-state rate. Cushioning rates measure different things and are not
 summable. Per-decile detail is in Table~\ref{tab:decile-full}.
+$^{e}$~after the Guarantee; \pounds\MsEnergyGrossAggBn\,bn before it.
 $^{t}$~no instrument was legislated against this episode
 (Section~\ref{sec:results-tca-ss}).
 $^{i}$~share of the counterfactual shock (\pounds\SsCounterAggBn\,bn
 on household records, \pounds\MsEnergyGrossAggBn\,bn on the published
-tables) absorbed by the Guarantee alone (\SsEpgRatePct\ per cent on
-either base), and returned by energy-specific instruments
-(\SsEnergySpecificRatePct) and by the full stack
-(\SsDiscretionaryRatePct), the last two on household records
-(Section~\ref{sec:results-secondstage}).
+tables) returned by energy-specific instruments across the price-path
+conventions; \SsFullRateMinPct--\SsFullRateMaxPct\ with the Cost of
+Living Payments (Section~\ref{sec:results-secondstage}).
 $^{z}$~the UK did not retaliate, so there is no consumer-price shock.
 $^{m}$~share of the gross earnings loss offset by taxes and benefits,
-displacement to wage cut (Section~\ref{sec:results-tariff}); the
-cushioning rate $c^{Y}$, which also counts pension contributions that
-cease, is \EThreeDispRatePct--\EThreeWageRatePct\ per cent.
+for job losses of twelve to three months; \EThreeWageTaxBenRatePct\
+for a wage cut (Section~\ref{sec:results-tariff}). The two losses are
+at export elasticities of 0.4 and one.
 $^{g}$~gain, not cost; the decile shares allocate the
 \pounds\MsCetaAllocatedMillions\ million with published spending
 detail.
@@ -75,13 +78,13 @@ detail.
 \end{table}
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_incidence_profile.png}
+\includegraphics[width=\textwidth]{figures/fig_incidence_profile.pdf}
 \caption{Incidence by income decile as a share of spending (log scale, magnitudes). Energy is shown realised (solid) and without the Energy Price Guarantee (dashed); the UK--India agreement is a gain (dotted).}
 \label{fig:incidence-profile}
 \end{figure}
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_budget_shares.png}
+\includegraphics[width=\textwidth]{figures/fig_budget_shares.pdf}
 \caption{Budget shares of the affected categories by income decile.}
 \label{fig:budget-shares}
 \end{figure}
@@ -96,16 +99,18 @@ end-state: a linear ramp to the end-state would overshoot the
 published figure by a factor of \MsTcaCrossCheckRatio, which is
 consistent with a back-loaded price effect. This is an anchoring
 choice, and the window-average path is obtained by rescaling to the
-published cumulative. On that path the
+published cumulative.
+
+On that path the
 shock costs \pounds\MsTcaWindowAvgGbpDecOne\ a year in the bottom
 decile and \pounds\MsTcaWindowAvgGbpDecTen\ in the top,
 \pounds\MsTcaWindowAvgAggBn\ billion in aggregate, and is regressive
 as a share of spending (\MsTcaWindowAvgPctSpendDecOne\ against
-\MsTcaWindowAvgPctSpendDecTen\ per cent), because food takes
-\MsTcaBudgetSharePctDecOne\ per cent of bottom-decile spending against
-\MsTcaBudgetSharePctDecTen\ at the top. The level is therefore the
-published estimate's; this paper adds only its distribution across
-deciles. The end-state figures are the unrescaled variant. They
+\MsTcaWindowAvgPctSpendDecTen\ per cent). The level is therefore the
+published estimate's; I add only its distribution across
+deciles.
+
+The end-state figures are the unrescaled variant. They
 overstate the burden over the estimation window, but they are the
 continuing annual rate once the price effect is complete: on that
 basis the shock is \pounds\MsTcaAggBnPerYear\ billion a year
@@ -123,7 +128,9 @@ of \MsEnergyRealisedRisePct\ per cent. It cost the bottom decile
 \pounds\MsEnergyRealisedGbpDecOne\ a year,
 \MsEnergyRealisedPctSpendDecOne\ per cent of its spending against
 \MsEnergyRealisedPctSpendDecTen\ per cent at the top, and
-\pounds\MsEnergyRealisedAggBn\ billion in aggregate. The
+\pounds\MsEnergyRealisedAggBn\ billion in aggregate.
+
+The
 \emph{counterfactual shock} replaces the Guarantee with the caps Ofgem
 set, \pounds\MsEnergyCapPeak\ for October to December and
 \pounds 4{,}279 for January to March: a mean of
@@ -135,14 +142,18 @@ year for a bottom-decile household and
 \MsEnergyCushionShareFyPct\ per cent of the counterfactual shock in
 every decile, because it capped a price. The
 \pounds\MsEnergyCushionAggSixMonthsBn\ billion this implies compares
-with an outturn of \pounds 24.0 billion \citep{nao2024}.
+with \pounds\SsEpgOutturnBn\ billion paid in 2022--23
+\citep{desnzaccounts2024}, a gap that Section~\ref{sec:results-sensitivity}
+takes up.
 
 Three qualifications bound these numbers, and each is a different
 kind of bound. The first is welfare against cash. The fixed-basket
 figure is the first-order welfare measure, correct to a first
 approximation by the envelope theorem, but households cut consumption,
-so cash outlays rose by less. Applying the
-\MsEnergyObservedDemandFallPct\ per cent weather-adjusted fall in
+so cash outlays rose by less.
+
+Applying the
+\MsEnergyObservedDemandFallPct\ per cent weather-adjusted fall in total
 domestic gas consumption over the gas year to mid-May 2023
 \citep{desnz2024} to the realised path gives a cash outlay of
 \MsEnergyCashOutlayScalePct\ per cent of the fixed-basket figure (the
@@ -201,18 +212,26 @@ The household stage uses PolicyEngine UK \citep{policyengineuk}, an
 open-source static microsimulation model that encodes UK income tax,
 National Insurance and the main benefits as dated statutory
 parameters, in the tradition surveyed by \citet{figari2015}. It is run
-through policyengine.py 6.20.0 (PolicyEngine UK
+through policyengine.py 6.31.4 (PolicyEngine UK
 \SsPolicyEngineVersion) on the Microcosm UK 2024--25 dataset
 \citep{microcosmuk}, a versioned build identified by
-checksum. Its \SsHouseholdsRecords\ household records derive from the
+checksum.
+
+Its \SsHouseholdsRecords\ household records derive from the
 Family Resources Survey \citep{frs}, with consumption imputed from the
 Living Costs and Food Survey \citep[LCFS;][]{lcfs}, wealth from the
 Wealth and Assets Survey and high incomes from HMRC's Survey of
 Personal Incomes (sources documented in \citealt{microcosmuk}), and with calibrated weights. The records descend from
 \DataSourceHouseholds\ survey households, the unit the bootstrap
 resamples; \SsNoSynWeightSharePct\ per cent of household weight sits
-on \DataSyntheticRecords\ synthetic records built from the Survey of
-Personal Incomes.
+on \DataSyntheticRecords\ synthetic records.
+
+The synthetic records are copies of survey households whose incomes are
+imputed from HMRC's Survey of Personal Incomes, so that the high incomes
+household surveys miss are represented; they span the whole income
+distribution, with more weight at the top than the survey records.
+Calibration to official totals sets their weight, and their industry is imputed from survey adults.
+Table~\ref{tab:synthetic} reports the main results without them.
 
 \runin{Price path.} The counterfactual and realised energy paths are
 means of the quarterly caps weighted by the model's consumption
@@ -236,36 +255,42 @@ on it; the within-decile results are invariant to it. Cushioning rates are not: 
 not scale with the rebase while the shock does, so the rates are
 reported across rebase factors (Section~\ref{sec:results-sensitivity}).
 
-\runin{Policy year and data year.} The episode is 2022--23; the
-simulation scores it under 2023--24 rules, and under 2022--23 rules
-for the uprating counterfactual, on households, weights and nominal
-incomes held at 2024--25 values, so the microdata serve as a
-distributional template for the episode. The instruments enter as
-statutory cash amounts, the Cost of Living Payments computed per
-benefit unit on the model's 2022--23 rules, so the discretionary
-results are insensitive to the policy year. Deflating 2024--25 incomes to the policy year leaves the
-full-stack rate at \SsDeflFullRatePct\ per cent and moves no decile by
+\runin{Policy year and data year.} The episode is 2022--23, but the
+households, weights and nominal incomes are those of 2024--25: the
+microdata serve as a distributional template, not as a record of that
+year. The main run applies 2023--24 rules, and the uprating counterfactual
+2022--23 rules. The choice matters little, because the instruments enter
+as statutory cash amounts and the Cost of Living Payments follow the
+2022--23 rules: under 2022--23 rules throughout, the full-stack rate is
+\SsDeflRulesTwentyTwoUndeflatedFullRatePct\ per cent.
+
+Deflating 2024--25 incomes to the policy year gives a full-stack rate of \SsDeflFullRatePct\ per cent and moves no decile by
 more than \SsDeflMaxDecileDiffPp\ points, and excluding the synthetic
 records gives \SsNoSynDiscretionaryRatePct\ per cent
 (Appendix~\ref{app:conventions}). The tariff scenario runs on the same
 records projected to 2026--27 with the model's uprating indices, under
 2026--27 rules.
 
-\runin{Instruments.} The Guarantee enters as the difference between
-the two paths; the Energy Bills Support Scheme as \pounds 400 to every
-household; the Council Tax energy rebate as \pounds 150 to households
-in bands A to D in England, Scotland and Wales
-(\pounds\SsCtrBn\ billion to \SsCtrHouseholdsM\ million households);
-and the 2022--23 Cost of Living Payments on the model's eligibility
-rules. The first three are \emph{energy-specific}; the \emph{full
-stack} adds the Cost of Living Payments. The Warm Home Discount is not
+\runin{Instruments.} The amounts are the announced ones
+\citep{hmtcol2022}. The Guarantee enters as the difference between the two
+paths; the Energy Bills Support Scheme as \pounds 400 to every household;
+and the Council Tax energy rebate as \pounds 150 to households in the four
+lowest property-value bands (A to D) in England, Scotland and Wales
+(\pounds\SsCtrBn\ billion to \SsCtrHouseholdsM\ million households). These
+three are \emph{energy-specific}.
+
+The \emph{full stack} adds the 2022--23 Cost of Living Payments on the
+model's eligibility rules: lump sums of \pounds 650 to recipients of
+means-tested benefits, \pounds 300 to pensioner households and
+\pounds 150 to recipients of disability benefits. The Warm Home Discount
+is not
 modelled.
 
 \runin{Deciles, shares and levels.} Deciles are of equivalised Households Below Average Income (HBAI)
 before-housing-costs income, and burdens are shares of household
 expenditure, with numerator and denominator rebased to 2021--22.
-Household weights total \SsWeightedHouseholdsM\ million against an ONS
-count of \SsOnsHouseholdsM\ million, so aggregates sit about
+Household weights total \SsWeightedHouseholdsM\ million against an ONS count of \SsOnsHouseholdsM\ million for 2023
+\citep{onshouseholds}, so aggregates sit about
 \SsWeightExcessPct\ per cent high; ratios are unaffected.
 
 \runin{Accuracy.} The mismatches set out above, 2024--25 incomes and
@@ -278,6 +303,7 @@ Appendix~\ref{app:conventions} gives each convention in full and
 Appendix~\ref{app:recon} reconciles the aggregates.
 
 \subsection{No within-year automatic response to a price shock}
+\label{sec:results-auto}
 
 Means-tested awards condition on nominal income, and non-means-tested
 benefits are paid at rates fixed each April. A price shock leaves
@@ -287,7 +313,7 @@ an empirical finding. Running the model on baseline inputs and on
 energy inputs shocked to the realised path, the change across the
 fourteen modelled cash benefits is \pounds\SsAutomaticBn\ billion. The
 model's own Energy Price Guarantee variable does read energy
-consumption; the paper classifies the Guarantee as discretionary
+consumption; I classify the Guarantee as discretionary
 (Appendix~\ref{app:native}).
 
 Three qualifications bound the claim. It is a first-round statement: a
@@ -306,27 +332,31 @@ stabilisers do very little against a supply shock.
 \subsection{Indexation arrives late}\label{sec:results-indexation}
 
 Benefits rose 3.1 per cent in April 2022, indexed to the previous
-September, against inflation over the year of about 10 per cent
-\citep{cribb2023}, the benefit-erosion mechanism analysed across
+September \citep{dwpuprating2022}, against inflation of 10.1 per cent
+over the year to September 2022 \citep{onscpi}, the benefit-erosion
+mechanism analysed across
 countries by \citet{paulus2020}. I cost that gap as a parameters-only reform: on
 the same households under 2022--23 rules, the \SsLagReformParameters\
 uprated benefit parameters are raised by $1.101/1.031$, the uprating
-that September 2022 inflation would have delivered. Benefit income
+that September 2022 inflation would have delivered. The counterfactual
+is a perfect-foresight benchmark, since that rate was not known in
+April.
+
+Benefit income
 rises by \pounds\SsLagReformBn\ billion (\SsLagReformPctOfBase\ per
 cent of the \pounds\SsLagReformBaseBn\ billion base), tapers and caps
 included: \pounds\SsLagReformStatePensionBn\ billion on the state
 pension and \pounds\SsLagReformNonStatePensionBn\ billion on other
 benefits, of which \pounds\SsLagReformUcBn\ billion is Universal
 Credit and \pounds\SsLagReformDisabilityCarerBn\ billion disability
-and carer benefits. Pensioner benefit units gain
-\pounds\SsLagReformPensionerBn\ billion and working-age units
+and carer benefits. The benefits paid mainly to pensioners
+(the state pension, Pension Credit and Attendance Allowance) rise by
+\pounds\SsLagReformPensionerBn\ billion and all others by
 \pounds\SsLagReformWorkingAgeBn\ billion, and household net income
 rises by \pounds\SsLagReformNetIncomeBn\ billion once tax is taken
 into account. Income-related Employment and Support Allowance and
 Jobseeker's Allowance enter the data as reported amounts; scaling them
-would add \pounds\SsLagReformReportedAddOnBn\ billion. The
-counterfactual is a perfect-foresight benchmark, since the September
-2022 rate was not known in April.
+would add \pounds\SsLagReformReportedAddOnBn\ billion.
 
 As a cross-check, scoring the same households under the 2022 and 2023
 parameter systems moves the fourteen benefits from
@@ -337,15 +367,15 @@ or \pounds\SsVinLagCostBn\ billion at the reform's factor of
 \SsLagReformParameterFactorPct\ per cent.
 That difference also contains non-uprating changes (the benefit cap,
 work allowances, childcare caps and the July 2022 National Insurance
-threshold), which is why the parameters-only reform is the headline. Both sit above the roughly \pounds 12 billion real fall
+threshold), which is why the parameters-only reform is the headline.
+
+Both estimates, \pounds\SsLagReformBn\ and \pounds\SsVinLagCostBn\
+billion, sit above the roughly \pounds 12 billion real fall
 of \citet{obrwelfare2022}, on a different base and counterfactual, and
 below the \pounds\SsLagReformFlatBn\ billion of a flat
-multiplication of the same base by that factor, because of tapers and caps. For a single adult on
-Universal Credit the standard allowance fell
-\pounds\MsUcLagCostFlatAltGbp\ short of a single April 2022 uprating
-at that month's CPI inflation of 9.0 per cent, and
-\pounds\MsUcLagCostGbp\ short of month-by-month indexation over the
-year (Appendix~\ref{sec:results-rulebook}).
+\SsLagReformParameterFactorPct\ per cent on the same base, because of tapers and caps. At April 2022's own inflation rate of 9.0 per cent \citep{onscpi} the
+shortfall is \pounds\SsLagNineBn\ billion
+(Appendix~\ref{sec:results-rulebook} gives the Universal Credit case).
 
 \begin{table}[tbp]
 \centering
@@ -353,6 +383,7 @@ year (Appendix~\ref{sec:results-rulebook}).
 \label{tab:lagdecile}
 \small
 \input{table_lagdecile}
+\par\vspace{3pt}
 \begin{minipage}{.8\textwidth}\footnotesize
 \emph{Notes.} The shortfall is the rise in benefit income had the April
 2022 uprating been 10.1 rather than 3.1 per cent, on 2022--23 rules.
@@ -364,23 +395,52 @@ Differences are computed on unrounded values.
 
 Table~\ref{tab:lagdecile} sets the shortfall by decile beside the Cost
 of Living Payments. The shortfall averages \pounds\SsLagDecAllGbp\ a
-household and the payments \pounds\SsLagDecAllColGbp, and the
-shortfall exceeded the payments in all \numword{\SsLagDecNetNegativeCount}
-deciles, narrowly in the bottom one
-(payments less shortfall: \SsLagDecOneNetGbp\ pounds in the bottom
-decile, \SsLagDecFourNetGbp\ in the fourth and \SsLagDecAllNetGbp\ on
-average); \SsLagDecBottomHalfSharePct\ per cent of it
-falls on the bottom half of the distribution.
+household and the payments \pounds\SsLagDecAllColGbp; \SsLagDecBottomHalfSharePct\ per cent of the
+shortfall falls on the bottom half of the distribution. Payments less
+shortfall are \SsLagDecFourNetGbp\ pounds in the fourth decile and
+\SsLagDecAllNetGbp\ on average.
+
+The shortfall exceeded the payments in the upper nine deciles under every
+variant tried, but the bottom one is close and depends on the variant. There payments
+less shortfall are \SsLagDecOneNetGbp\ pounds (95 per cent interval
+\SsLagDecOneNetLo\ to \SsLagDecOneNetHi) at 10.1 per cent inflation and
+\SsLagNoSynOneNetGbp\ without the synthetic records, but turn to \SsLagNineOneNetGbp\ pounds (\SsLagNineOneNetLo\ to
+\SsLagNineOneNetHi) at 9.0 per cent. Half of the shortfall is on the
+state pension, so the comparison is largely one about pensioners; and
+the shortfall is before tax, while the payments were tax-free.
+
+The two sides line up differently by type of benefit. On benefits paid mainly to
+pensioners the shortfall is \pounds\SsLagReformPensionerBn\ billion
+against \pounds\SsColModelPenBn\ billion of pensioner payments; on all
+others it is \pounds\SsLagReformWorkingAgeBn\ billion against
+\pounds\SsColModelNonPenBn\ billion of means-tested and disability
+payments. The split is approximate, because
+recipients of Pension Credit and Attendance Allowance also received the
+means-tested and disability payments. Deflating the data to 2022--23 leaves the shortfall at
+\pounds\SsLagReformDeflBn\ billion.
+
+The synthetic records matter for the level. Without them the shortfall
+is \pounds\SsLagNoSynBn\ billion, \pounds\SsLagNoSynAllGbp\ a household
+against \pounds\SsLagNoSynAllColGbp\ of payments, and it exceeds the
+payments in every decile. The shortfall was also a timing loss: the April 2023
+uprating restored the level of awards, though it did not repay the year
+in between (Appendix~\ref{sec:results-rulebook}).
 
 The shortfall is not a share of the energy shock. Its numerator is the
 erosion of benefit income by all inflation, and dividing it by one
 commodity's counterfactual would attribute to energy what food,
 services and rents also did. The table scales it by that shock,
-\SsLagDecAllPctOfShock\ per cent on average, only to show its size.
+\SsLagDecAllPctOfShock\ per cent on average, only to show its size. Nor can the
+two be added into one loss, because the inflation behind the shortfall
+already contains the energy prices.
+
 What the comparison establishes is narrower: the one automatic
 price-side channel delivered its April 2022 step below the inflation
 of the year in which the shock landed, and the general payments
-legislated that year did not make up the difference in any decile.
+legislated that year did not
+make up the difference in any decile at
+10.1 per cent; at 9.0 they did so only in the bottom decile, and there the
+interval includes zero.
 
 \subsection{The discretionary response by income decile}
 
@@ -392,7 +452,9 @@ energy-specific instruments returned \SsEnergySpecificRatePct\ per
 cent of the shock, \SsGridPaperEbssDOne\ per cent in the bottom decile
 and \SsGridPaperEbssDTen\ in the top; the gradient comes from the two
 flat payments, which are worth \pounds 400 and \pounds 150 whatever
-the bill. Adding the Cost of Living
+the bill.
+
+Adding the Cost of Living
 Payments (\pounds\SsColBn\ billion in the model against
 \pounds\SsColOutturnTotalBn\ billion in DWP management information,
 \citealp{dwpcol}) takes the full stack to
@@ -404,41 +466,67 @@ Across the four price-path conventions the Guarantee's rate is
 \SsEpgRateMinPct--\SsEpgRateMaxPct\ per cent, the energy-specific rate
 \SsEnergySpecificRateMinPct--\SsEnergySpecificRateMaxPct\ and the
 full-stack rate \SsFullRateMinPct--\SsFullRateMaxPct.
+Every legislated instrument is counted as discretionary, so the contrast with the automatic response holds by definition, not by measurement.
 
-On either attribution the rate falls with income above the third
-decile (on the energy-specific stack the sixth is fractionally above
-the fifth). On the full stack it is \SsGridPaperFullDOne\ per cent in
-the bottom decile, \SsCushionPctOneDpDecTwo\ in the second and
-\SsGridPaperFullMaxDecilePct\ in the third, falling to
-\SsSeasCwActualFullDTen\ per cent in the top. Flat payments are worth
+A wider denominator gives a lower rate. Inflation at 10.1 per cent on mean 2021--22 spending cost households roughly
+\pounds\SsAllInflationCostBn\ billion after the Guarantee. Against that
+total with the Guarantee added back, the full stack is about
+\SsAllInflationFullRatePct\ per cent, and the cash payments alone are about
+\SsAllInflationCashRatePct\ per cent of the cost after the Guarantee. Both
+are nearer than the energy-only rate to the third of welfare losses that
+\citet{amores2025} find fiscal measures offset in the euro area.
+
+On either attribution the rate is highest in the bottom decile and
+lowest in the top. On the full stack it is close to the full cost in the bottom four
+deciles and falls above them, from \SsGridPaperFullDOne\ per cent in the bottom decile through
+\SsCushionPctOneDpDecFive\ in the fifth to \SsSeasCwActualFullDTen\ in
+the top; on the energy-specific stack it is roughly flat across the
+lower half and falls above it.
+
+Flat payments are worth
 more against a small bill, and the Cost of Living Payments concentrate
 in the lower deciles, so adding the flat-cash instruments turns the
 Guarantee's constant rate into one that declines with income.
-Figure~\ref{fig:decomp} shows the same decomposition in pounds.
+Figure~\ref{fig:decomp} shows the same decomposition in pounds, and
+Appendix~\ref{sec:results-mpc} aggregates the flows into first-round
+demand and welfare-weighted quantities under assumed parameters.
 
-On the headline path and the full sample, only decile
-\SsDecilesAboveHundredList\ is returned more than its counterfactual
-energy cost (\SsGridPaperFullMaxDecilePct\ per cent), and only as a
-point estimate; on the equal-half-year paths the bottom decile also
-exceeds 100 (Table~\ref{tab:paths}), and without the synthetic
-records \numword{\SsNoSynDecilesAboveHundred} deciles do. A household bootstrap (\SsBootReps\ resamples clustered on
-the source survey household, as urged by \citealp{goedeme2013}) gives
-95 per cent intervals of \SsRateLo--\SsRateHi\ per cent for the aggregate rate and
-\SsCushionDecOneLo--\SsCushionDecOneHi\ for the bottom decile's,
-and the net amount borne (negative where the household gained) has 95 per cent
+On the headline path and the full sample,
+\numword{\SsDecilesAboveHundred} deciles, \SsDecilesAboveHundredList,
+are returned slightly more than their counterfactual energy cost. The
+count is fragile. Without the Council Tax rebate no decile reaches
+100 per cent, and on the
+preceding data build and model release only the third decile was above it. The robust statement is that support returned about
+the full cost to the bottom four deciles.
+
+A household bootstrap (\SsBootReps\ resamples clustered on the source
+survey household, as urged by \citealp{goedeme2013}) gives 95 per cent
+intervals of \SsRateLo--\SsRateHi\ per cent for the aggregate rate and
+\SsCushionDecOneLo--\SsCushionDecOneHi\ for the bottom decile's. The
+intervals cover sampling over the survey base only, with weights and
+imputations held fixed. That understates the uncertainty: on the preceding
+data build and model release the aggregate rate was the same but the bottom
+decile's was 99.1 per cent, outside this interval.
+
+The net amount borne (negative where the household gained) has 95 per cent
 intervals of $\SsNetLoDecOne$ to $\SsNetHiDecOne$, $\SsNetLoDecTwo$ to
 $\SsNetHiDecTwo$, $\SsNetLoDecThree$ to $\SsNetHiDecThree$ and
-$\SsNetLoDecFour$ to $\SsNetHiDecFour$ pounds a year in deciles one
-to four, all spanning zero, against $\SsNetLoDecFive$ to
-$\SsNetHiDecFive$ in the fifth. The result also depends on the
-rebase: the highest decile rate falls to 100 per cent at a factor of
-\SsGridMaxDecileRebaseAtHundred, against the paper's \SsRebaseFactor.
-And it compares support with the energy cost alone, not with
-inflation, against which the previous subsection shows these
-households were not made whole. The intervals cover sampling over the
-survey base only, not weight calibration or imputation error.
+$\SsNetLoDecFour$ to $\SsNetHiDecFour$ pounds a year in deciles one to
+four, and $\SsNetLoDecFive$ to $\SsNetHiDecFive$ in the fifth. Given the
+movement between builds, I do not read the sign of the net position in the
+bottom four deciles as established. From the fifth decile up, households
+bore a net cost on both builds.
 
-Three external checks leave the rates in place. The modelled Energy
+The count of deciles above 100 per cent also depends on the rebase: the highest decile rate falls to 100 per cent at a factor of
+\SsGridMaxDecileRebaseAtHundred, against the \SsRebaseFactor\ used here.
+The count
+also compares support with the energy cost alone. The same Cost of
+Living Payments are set against the uprating shortfall in the previous
+subsection, where they fall short of it in the second decile and every one
+above, and are close to it in the bottom one.
+
+Three external checks on the cash instruments leave the rates in
+place; the Guarantee is taken up in the next subsection. The modelled Energy
 Bills Support Scheme, \pounds\SsEbssBn\ billion, is within one per
 cent of its \pounds\SsEbssOutturnBn\ billion outturn, and scaling to
 the outturn gives a full-stack rate of \SsCalFullRatePct\ per cent.
@@ -448,17 +536,17 @@ disability payments differ from their official figures by
 \SsColOutturnMtExcessPct, \SsColOutturnPenExcessPct\ and
 \SsColOutturnDisExcessPct\ per cent;
 scaling each to its figure gives \SsColOutturnCalFullRatePct\ per
-cent. And the modelled rebate for England,
+cent.
+
+The modelled rebate for England,
 \pounds\SsCtrEnglandBn\ billion, compares with
 \pounds\SsCtrOutturnEnglandBn\ billion paid by September 2022
 \citep{dluhcctr}. Without the rebate the energy-specific and
 full-stack rates are \SsNoCtrEnergySpecificRatePct\ and
-\SsNoCtrDiscretionaryRatePct\ per cent. Appendix~\ref{sec:results-mpc}
-aggregates the flows into first-round demand and welfare-weighted
-quantities under assumed parameters.
+\SsNoCtrDiscretionaryRatePct\ per cent.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_decomp.png}
+\includegraphics[width=\textwidth]{figures/fig_decomp.pdf}
 \caption{Energy shock by decile, \pounds\ a year, split by instrument. Whiskers: 95 per cent bootstrap intervals on the net position.}
 \label{fig:decomp}
 \end{figure}
@@ -472,18 +560,43 @@ Table~\ref{tab:grid} in Appendix~\ref{sec:results-grid} reports four
 of those columns (\SsGridLowRebase\ to one). The Guarantee's rate does
 not move with the rebase or across deciles, so the progressivity and
 the rebase-sensitivity of the headline both come from the flat-cash
-instruments. In every cell that includes a flat-cash instrument the
-rate peaks in the third decile and is lower at the top than at the
-bottom: with no rebase the full stack returns \SsGridUnityFullDOne\ per cent of the
+instruments.
+
+In every cell that includes a flat-cash instrument the
+rate is highest in the bottom decile and lowest in the top: with no rebase the full stack returns \SsGridUnityFullDOne\ per cent of the
 bottom decile's loss against \SsGridUnityFullDTen\ per cent of the
 top decile's, and \SsGridUnityFullRatePct\ per cent overall. The
 number of deciles returned more than their cost is
-\numword{\SsGridLowDecilesAboveHundred} at a factor of \SsGridLowRebase, one at
-the paper's and none at one. The paper's factor is computed, not
-chosen, but it rests on the assumption that the dataset's mean bill
-maps onto the mean cap; at that factor the Guarantee's
-\pounds\SsEpgBn\ billion compares with an outturn of \pounds 24.0
-billion.
+\numword{\SsGridLowDecilesAboveHundred} at a factor of \SsGridLowRebase,
+\numword{\SsDecilesAboveHundred} at the central factor and none at one.
+
+The central factor is computed, not chosen, and the mean bill it sets is
+within \numword{\SsLcfsBillGapPct} per cent of mean energy spending in the 2021--22
+LCFS. But the modelled Guarantee, \pounds\SsEpgBn\ billion, is about a
+third above the \pounds\SsEpgOutturnBn\ billion the department paid for
+2022--23 \citep{desnzaccounts2024}; the \pounds 24.0 billion in
+\citet{nao2024} adds April to June 2023. Candidate reasons are energy use
+below the pre-shock basket (gas use fell by
+\MsEnergyObservedDemandFallPct\ per cent after weather adjustment), fixed
+tariffs that drew a smaller discount, and the seasonal profile. I cannot
+separate them.
+
+The outturn therefore brackets the rates; it does not move them one way.
+If the whole gap is lower energy use, the shock and the Guarantee shrink
+together and the flat payments do not. Scaling use by the observed fall
+gives a full-stack rate of \SsDemandFullRatePct\ per cent. Scaling it
+until the Guarantee matches its outturn, a rebase factor of
+\SsOutturnRebase, gives \SsOutturnFullRatePct\ per cent,
+\SsOutturnEnergySpecificRatePct\ for the energy-specific instruments, and
+\numword{\SsOutturnDecilesAboveHundred} deciles above 100 per cent. That
+is an upper bound, since the energy households went without is part of
+what they lost.
+
+If the gap is instead in prices, the shock falls by the same amount as
+the Guarantee, and the two rates are \SsOutturnPriceFullRatePct\ and
+\SsOutturnPriceEnergySpecificRatePct\ per cent. The headline lies between
+the two cases, and in both the bottom four deciles are returned at least
+about their full cost.
 
 The price path is the other convention. Table~\ref{tab:paths} reports
 the four combinations of quarterly weights and final-quarter cap. The
@@ -492,17 +605,17 @@ largest counterfactual shock and the highest Guarantee and
 energy-specific rates; equal half-year weights with the October cap
 held through March give the lowest. The Guarantee's absorption runs
 from \pounds\SsEpgMinBn\ to \pounds\SsEpgMaxBn\ billion across the
-four, either side of the \pounds 24.0 billion outturn, and its rate
-from \SsEpgRateMinPct\ to \SsEpgRateMaxPct\ per cent. The flat-cash
+four, either side of the \pounds\SsEpgOutturnBn\ billion outturn, and its rate
+from \SsEpgRateMinPct\ to \SsEpgRateMaxPct\ per cent.
+
+The flat-cash
 instruments move the other way, since a smaller counterfactual shock
 makes a fixed payment a larger share of it, so the full-stack rate
 moves by only three points, and the bottom decile's from
-\SsFullDOneMinPct\ to \SsFullDOneMaxPct\ per cent. The conclusions
-that carry across all four are the ones the paper relies on: the
+\SsFullDOneMinPct\ to \SsFullDOneMaxPct\ per cent.
+Across all four the
 Guarantee absorbed between a third and a half of the counterfactual
-shock, energy-specific support returned about two-thirds to seven-tenths, and
-the full stack between \SsFullRateMinPct\ and \SsFullRateMaxPct\ per
-cent, at rates that are highest in the lower deciles.
+shock, and the rates are highest in the bottom decile.
 
 \begin{table}[tbp]
 \centering
@@ -521,6 +634,7 @@ Equal half-years, actual & \SsSeasEqActualCounterAggBn & \SsSeasEqActualEpgRateP
 Equal half-years, October held & \SsSeasEqHeldCounterAggBn & \SsSeasEqHeldEpgRatePct & \SsSeasEqHeldEbssRatePct & \SsSeasEqHeldFullRatePct & \SsSeasEqHeldFullDOne \\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} Actual: the caps Ofgem set, \pounds 3{,}549 for October
 to December 2022 and \pounds 4{,}279 for January to March 2023. Held:
@@ -530,8 +644,8 @@ the 2021--22 mean cap. D1 is the bottom decile.
 \end{table}
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=0.85\textwidth]{figures/fig_grid.png}
-\caption{Cushioning rate by rebase factor and instrument stack. Dashed box: the paper's rebase (\SsRebaseFactor); the colour scale saturates at 100 per cent.}
+\includegraphics[width=0.85\textwidth]{figures/fig_grid.pdf}
+\caption{Cushioning rate by rebase factor and instrument stack. Dashed box: the central rebase (\SsRebaseFactor); the colour scale saturates at 100 per cent.}
 \label{fig:grid}
 \end{figure}
 
@@ -543,7 +657,9 @@ per cent of household expenditure in the bottom decile to
 \SsBurdenPctSpendDecTen\ per cent in the top, against
 \MsEnergyRealisedPctSpendDecOne\ and \MsEnergyRealisedPctSpendDecTen\
 on the published tables; the gradient is regressive and close to
-monotone. But it is a small part of the dispersion. A variance decomposition of the household burden puts
+monotone. But it is a small part of the dispersion.
+
+A variance decomposition of the household burden puts
 \SsBetweenPct\ per cent between deciles and \SsWithinPct\ per cent
 within them (expenditure share, trimmed at the first and ninety-ninth
 percentiles; bootstrap interval \SsWithinLo--\SsWithinHi\ for the
@@ -558,19 +674,23 @@ Two limits bound what this establishes. First, exposure is imputed from LCFS don
 donor-model variation. On the LCFS itself the within-decile share is
 \SsLcfsWithinPct\ per cent in 2024--25 and \SsLcfsTwentyTwoWithinPct\
 per cent in 2022--23, and the rebased decile burdens are close to
-Microcosm UK's (Appendix Table~\ref{tab:lcfs}). This checks the gradient, not the level, which the rebase removes:
-Microcosm UK's energy share is below the LCFS's in every decile.
+Microcosm UK's, which are lower in the bottom two deciles (Appendix
+Table~\ref{tab:lcfs}). This checks the gradient, not the level, which
+the rebase removes: Microcosm UK's energy share is below the LCFS's
+overall and in the lower half of the distribution.
+
 Because the LCFS is the donor survey, the check is not independent. The
 LCFS's diary timing inflates within-decile spread too; \citet{levell2025} use transaction data for this reason.
 Excluding the synthetic records leaves the share at
-\SsNoSynWithinPct\ per cent. Second, the quantity is the variance of
+\SsNoSynWithinPct\ per cent.
+Second, the quantity is the variance of
 one commodity's expenditure share, not of welfare changes from trade
 exposure on the earnings and expenditure sides, which is what
 \citet{borusyakjaravel2024} decompose: the results point the same way
 but are not the same quantity.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=\textwidth]{figures/fig_within_decile.png}
+\includegraphics[width=\textwidth]{figures/fig_within_decile.pdf}
 \caption{Realised energy burden by decile. Whiskers: 10th--90th percentiles of household burdens within the decile.}
 \label{fig:within-decile}
 \end{figure}
@@ -584,13 +704,14 @@ food-spending base (factor \SsTcaSsFoodRebase), the same convention as
 the energy rebase. The aggregate, \pounds\SsTcaSsAggBn\ billion a
 year, therefore matches the published-table figure
 (\pounds\MsTcaWindowAvgAggBn\ billion) up to the \SsWeightExcessPct\ per cent excess in household weights and the rounding of the window share to 0.30; what is new is the
-distribution. The burden is \SsTcaSsPctSpendDecOne\ per cent of
+distribution.
+
+The burden is \SsTcaSsPctSpendDecOne\ per cent of
 bottom-decile spending against \SsTcaSsPctSpendDecTen\ at the top
 (\MsTcaWindowAvgPctSpendDecOne\ and \MsTcaWindowAvgPctSpendDecTen\ on
-the published tables, close at the bottom and somewhat lower at the
-top, a divergence of the consumption imputation), and larger in pounds
-at the top, \pounds\SsTcaSsGbpDecOne\ against
-\pounds\SsTcaSsGbpDecTen\ a year. \SsTcaSsWithinPct\ per cent of its
+the published tables), and larger in pounds
+at the top, \pounds\SsTcaSsGbpDecTen\ a year against
+\pounds\SsTcaSsGbpDecOne. \SsTcaSsWithinPct\ per cent of its
 variance lies within deciles; within the bottom decile the burden runs
 from \SsTcaSsPTenDecOne\ per cent of spending at the tenth percentile
 to \SsTcaSsPNinetyDecOne\ at the ninetieth.
@@ -600,7 +721,9 @@ consumption, so the within-year response is zero by construction.
 Because the food shock built up over three upratings, annual
 indexation did pick part of it up, with the lag described above. And
 nothing was legislated against the food-price rise (general support
-such as the Household Support Fund is outside the model). The Cost of Living Payments were paid against food-price inflation
+such as the Household Support Fund is outside the model).
+
+The Cost of Living Payments were paid against food-price inflation
 as well as energy, so they cannot be counted for energy and ignored for
 food; the comparison has to be between episode-specific instruments.
 On that basis the state cushioned \SsEnergySpecificRatePct\ per cent
@@ -609,9 +732,13 @@ had the same sign and a similar gradient across deciles. The contrast
 does not depend on the energy conventions: the energy-specific rate is
 between \SsEnergySpecificRateMinPct\ and \SsEnergySpecificRateMaxPct\
 per cent on every price path, and above one half at every rebase
-factor in Table~\ref{tab:grid}. The realised
-energy shock was about \SsEnergyToTcaRatio\ times the size of the
-window-average food shock, and faster; the paper does not estimate why
+factor in Table~\ref{tab:grid}.
+
+The realised energy shock was \MsTcaRevisedEnergyRatio\ to
+\SsEnergyToTcaRatio\ times the size of the food shock on window-average paths,
+depending on the food estimate and window
+(\MsTcaEndStateEnergyRatio\ times at the food shock's end-state rate),
+and faster; I do not estimate why
 policymakers responded to one and not the other.
 
 \subsection{The UK--India agreement on household records}\label{sec:results-ceta-ss}
@@ -622,8 +749,12 @@ pass-through the mean gain runs from \pounds\SsCetaSsGbpDecOne\ a year
 in the bottom decile to \pounds\SsCetaSsGbpDecTen\ in the top
 (\pounds\SsCetaSsGbpFiftyDecOne--\SsCetaSsGbpFiftyDecTen\ at 50 per
 cent): \SsCetaSsPctSpendDecOne\ against \SsCetaSsPctSpendDecTen\ per
-cent of spending. The gain is larger in pounds at the top,
-near-proportional as a share of spending and small everywhere.
+cent of spending.
+
+The gain is larger at the top in pounds and,
+on these records, as a share of spending
+too, where the
+published tables give a near-proportional one; it is small everywhere.
 \SsCetaSsWithinPct\ per cent of its variance lies within deciles, the
 pattern of the two adverse episodes: category spending, not income,
 determines who is exposed, in either direction. There is no cushioning
@@ -638,10 +769,13 @@ US-export share of turnover, built from HMRC trade data and the ONS
 Annual Business Survey \citep{hmrctrade, onsabs}
 (Table~\ref{tab:e3-industry}). It reaches
 \EThreeIndEmployeesM\ million employees with an employee-weighted mean
-shock of \EThreeIndMeanShockPct\ per cent; motor vehicles carry
-\EThreeIndTopLossSharePct\ per cent of the
-\pounds\MsUSTariffGrossShockMillions\ million loss and the three
-largest divisions \EThreeIndTopThreeLossSharePct\ per cent. The loss
+shock of \EThreeIndMeanShockPct\ per cent; machinery carries
+\EThreeIndMachineryLossSharePct\ per cent of the
+\pounds\MsUSTariffGrossShockMillions\ million loss, motor vehicles
+\EThreeIndVehiclesLossSharePct\ and the three largest divisions
+\EThreeIndTopThreeLossSharePct\ per cent.
+
+The loss
 is delivered either as a proportional wage cut to every employee in a
 division or as displacement, each employee losing the job for a year
 with probability equal to the shock; the displacement result is an
@@ -652,7 +786,8 @@ exact expectation over those independent job losses, computed from all
 \centering
 \caption{Tariff scenario: exposure and earnings loss by industry}
 \label{tab:e3-industry}
-\input{table_e3_industry}
+{\setlength{\tabcolsep}{4pt}\input{table_e3_industry}}
+\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\footnotesize
 \emph{Notes.} US share is exports to the US over turnover; the shock
 is the tariff rate times the US share, the proportional fall in the
@@ -666,21 +801,45 @@ the total loss.
 Taxes and benefits offset \EThreeWageTaxBenRatePct\ per cent of the
 loss under wage cuts and \EThreeDispTaxBenRatePct\ per cent under
 displacement. Counting the employee pension contributions that cease,
-which HBAI income deducts, the cushioning rates are
+which HBAI income deducts, and the floor that HBAI sets under negative
+incomes, the cushioning rates are
 \EThreeWageRatePct\ and \EThreeDispRatePct\ per cent (sampling
-standard error \EThreeDispSamplingSe\ points on the latter).
-Displacement is cushioned less than a wage cut, the reverse of the
-EU-average ordering in \citet{dolls2012}. The gap is income tax: it offsets \EThreeWageTaxOfGrossPct\ per cent of the loss under the wage
+standard error \EThreeDispSamplingSe\ points on the latter). The
+Exchequer cost, including employer contributions, is
+\pounds\EThreeWageExchequerM\ million under wage cuts and
+\pounds\EThreeDispExchequerM\ million under displacement, where poverty
+before housing costs rises by \EThreeDispPovertyPp\ points (Appendix~\ref{app:e3}).
+
+For a job lost for the whole year, displacement is cushioned less than a
+wage cut, the reverse of the EU-average ordering in \citet{dolls2012}. For
+spells of six and three months displacement is cushioned more, the
+EU-average ordering: taxes and benefits offset
+\EThreeSensSixMonthAnnualTaxBenRatePct\ and
+\EThreeSensThreeMonthAnnualTaxBenRatePct\ per cent, and a second way of
+approximating a part-year spell gives the same ordering
+(Appendix~\ref{app:e3}).
+
+Income tax then
+falls nearer the marginal rate, and the fixed weeks of the New Style
+allowance cover \EThreeSensSixMonthAnnualJsaContribOfGrossPct\ per cent
+of a six-month loss against \EThreeDispJsaContribOfGrossPct\ for a full
+year. About 72 per cent of unemployed people have been out of work for less
+than a year \citep{onsunem}, so the full-year rate is
+the lower end of the range.
+
+The twelve-month gap between the two margins is income tax: it offsets \EThreeWageTaxOfGrossPct\ per cent of the loss under the wage
 cut, at the worker's marginal rate, against \EThreeDispTaxOfGrossPct\
 per cent under displacement, at the lower average rate, because the
 personal allowance is forgone too. National Insurance offsets about
 the same in both (\EThreeWageNiOfGrossPct\ and
-\EThreeDispNiOfGrossPct\ per cent), and Universal Credit
-(\EThreeDispUcOfGrossPct\ against \EThreeWageUcOfGrossPct) and the
+\EThreeDispNiOfGrossPct\ per cent), and Universal Credit, which offsets
+more under displacement (\EThreeDispUcOfGrossPct\ against
+\EThreeWageUcOfGrossPct), and the
 flat-rate New Style Jobseeker's Allowance
 (\EThreeDispJsaContribOfGrossPct) narrow the gap; the EU systems in
-\citet{dolls2012} cushion unemployment mainly through
-earnings-related insurance, which the New Style allowance is not
+\citet{dolls2012} owe much of their larger cushioning of
+unemployment to unemployment benefits, usually earnings-related, which the
+New Style allowance is not
 (Appendix Table~\ref{tab:e3-split}).
 
 The displacement cushioning rate (\EThreeDispRatePct\ per cent) moves
@@ -688,64 +847,79 @@ as expected under the assumptions behind it. It is
 \EThreeDispNoJsaRatePct\ per cent without
 the New Style allowance and \EThreeSensJsaThirteenRatePct\ with 13
 weeks of it; \EThreeSensTakeupLowRatePct\ and
-\EThreeSensTakeupHighRatePct\ per cent with Universal Credit take-up
-of \EThreeSensTakeupLow\ and \EThreeSensTakeupHigh\ in place of 0.8;
-and higher, about \EThreeSensSixMonthAnnualRatePct\ and
-\EThreeSensThreeMonthAnnualRatePct\ per cent, for spells of six and
-three months, because income tax then falls at marginal rates.
+\EThreeSensTakeupHighRatePct\ per cent with Universal Credit take-up of \EThreeSensTakeupLow\ and
+\EThreeSensTakeupHigh\ in place of the assumed 0.8.
+
 The income-tax relief depends on how well paid the exposed workers
 are. Their mean pay, weighted by expected displacement, is
 \pounds\EThreeAsheModelMeanK\ thousand,
 \EThreeAsheModelOverAsheMeanPct\ per cent of the Annual Survey of Hours and Earnings (ASHE) mean for the
 same divisions \citep{ashe}, and \EThreeHigherRateSharePct\ per cent
 of them are above the higher-rate threshold against about
-\EThreeAsheHigherRateSharePct\ per cent implied by ASHE, so the
-relief is not inflated by overstated pay. The Exchequer cost (including employer contributions) is
-\pounds\EThreeWageExchequerM\ million under wage cuts and
-\pounds\EThreeDispExchequerM\ million under displacement, and poverty
-before housing costs rises by \EThreeDispPovertyPp\ points under
-displacement (Appendix~\ref{app:e3}).
+\EThreeAsheHigherRateSharePct\ per cent implied by ASHE, so mean pay
+does not overstate the relief. The model's pay is more unequal than
+ASHE's, though: its median is \EThreeAsheModelOverAsheMedianPct\ per
+cent of ASHE's, and \EThreeHigherRateLossSharePct\ per cent of the loss
+falls above the threshold.
 
-These rates are not specific to the tariff. The same
-\pounds\EThreeUnifGrossM\ million spread across all employees in
-proportion to earnings is cushioned at \EThreeUnifWageRatePct\ per
-cent as a wage cut and \EThreeUnifDispRatePct\ per cent as
-displacement, within a point of the tariff pattern and about one
-standard error: the rate is a property of the UK system applied to an
-employee-earnings loss, not of the tariff's sector mix. Nor does it
-depend on the scale of the loss: at the OBR's elasticity of 0.4 the
-loss is \pounds\EThreeObrLowWageGrossM\ million and the rates are
-\EThreeObrLowWageRatePct\ and \EThreeObrLowDispRatePct\ per cent, so
-later mitigation of the schedule would change the size and sector mix
-of the loss, not the rate at which it is cushioned.
+The cushioning rates differ little from those of a loss with no industry
+pattern. The same \pounds\EThreeUnifGrossM\ million spread across all
+employees in proportion to earnings is cushioned at
+\EThreeUnifWageRatePct\ per cent as a wage cut and \EThreeUnifDispRatePct\
+per cent as displacement. The tariff pattern's rates are higher by
+\EThreeUnifWageGapPts\ and \EThreeUnifDispGapPts\ points (standard errors
+\EThreeUnifWageGapSe\ and \EThreeUnifDispGapSe), so the wage-cut gap is
+about twice its standard error and the displacement gap about equal to its
+own.
+
+On taxes and benefits
+alone the gaps are $\EThreeUnifWageTaxBenGapPts$ and
+$\EThreeUnifDispTaxBenGapPts$; the first is income-tax relief on the
+exposed workers' higher marginal rates. Without the synthetic records
+the gaps on the HBAI concept shrink to \EThreeUnifNoSynWageGapPts\ and
+\EThreeUnifNoSynDispGapPts.
+
+Nor do the rates depend on the tariff schedule. The displacement rate is
+\EThreeEpdDispRatePct\ per cent on the schedule after the May 2025
+deal, \EThreeMeasuredDispRatePct\ on recorded export falls and
+\EThreePharmaDispRatePct\ with pharmaceuticals and petroleum at the
+baseline rate; at the OBR's elasticity of 0.4 it is unchanged by
+construction.
+
+The sample matters more. Synthetic records carry
+\EThreeSynSicLossPct\ per cent of the gross loss, and without them the
+rates are \EThreeNoSynWageRatePct\ per cent for the wage cut and
+\EThreeNoSynDispRatePct\ for displacement, two to three points lower.
 
 The loss falls on different households from the price shocks. Across household-weighted deciles of equivalised
-HBAI income (Table~\ref{tab:e3-decile}), the loss is close to zero in
-the bottom decile, \EThreeDispSharePctDecOne\ per cent of household
+HBAI income (Table~\ref{tab:e3-decile}), the loss is smallest in the bottom decile, \EThreeDispSharePctDecOne\ per cent of household
 income and \EThreeLossSharePctDecOne\ per cent of the total, and
-largest in the fourth and the eighth to tenth deciles
-(\EThreeDispSharePctDecFour\ per cent in the fourth; between
-\EThreeDispSharePctDecTen\ and \EThreeDispSharePctDecNine\ in the
-eighth to tenth); net of the cushion it is
+largest in the ninth (\EThreeDispSharePctDecNine\ per cent), with
+the seventh, eighth and tenth at about \EThreeDispSharePctDecTen;
+net of the cushion it is
 \EThreeDispNetSharePctDecOne\ per cent in the bottom decile and
-\EThreeDispNetSharePctDecTen\ in the top. In pounds per person a year
+\EThreeDispNetSharePctDecTen\ in the top.
+
+In pounds per person a year
 the net income loss rises from \pounds\EThreeDispDecGbpOne\ in the bottom decile
 through \pounds\EThreeDispDecGbpFive\ in the fifth to
-\pounds\EThreeDispDecGbpTen\ in the top (person-weighted deciles, so not the cells of
-Table~\ref{tab:e3-decile};
-\pounds\EThreeDispDecGbpTwo, \EThreeDispDecGbpThree,
-\EThreeDispDecGbpFour, \EThreeDispDecGbpSix, \EThreeDispDecGbpSeven,
-\EThreeDispDecGbpEight\ and \EThreeDispDecGbpNine\ in the others).
+\pounds\EThreeDispDecGbpTen\ in the top (person-weighted deciles, so
+not the cells of Table~\ref{tab:e3-decile}). Without the synthetic
+records the shape is the same but the top two deciles change places
+(\pounds\EThreeNoSynDispDecGbpNine\ in the ninth and
+\pounds\EThreeNoSynDispDecGbpTen\ in the top).
 Against the uniform benchmark the tariff pattern is lighter in the
-bottom and top deciles. Decile cells, the fourth especially, rest on
+bottom two deciles and the top one and heavier in the fifth, seventh and
+ninth; elsewhere the two are close.
+
+Decile cells rest on
 few effective records, so differences between adjacent deciles
 are imprecise and the pattern should be read by broad group: almost
-nothing at the bottom, most in the middle and at the top. Measured
+nothing at the bottom and most in the top four deciles. Measured
 like the price shocks, as a share of spending, the net loss is
 \EThreeDispNetSpendSharePctDecOne\ per cent in the bottom decile and
 \EThreeDispNetSpendSharePctDecTen\ in the top: the earnings shock
-falls on the middle and top of the distribution, where the price
-shocks fell on the bottom, though it is far smaller.
+falls on the upper part of the distribution, whereas the price shocks fell on the bottom, though it is far smaller.
 
 \begin{table}[tbp]
 \centering
@@ -772,6 +946,7 @@ Decile & Gross & Net & Share of loss & Gross & Net \\
 All & \EThreeDispSharePctDecAll & \EThreeDispNetSharePctDecAll & \EThreeLossSharePctDecAll & \EThreeUnifDispSharePctDecAll & \EThreeUnifDispNetSharePctDecAll \\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}
 \begin{minipage}{.8\textwidth}\footnotesize
 \emph{Notes.} Gross is the earnings loss and net the fall in household
 net income, each over the decile's household net income. Share of loss

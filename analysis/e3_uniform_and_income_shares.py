@@ -43,17 +43,26 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from analysis.sensitivity_duration_takeup import CENTRAL, PERIOD, _cached
+from analysis.run_scenarios import source_households, synthetic_households
 from tariff_pipeline.expectation import (
+    clustered_se,
+    drop_households_from_nodes,
+    drop_households_from_passes,
+    drop_households_from_persons,
     expectation_result,
     expected_household_changes,
     household_deciles,
     loss_shares_by_decile,
+    ratio_influence,
     run_passes,
-    wage_cut_expectation_result,
+    run_wage_cut_nodes,
+    summarise_wage_cut,
 )
-from tariff_pipeline.runner import _baseline_and_persons, _metrics, json_value
+from uk_trade_shock_study.microcosm import release_pins
+from tariff_pipeline.runner import _baseline_and_persons, _metrics, json_value, tax_benefit_rate
 from tariff_pipeline.shocks import PRESETS, TradeShockScenario, _person_shock
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,7 +84,7 @@ def summary(result: dict) -> dict:
         "target_gross_earnings_loss": result["target_gross_earnings_loss"],
         "net_disposable_loss": result["net_disposable_loss"],
         "cushioning_rate": rate,
-        "tax_benefit_cushioning_rate": rate - shares["pension_contributions"],
+        "tax_benefit_cushioning_rate": tax_benefit_rate(rate, shares),
         "cushioning_rate_sampling_se": result["cushioning_rate_sampling_se"],
         "share_of_gross_loss": {line: shares[line] for line in SPLIT},
         "share_of_gross_loss_all_lines": shares,
@@ -104,7 +113,15 @@ def main() -> None:
             baseline.calculate(name, period=PERIOD, map_to="household").values, dtype=float
         )
 
+    hh_ids = baseline.calculate("household_id", period=PERIOD, map_to="household").values
+    cluster = source_households(hh_ids)
+    synthetic = synthetic_households(hh_ids)
+    household = pd.Index(hh_ids).get_indexer(
+        baseline.calculate("household_id", period=PERIOD, map_to="person").values
+    )
+    hh_equiv = hh("equiv_hbai_household_net_income")
     w = hh("household_weight")
+    kept_persons, keep = drop_households_from_persons(persons, household, w, synthetic)
     net_income = hh("hbai_household_net_income")
     consumption = hh("consumption")
     decile = household_deciles(hh("equiv_hbai_household_net_income"), w)
@@ -130,13 +147,27 @@ def main() -> None:
         ),
     }
 
-    rows, shares = {}, {}
+    rows, shares, no_synthetic, influence = {}, {}, {}, {}
+
+    def record_influence(key, expected):
+        influence[key] = ratio_influence(
+            -w * expected["hbai_household_net_income"], -w * expected["employment_income"]
+        )
+
     for pattern, scenario in wage_scenarios.items():
-        result, expected = wage_cut_expectation_result(
-            dataset, baseline, persons, scenario, PERIOD, base_metrics,
-            equiv_person, region, return_household_changes=True,
+        nodes = run_wage_cut_nodes(
+            dataset, baseline, persons, scenario, PERIOD, base_metrics
+        )
+        result, expected = summarise_wage_cut(
+            nodes, persons, scenario, equiv_person, region, cluster
         )
         rows[f"{pattern}_wage_cut"] = summary(result)
+        no_synthetic[f"{pattern}_wage_cut"] = summary(summarise_wage_cut(
+            drop_households_from_nodes(nodes, synthetic, hh_equiv), kept_persons,
+            scenario, equiv_person[keep], region[keep], cluster[~synthetic],
+        )[0])
+        record_influence(f"{pattern}_wage_cut", expected)
+        del nodes
         shares[f"{pattern}_wage_cut"] = loss_shares_by_decile(
             expected, w, decile, net_income, consumption
         )
@@ -149,12 +180,17 @@ def main() -> None:
             ),
         )
         result = expectation_result(
-            passes, persons, scenario, base_metrics, equiv_person, region
+            passes, persons, scenario, base_metrics, equiv_person, region, cluster
         )
         expected = expected_household_changes(
             passes, _person_shock(persons, scenario), scenario.uc_takeup
         )[0]
         rows[f"{pattern}_displacement"] = summary(result)
+        no_synthetic[f"{pattern}_displacement"] = summary(expectation_result(
+            drop_households_from_passes(passes, synthetic), kept_persons, scenario,
+            base_metrics, equiv_person[keep], region[keep], cluster[~synthetic],
+        ))
+        record_influence(f"{pattern}_displacement", expected)
         shares[f"{pattern}_displacement"] = loss_shares_by_decile(
             expected, w, decile, net_income, consumption
         )
@@ -170,8 +206,14 @@ def main() -> None:
         if abs(rows[key]["target_gross_earnings_loss"] / target - 1.0) > 1e-9:
             raise RuntimeError(f"{key}: imposed loss is not the tariff scenario's")
 
-    def gap(margin, field):
-        return rows[f"tariff_{margin}"][field] - rows[f"uniform_{margin}"][field]
+    def gap(margin, field, source=rows):
+        return source[f"tariff_{margin}"][field] - source[f"uniform_{margin}"][field]
+
+    def gap_se(margin):
+        """SE of the rate gap: the two patterns share households, so their
+        influences are differenced before clustering."""
+        diff = influence[f"tariff_{margin}"] - influence[f"uniform_{margin}"]
+        return clustered_se(diff, diff != 0, cluster)
 
     uniform = {
         "period": PERIOD,
@@ -184,6 +226,7 @@ def main() -> None:
         "tariff_minus_uniform": {
             margin: {
                 "cushioning_rate": gap(margin, "cushioning_rate"),
+                "cushioning_rate_sampling_se": gap_se(margin),
                 "tax_benefit_cushioning_rate": gap(margin, "tax_benefit_cushioning_rate"),
                 "share_of_gross_loss": {
                     line: rows[f"tariff_{margin}"]["share_of_gross_loss"][line]
@@ -192,6 +235,16 @@ def main() -> None:
                 },
             }
             for margin in ("wage_cut", "displacement")
+        },
+        "no_synthetic": {
+            "rows": no_synthetic,
+            "tariff_minus_uniform": {
+                margin: {
+                    field: gap(margin, field, no_synthetic)
+                    for field in ("cushioning_rate", "tax_benefit_cushioning_rate")
+                }
+                for margin in ("wage_cut", "displacement")
+            },
         },
         "note": (
             "Same gross earnings loss as the tariff scenario, spread over every "
@@ -223,7 +276,7 @@ def main() -> None:
     }
     for name, payload in (("e3_uniform", uniform), ("e3_income_shares", income)):
         (RESULTS / f"{name}.json").write_text(
-            json.dumps(json_value(payload), indent=2, allow_nan=False) + "\n"
+            json.dumps(json_value({**payload, "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
         )
 
     print(f"uniform shock k = {100 * k:.4f}% of earnings / job-loss probability")

@@ -1,6 +1,6 @@
 # Byte-compiled and stray working copies; canonical outputs live in
 # results/ and paper/.
 __pycache__/
-fig_*.png
+fig_*.pdf
 generated_table_*.tex
 raw

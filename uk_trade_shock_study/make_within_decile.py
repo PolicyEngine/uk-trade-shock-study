@@ -33,5 +33,5 @@ ax.plot([], [], color=GREEN, lw=2.0,
 decile_ax(ax, "Realised energy burden,\n% of household expenditure", xlabel=DECILE_AXIS)
 ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.18),
           frameon=False)
-save(fig, "fig_within_decile.png")
-print("wrote fig_within_decile.png")
+save(fig, "fig_within_decile.pdf")
+print("wrote fig_within_decile.pdf")

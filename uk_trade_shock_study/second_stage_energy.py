@@ -763,6 +763,11 @@ def emit_macros(res, path=None):
     add("WeightedHouseholdsM", f"{mt['weighted_households_m']:.1f}")
     add("OnsHouseholdsM", f"{mt['ons_uk_households_m']:.1f}")
     add("WeightExcessPct", f"{mt['weight_excess_pct']:.1f}")
+    # the published-table aggregates use the ONS workbook's own count
+    first_pass = json.loads((RESULTS_DIR / "results.json").read_text())
+    workbook = first_pass["episodes"]["E2_energy"]["workbook_households_m"]
+    add("WorkbookWeightExcessPct",
+        f"{100 * (mt['weighted_households_m'] / workbook - 1):.1f}")
     add("RebaseFactor", f"{mt['energy_rebase_factor']:.3f}")
     add("EnergyMeanRaw", f"{mt['energy_mean_before_rebase']:,.0f}")
     add("SpendRebase", f"{mt['spend_rebase_factor']:.3f}")

@@ -298,7 +298,7 @@ def decile_block(cost_wk, texp, inc):
     return [{
         "decile": d + 1,
         "gbp_per_year": round(cost_wk[d] * 52, 1),
-        "pct_of_total_spend": round(pct(cost_wk[d], texp[d]), 3),
+        "pct_of_total_spend": round(pct(cost_wk[d], texp[d]), 6),
         "pct_of_equiv_disp_income": round(pct(cost_wk[d], inc[d]), 3),
     } for d in range(10)]
 
@@ -384,6 +384,7 @@ def episode_e2(fs22, inc22):
         "price_factors": {"gross": round(gross_f, 4), "net_epg": round(net_f, 4)},
         "base_spend_elec_gas_gbp_per_week": {
             "per_decile": en, "all_households": en_all},
+        "workbook_households_m": round(hh_all_k / 1000, 2),
         "gross": {"per_decile": decile_block(gross_wk, texp, inc22),
                   "aggregate_gbp_bn_per_year": round(gross_bn, 1)},
         "net_of_epg": {"per_decile": decile_block(net_wk, texp, inc22),
@@ -646,7 +647,7 @@ def tca_cumulative_variant(res, derived, cumulative, years, basis):
         "per_decile": [{
             "decile": row["decile"],
             "gbp_per_year": round(row["gbp_per_year"] * scale, 1),
-            "pct_of_total_spend": round(row["pct_of_total_spend"] * scale, 3),
+            "pct_of_total_spend": round(row["pct_of_total_spend"] * scale, 6),
         } for row in c["per_decile_end_state_annual"]],
         "aggregate_gbp_bn_per_year": round(aggregate, 2),
         "realised_energy_to_tca_ratio": round(energy / aggregate, 1),
@@ -668,7 +669,7 @@ def derived_variants(res):
         d["tca_window_average"]["per_decile"].append({
             "decile": row["decile"],
             "gbp_per_year": round(row["gbp_per_year"] * share, 1),
-            "pct_of_total_spend": round(row["pct_of_total_spend"] * share, 3),
+            "pct_of_total_spend": round(row["pct_of_total_spend"] * share, 6),
         })
     d["tca_window_average"]["aggregate_gbp_bn_per_year"] = round(
         tca["central"]["aggregate_end_state_gbp_bn_per_year"] * share, 2)
@@ -721,7 +722,7 @@ def derived_variants(res):
     d["energy_realised_path"]["per_decile"] = [
         {"decile": row["decile"],
          "gbp_per_year": round(row["gbp_per_year"] * scale, 1),
-         "pct_of_total_spend": round(row["pct_of_total_spend"] * scale, 3)}
+         "pct_of_total_spend": round(row["pct_of_total_spend"] * scale, 6)}
         for row in en["gross"]["per_decile"]]
     d["energy_realised_path"]["aggregate_gbp_bn_per_year"] = round(
         en["gross"]["aggregate_gbp_bn_per_year"] * scale, 1)

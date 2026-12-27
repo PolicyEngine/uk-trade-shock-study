@@ -192,8 +192,9 @@ Section~\ref{sec:results-secondstage} adds them on household records.
 \paragraph{The UK--India gains.} Of the \pounds\MsCetaTotalMillions\
 million of final-goods duty reductions,
 \pounds\MsCetaAllocatedMillions\ million falls in the three categories
-with published spending detail and is allocated across deciles. At
-full pass-through it is worth \pounds\MsCetaGainGbpPtHundredDecOne\ a
+with published spending detail and is allocated across deciles, the
+food item by spending on food and non-alcoholic drinks. At full
+pass-through it is worth \pounds\MsCetaGainGbpPtHundredDecOne\ a
 year to a bottom-decile household and
 \pounds\MsCetaGainGbpPtHundredDecTen\ to a top-decile one
 (\pounds\MsCetaGainGbpPtFiftyDecOne--\MsCetaGainGbpPtFiftyDecTen\ at
@@ -336,8 +337,9 @@ September \citep{dwpuprating2022}, against inflation of 10.1 per cent
 over the year to September 2022 \citep{onscpi}, the benefit-erosion
 mechanism analysed across
 countries by \citet{paulus2020}. I cost that gap as a parameters-only reform: on
-the same households under 2022--23 rules, the \SsLagReformParameters\
-uprated benefit parameters are raised by $1.101/1.031$, the uprating
+the same households under 2022--23 rules, the \SsLagReformParameters\ uprated
+benefit parameters, and the index that uprates the additional State
+Pension, are raised by $1.101/1.031$, the uprating
 that September 2022 inflation would have delivered. The counterfactual
 is a perfect-foresight benchmark, since that rate was not known in
 April.
@@ -373,7 +375,10 @@ Both estimates, \pounds\SsLagReformBn\ and \pounds\SsVinLagCostBn\
 billion, sit above the roughly \pounds 12 billion real fall
 of \citet{obrwelfare2022}, on a different base and counterfactual, and
 below the \pounds\SsLagReformFlatBn\ billion of a flat
-\SsLagReformParameterFactorPct\ per cent on the same base, because of tapers and caps. At April 2022's own inflation rate of 9.0 per cent \citep{onscpi} the
+\SsLagReformParameterFactorPct\ per cent on the
+same base, because of tapers and caps and because the reform does not
+raise some of the base (winter fuel payments and the benefits entered as
+reported amounts). At April 2022's own inflation rate of 9.0 per cent \citep{onscpi} the
 shortfall is \pounds\SsLagNineBn\ billion
 (Appendix~\ref{sec:results-rulebook} gives the Universal Credit case).
 
@@ -474,7 +479,8 @@ total with the Guarantee added back, the full stack is about
 \SsAllInflationFullRatePct\ per cent, and the cash payments alone are about
 \SsAllInflationCashRatePct\ per cent of the cost after the Guarantee. Both
 are nearer than the energy-only rate to the third of welfare losses that
-\citet{amores2025} find fiscal measures offset in the euro area.
+\citet{amores2025} find price and income measures together offset in six
+euro-area countries.
 
 On either attribution the rate is highest in the bottom decile and
 lowest in the top. On the full stack it is close to the full cost in the bottom four
@@ -503,8 +509,9 @@ A household bootstrap (\SsBootReps\ resamples clustered on the source
 survey household, as urged by \citealp{goedeme2013}) gives 95 per cent
 intervals of \SsRateLo--\SsRateHi\ per cent for the aggregate rate and
 \SsCushionDecOneLo--\SsCushionDecOneHi\ for the bottom decile's. The
-intervals cover sampling over the survey base only, with weights and
-imputations held fixed. That understates the uncertainty: on the preceding
+intervals cover sampling over the survey base only: deciles and the rebase
+are recomputed in each resample, and the weights, imputations and price
+path are held fixed. That understates the uncertainty: on the preceding
 data build and model release the aggregate rate was the same but the bottom
 decile's was 99.1 per cent, outside this interval.
 
@@ -679,8 +686,10 @@ Table~\ref{tab:lcfs}). This checks the gradient, not the level, which
 the rebase removes: Microcosm UK's energy share is below the LCFS's
 overall and in the lower half of the distribution.
 
-Because the LCFS is the donor survey, the check is not independent. The
-LCFS's diary timing inflates within-decile spread too; \citet{levell2025} use transaction data for this reason.
+Because the LCFS is the donor survey, the check is not independent. The LCFS's diary timing may inflate within-decile spread too;
+\citet{levell2025} find their transaction data less noisy than the LCFS,
+although income explains a similarly small share of energy spending in
+both.
 Excluding the synthetic records leaves the share at
 \SsNoSynWithinPct\ per cent.
 Second, the quantity is the variance of
@@ -703,7 +712,8 @@ food consumption on the same records, rebased to the ONS FYE~2022
 food-spending base (factor \SsTcaSsFoodRebase), the same convention as
 the energy rebase. The aggregate, \pounds\SsTcaSsAggBn\ billion a
 year, therefore matches the published-table figure
-(\pounds\MsTcaWindowAvgAggBn\ billion) up to the \SsWeightExcessPct\ per cent excess in household weights and the rounding of the window share to 0.30; what is new is the
+(\pounds\MsTcaWindowAvgAggBn\ billion) up to the \SsWorkbookWeightExcessPct\ per cent excess in household weights over the
+workbook's count and the rounding of the window share to 0.30; what is new is the
 distribution.
 
 The burden is \SsTcaSsPctSpendDecOne\ per cent of
@@ -909,8 +919,7 @@ records the shape is the same but the top two deciles change places
 (\pounds\EThreeNoSynDispDecGbpNine\ in the ninth and
 \pounds\EThreeNoSynDispDecGbpTen\ in the top).
 Against the uniform benchmark the tariff pattern is lighter in the
-bottom two deciles and the top one and heavier in the fifth, seventh and
-ninth; elsewhere the two are close.
+bottom two deciles and the top one and heavier in the fifth and ninth; elsewhere the two are close.
 
 Decile cells rest on
 few effective records, so differences between adjacent deciles

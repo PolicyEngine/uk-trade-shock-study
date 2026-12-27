@@ -1,6 +1,6 @@
 {
   "frozen_at": "2026-07-29",
-  "notes": "Hashes identify the exact inputs used by the frozen build. Licensed and cached raw inputs are not distributed; packaged derived inputs are committed. quoted_results pins the results/ artifacts the manuscript's generated macros are computed from -- the only reproducible evidence a reader gets, since the FRS microdata behind them cannot be redistributed. build_products lists the results/ files that `make paper-values` itself rewrites; they are deliberately NOT pinned, because a hash of a file the next build step regenerates records the previous build rather than the frozen evidence. Re-freeze with `python analysis/validate_manifest.py --refresh` and review the printed changes.",
+  "notes": "Hashes identify the exact inputs used by the frozen build. Licensed and cached raw inputs are not distributed; packaged derived inputs are committed. quoted_results pins the results/ artifacts the manuscript's generated macros are computed from -- the only reproducible evidence a reader gets, since the FRS microdata behind them cannot be redistributed. build_products lists the results/ files that the paper build rewrites; they are deliberately NOT pinned, because a hash of a file the next build step regenerates records the previous build rather than the frozen evidence. Re-freeze with `python analysis/validate_manifest.py --refresh` and review the printed changes.",
   "inputs": [
     {
       "id": "hmrc_us_exports_2024",
@@ -229,7 +229,7 @@
     },
     {
       "path": "results/results.json",
-      "sha256": "a4555d1d06c7080e79b7ea1d94738c52ecb922aa9f095a36a7b282f5bf898321",
+      "sha256": "7b32f4834224768d3713864774ed61f666861b27f650d3f861160ff4bd99909e",
       "quoted_by": "paper (generated macros)",
       "produced_by": "uk_trade_shock_study/incidence.py"
     },
@@ -237,7 +237,7 @@
       "path": "results/seasonal_energy.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "45f16f4025f5e8acb67797a2b3d2699304c93d805e8bf3051aa238c378143fd6"
+      "sha256": "52d411393031ae72fd0ed21f4ee9259d424716619183f1128c58c45d05bec8bb"
     },
     {
       "path": "results/second_stage_energy.json",

@@ -8,7 +8,7 @@ PKG := uk_trade_shock_study
 # pyproject.toml, fetched on first use (needs HUGGING_FACE_TOKEN or a saved
 # huggingface-cli login).
 
-.PHONY: bootstrap e3 first-pass second-stage deflated lcfs-validation grid figures paper test reproduce
+.PHONY: bootstrap e3 first-pass second-stage deflated lcfs-validation grid paper test check reproduce
 
 bootstrap:
 	uv sync --extra dev
@@ -72,12 +72,18 @@ grid:
 	cd $(PKG) && ../$(PYTHON) fig_extra.py
 
 paper:
-	cd paper && (tectonic -X compile main.tex || \
-	latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
+	cd paper && for f in main main_anon main_journal; do \
+		tectonic -X compile $$f.tex || latexmk -pdf -interaction=nonstopmode -halt-on-error $$f.tex || exit 1; done
+	cd paper/submission && for f in cover_letter title_page; do \
+		tectonic -X compile $$f.tex || latexmk -pdf -interaction=nonstopmode -halt-on-error $$f.tex || exit 1; done
+
+# Every results JSON behind a quoted number matches its pinned hash.
+check:
+	PYTHONPATH=. $(PYTHON) analysis/validate_manifest.py
 
 # Tests: pinned-input hashes, macro definitions, paper/results sync, and a
 # first-pass reproduction check (public data only; no licensed microdata).
 test:
 	uv run pytest -q
 
-reproduce: e3 first-pass second-stage deflated lcfs-validation grid paper
+reproduce: e3 first-pass second-stage deflated lcfs-validation grid paper check

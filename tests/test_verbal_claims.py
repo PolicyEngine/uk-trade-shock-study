@@ -1,0 +1,67 @@
+"""Summaries the paper states in words, checked against its macros.
+
+A rerun can move a number without breaking a build, and leave a phrase such
+as "the bottom four deciles" behind.  Each test names the phrase it guards.
+"""
+
+import re
+from pathlib import Path
+
+PAPER = Path(__file__).resolve().parents[1] / "paper"
+DECILES = ["One", "Two", "Three", "Four", "Five",
+           "Six", "Seven", "Eight", "Nine", "Ten"]
+
+
+def _macros():
+    out = {}
+    for path in PAPER.glob("generated_*.tex"):
+        for name, value in re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}",
+                                      path.read_text()):
+            out[name] = value
+    return out
+
+
+M = _macros()
+
+
+def num(name):
+    text = M[name].replace("$-$", "-").replace("$", "").replace(",", "")
+    return float(text.replace("{", "").replace("}", "").replace("+", ""))
+
+
+def test_support_is_close_to_the_full_cost_in_the_bottom_four_deciles():
+    rates = [num(f"SsCushionPctOneDpDec{d}") for d in DECILES]
+    assert all(rate >= 99 for rate in rates[:4])
+    assert all(rate < 98 for rate in rates[4:])
+    assert rates[0] == max(rates) and rates[-1] == min(rates)
+
+
+def test_modelled_guarantee_is_about_a_third_above_its_recorded_cost():
+    assert 1.28 < num("SsEpgBn") / num("SsEpgOutturnBn") < 1.38
+
+
+def test_half_the_uprating_shortfall_is_on_the_state_pension():
+    share = num("SsLagReformStatePensionBn") / num("SsLagReformBn")
+    assert 0.47 < share < 0.53
+
+
+def test_shortfall_exceeds_the_payments_in_the_upper_nine_deciles():
+    for prefix in ("SsLagDec", "SsLagNine", "SsLagNoSyn"):
+        assert all(num(f"{prefix}{d}NetGbp") < 0 for d in DECILES[1:]), prefix
+    # "close, and depends on the variant" in the bottom decile
+    assert num("SsLagDecOneNetGbp") < 0 < num("SsLagNineOneNetGbp")
+
+
+def test_tariff_rates_are_within_two_points_of_the_uniform_loss():
+    assert abs(num("EThreeUnifWageTaxBenGapPts")) <= 2
+    assert abs(num("EThreeUnifDispTaxBenGapPts")) <= 2
+
+
+def test_price_paths_move_the_full_stack_by_three_points():
+    assert num("SsFullRateMaxPct") - num("SsFullRateMinPct") <= 3.05
+
+
+def test_tariff_loss_falls_mostly_on_the_top_four_deciles():
+    top = sum(num(f"EThreeLossSharePctDec{d}") for d in DECILES[6:])
+    assert top > 70
+    assert num("EThreeLossSharePctDecOne") < 1

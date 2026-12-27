@@ -111,17 +111,23 @@ def main() -> None:
                        np.cumsum(np.bincount(inverse))[:-1])
     n_src = len(members)
     boot_net, boot_within, boot_d1cushion, boot_rate = [], [], [], []
-    disc = epg + ebss + ctr + col
+    flat = ebss + ctr + col
+    mean_energy = wmean(energy, w)
     spend_share = dE_realised / np.maximum(total_spend, 1)
     for _ in range(N_BOOT):
         idx = np.concatenate([members[j] for j in rng.integers(0, n_src, n_src)])
         wb = w[idx]
         db = deciles_of(equiv_income[idx], wb)
-        boot_rate.append(100 * weighted(disc[idx], wb) / weighted(dE_counter[idx], wb))
+        # The rebase sets the weighted mean bill to the published 2021-22
+        # cap, so it is recomputed on each resample.  It scales the shock and
+        # the Guarantee; the flat payments do not move with it.
+        k = mean_energy / wmean(energy[idx], wb)
+        dc, dsc = dE_counter[idx] * k, epg[idx] * k + flat[idx]
+        boot_rate.append(100 * weighted(dsc, wb) / weighted(dc, wb))
         m1 = db == 0
-        boot_d1cushion.append(100 * weighted(disc[idx][m1], wb[m1]) /
-                              weighted(dE_counter[idx][m1], wb[m1]))
-        boot_net.append([wmean((dE_counter - disc)[idx][db == d], wb[db == d])
+        boot_d1cushion.append(100 * weighted(dsc[m1], wb[m1]) /
+                              weighted(dc[m1], wb[m1]))
+        boot_net.append([wmean((dc - dsc)[db == d], wb[db == d])
                          for d in range(10)])
         ss = spend_share[idx]
         lo, hi = wquantile(ss, wb, 0.01), wquantile(ss, wb, 0.99)

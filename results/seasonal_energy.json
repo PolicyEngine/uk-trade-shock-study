@@ -66,7 +66,7 @@
  },
  "consumption_held": {
   "base_fy_mean_cap": 1227.5,
-  "counterfactual_fy_mean_cap": 2986.5,
+  "counterfactual_fy_mean_cap": 2986.545,
   "realised_fy_mean_cap": 2311.4,
   "counterfactual_rise_pct": 143.3,
   "realised_rise_pct": 88.3,
@@ -88,7 +88,7 @@
  },
  "consumption_actual": {
   "base_fy_mean_cap": 1227.5,
-  "counterfactual_fy_mean_cap": 3239.5,
+  "counterfactual_fy_mean_cap": 3239.515,
   "realised_fy_mean_cap": 2311.4,
   "counterfactual_rise_pct": 163.9,
   "realised_rise_pct": 88.3,
@@ -110,7 +110,7 @@
  },
  "consumption_actual_rebase_held": {
   "base_fy_mean_cap": 1227.5,
-  "counterfactual_fy_mean_cap": 3239.5,
+  "counterfactual_fy_mean_cap": 3239.515,
   "realised_fy_mean_cap": 2311.4,
   "counterfactual_rise_pct": 163.9,
   "realised_rise_pct": 88.3,

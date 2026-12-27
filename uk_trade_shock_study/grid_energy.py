@@ -219,7 +219,7 @@ def main() -> None:
                   "energy": epg + ebss + ctr,
                   "full": epg + ebss + ctr + col}
         out = {"base_fy_mean_cap": round(base, 1),
-               "counterfactual_fy_mean_cap": round(counter, 1),
+               "counterfactual_fy_mean_cap": round(counter, 3),
                "realised_fy_mean_cap": round(realised, 1),
                "counterfactual_rise_pct": round(100 * (counter / base - 1), 1),
                "realised_rise_pct": round(100 * (realised / base - 1), 1),

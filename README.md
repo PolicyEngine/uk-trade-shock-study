@@ -33,10 +33,14 @@ analysis/               tariff runs and macro emitters (run_scenarios.py,
                         emit_e3_*.py, emit_data_macros.py, validate_manifest.py)
 data/raw/               pinned public inputs (SHA256-verified)
 results/                pipeline outputs and generated macros
-paper/                  the manuscript; every number is a generated macro
+paper/                  the manuscript; every model result is a generated macro
 tests/                  pipeline, macro and manifest checks
 NOTES.md                replication notes, conventions, dataset hashes
 ```
+
+Cited external figures (cap levels, uprating rates, payment amounts) and
+short verbal summaries of results are typed by hand;
+`tests/test_verbal_claims.py` checks the summaries against the macros.
 
 ## Reproduce
 
@@ -53,8 +57,15 @@ make deflated                        # deflated-input and 2022-rules checks
 make lcfs-validation                 # LCFS cross-check (licensed LCFS files)
 make grid
 make paper
-python analysis/validate_manifest.py # every quoted result matches its pinned hash
+make check                           # every results JSON behind a quoted number
+                                     # matches its pinned hash
 ```
+
+`make reproduce` starts from the committed `results/`: the energy stage and
+the LCFS check read each other's output, so it cannot start from an empty
+folder. The two packaged CSVs in `uk_trade_shock_study/data/` are built from
+HMRC files that are not distributed (`analysis/build_trade_by_sic.py`,
+`analysis/build_measured_shocks.py`).
 
 ## Data
 
@@ -70,10 +81,12 @@ policyengine-uk 3.11.1):
 - build `uk-frs-calibration-attempt-20261219T200441Z-ec078bb0`
 - SHA256 `50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b`
 - 77,868 household records; household weights sum to 29.0m (2.1% above the
-  ONS count of 28.4m); person weights sum to 69.0m
+  ONS count of 28.4m); person weights sum to 69.1m
 
-The dataset is derived from the Family Resources Survey, licensed through
-the UK Data Service, so it cannot be redistributed here. It lives in a
+The dataset is derived from the Family Resources Survey, with imputations
+from the Living Costs and Food Survey, the Wealth and Assets Survey and the
+Survey of Personal Incomes. These are licensed through the UK Data Service,
+so it cannot be redistributed here. It lives in a
 private Hugging Face repository: set `HUGGING_FACE_TOKEN` (or run
 `huggingface-cli login`) with an account that has access. Microcosm UK
 carries inputs for 2024-25 only; the energy scripts copy every input into

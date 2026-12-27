@@ -14,6 +14,7 @@
     "mean_earnings": "weighted mean employment income, GBP",
     "gross_loss": "shock x division wage bill, GBP a year"
   },
+  "exposed_divisions": 21,
   "top_rows_shown": 12,
   "rows": [
     {
@@ -23,10 +24,11 @@
       "us_export_share": 0.1801,
       "shock": 0.01801,
       "records": 384,
-      "employees": 156615.8619374279,
-      "mean_earnings": 55719.23027680799,
-      "gross_loss": 157164540.12602457,
-      "loss_share": 0.18612938779044771
+      "employees": 156600.0,
+      "mean_earnings": 55700.0,
+      "gross_loss": 157173270.0,
+      "divisions": 1,
+      "loss_share": 0.18613795192812943
     },
     {
       "division": 29,
@@ -35,10 +37,11 @@
       "us_export_share": 0.1097,
       "shock": 0.027425,
       "records": 240,
-      "employees": 119810.93122297898,
-      "mean_earnings": 45050.18933269324,
-      "gross_loss": 148026578.3471619,
-      "loss_share": 0.17530733320874387
+      "employees": 119800.0,
+      "mean_earnings": 45100.0,
+      "gross_loss": 148040150.0,
+      "divisions": 1,
+      "loss_share": 0.17532173456805392
     },
     {
       "division": 26,
@@ -47,10 +50,11 @@
       "us_export_share": 0.1786,
       "shock": 0.01786,
       "records": 370,
-      "employees": 124685.77373440191,
-      "mean_earnings": 49390.1687224689,
-      "gross_loss": 109986370.04032174,
-      "loss_share": 0.13025645418796894
+      "employees": 124700.0,
+      "mean_earnings": 49400.0,
+      "gross_loss": 109981880.0,
+      "divisions": 1,
+      "loss_share": 0.13024989486065475
     },
     {
       "division": 30,
@@ -59,10 +63,11 @@
       "us_export_share": 0.1569,
       "shock": 0.015690000000000003,
       "records": 354,
-      "employees": 132834.92994456738,
-      "mean_earnings": 47515.71534074892,
-      "gross_loss": 99031306.01411836,
-      "loss_share": 0.1172824120868223
+      "employees": 132800.0,
+      "mean_earnings": 47500.0,
+      "gross_loss": 99035280.00000001,
+      "divisions": 1,
+      "loss_share": 0.1172860002710947
     },
     {
       "division": 32,
@@ -71,10 +76,11 @@
       "us_export_share": 0.1391,
       "shock": 0.01391,
       "records": 224,
-      "employees": 126147.10105058551,
-      "mean_earnings": 35709.66882056926,
-      "gross_loss": 62659976.4085709,
-      "loss_share": 0.07420797998415654
+      "employees": 126100.0,
+      "mean_earnings": 35700.0,
+      "gross_loss": 62664550.0,
+      "divisions": 1,
+      "loss_share": 0.07421268893557958
     },
     {
       "division": 24,
@@ -83,10 +89,11 @@
       "us_export_share": 0.0505,
       "shock": 0.012625,
       "records": 108,
-      "employees": 74160.75390699506,
-      "mean_earnings": 52545.16530556687,
-      "gross_loss": 49196962.04951006,
-      "loss_share": 0.05826378151256339
+      "employees": 74200.0,
+      "mean_earnings": 52500.0,
+      "gross_loss": 49199625.0,
+      "divisions": 1,
+      "loss_share": 0.058266379729403066
     },
     {
       "division": 20,
@@ -95,10 +102,11 @@
       "us_export_share": 0.1252,
       "shock": 0.012520000000000002,
       "records": 210,
-      "employees": 54373.34259603731,
-      "mean_earnings": 63975.69866779448,
-      "gross_loss": 43551728.72019017,
-      "loss_share": 0.051578152408962866
+      "employees": 54400.0,
+      "mean_earnings": 64000.0,
+      "gross_loss": 43557080.00000001,
+      "divisions": 1,
+      "loss_share": 0.051583998113481314
     },
     {
       "division": 25,
@@ -107,10 +115,11 @@
       "us_export_share": 0.0308,
       "shock": 0.0030800000000000003,
       "records": 535,
-      "employees": 210373.76100682653,
-      "mean_earnings": 57477.22598526088,
-      "gross_loss": 37242436.62449659,
-      "loss_share": 0.044106080946654046
+      "employees": 210400.0,
+      "mean_earnings": 57500.0,
+      "gross_loss": 37243360.0,
+      "divisions": 1,
+      "loss_share": 0.04410675398763428
     },
     {
       "division": 14,
@@ -119,10 +128,11 @@
       "us_export_share": 0.1465,
       "shock": 0.01465,
       "records": 100,
-      "employees": 45598.30875902809,
-      "mean_earnings": 42510.527379002575,
-      "gross_loss": 28397679.440525245,
-      "loss_share": 0.03363126749008384
+      "employees": 45600.0,
+      "mean_earnings": 42500.0,
+      "gross_loss": 28391700.0,
+      "divisions": 1,
+      "loss_share": 0.033623865494163685
     },
     {
       "division": 27,
@@ -131,10 +141,11 @@
       "us_export_share": 0.1263,
       "shock": 0.01263,
       "records": 196,
-      "employees": 50529.16276977956,
-      "mean_earnings": 44166.37771427989,
-      "gross_loss": 28186245.817457102,
-      "loss_share": 0.03338086742663166
+      "employees": 50500.0,
+      "mean_earnings": 44200.0,
+      "gross_loss": 28190160.0,
+      "divisions": 1,
+      "loss_share": 0.033385184687741605
     },
     {
       "division": 22,
@@ -143,10 +154,11 @@
       "us_export_share": 0.0196,
       "shock": 0.00196,
       "records": 300,
-      "employees": 163793.59877596516,
-      "mean_earnings": 48570.91322633669,
-      "gross_loss": 15592985.159426551,
-      "loss_share": 0.01846671506958466
+      "employees": 163800.0,
+      "mean_earnings": 48600.0,
+      "gross_loss": 15593760.0,
+      "divisions": 1,
+      "loss_share": 0.01846745664360605
     },
     {
       "division": 10,
@@ -155,10 +167,11 @@
       "us_export_share": 0.0099,
       "shock": 0.0009900000000000002,
       "records": 806,
-      "employees": 394075.2672156617,
-      "mean_earnings": 39215.1419245194,
-      "gross_loss": 15299180.357477032,
-      "loss_share": 0.018118763121435875
+      "employees": 394100.0,
+      "mean_earnings": 39200.0,
+      "gross_loss": 15299460.000000004,
+      "divisions": 1,
+      "loss_share": 0.018118921557121893
     },
     {
       "division": 31,
@@ -167,10 +180,11 @@
       "us_export_share": 0.0635,
       "shock": 0.006350000000000001,
       "records": 181,
-      "employees": 55777.72086956538,
-      "mean_earnings": 41528.94593747012,
-      "gross_loss": 14709076.211122498,
-      "loss_share": 0.01741990494766779
+      "employees": 55800.0,
+      "mean_earnings": 41500.0,
+      "gross_loss": 14706600.000000002,
+      "divisions": 1,
+      "loss_share": 0.017416806329894573
     },
     {
       "division": 11,
@@ -179,10 +193,11 @@
       "us_export_share": 0.0627,
       "shock": 0.006270000000000001,
       "records": 108,
-      "employees": 43769.92999994755,
-      "mean_earnings": 47678.051778448884,
-      "gross_loss": 13084643.480256174,
-      "loss_share": 0.015496095229136713
+      "employees": 43800.0,
+      "mean_earnings": 47700.0,
+      "gross_loss": 13085490.000000002,
+      "divisions": 1,
+      "loss_share": 0.015496950013039868
     },
     {
       "division": 18,
@@ -191,10 +206,11 @@
       "us_export_share": 0.047,
       "shock": 0.0047,
       "records": 162,
-      "employees": 53118.13855292648,
-      "mean_earnings": 37857.45478541557,
-      "gross_loss": 9451312.384198412,
-      "loss_share": 0.011193154553034131
+      "employees": 53100.0,
+      "mean_earnings": 37900.0,
+      "gross_loss": 9451700.0,
+      "divisions": 1,
+      "loss_share": 0.011193506887265888
     },
     {
       "division": 23,
@@ -203,10 +219,11 @@
       "us_export_share": 0.025,
       "shock": 0.0025000000000000005,
       "records": 176,
-      "employees": 71014.62285665795,
-      "mean_earnings": 39278.58356195472,
-      "gross_loss": 6973384.49498985,
-      "loss_share": 0.008258553652363824
+      "employees": 71000.0,
+      "mean_earnings": 39300.0,
+      "gross_loss": 6972500.000000001,
+      "divisions": 1,
+      "loss_share": 0.008257427422734684
     },
     {
       "division": 17,
@@ -215,10 +232,11 @@
       "us_export_share": 0.0159,
       "shock": 0.0015900000000000003,
       "records": 109,
-      "employees": 57264.920578449965,
-      "mean_earnings": 33958.099538346105,
-      "gross_loss": 3091926.5181629965,
-      "loss_share": 0.0036617572224450744
+      "employees": 57300.0,
+      "mean_earnings": 34000.0,
+      "gross_loss": 3092550.0000000005,
+      "divisions": 1,
+      "loss_share": 0.0036624606921732733
     },
     {
       "division": 13,
@@ -227,22 +245,24 @@
       "us_export_share": 0.0478,
       "shock": 0.00478,
       "records": 40,
-      "employees": 11962.728715777397,
-      "mean_earnings": 28613.55973057553,
-      "gross_loss": 1636176.0876649336,
-      "loss_share": 0.001937717332868114
+      "employees": 12000.0,
+      "mean_earnings": 28600.0,
+      "gross_loss": 1634760.0000000002,
+      "divisions": 1,
+      "loss_share": 0.001936021807614163
     },
     {
-      "division": 12,
-      "label": "Tobacco",
+      "division": null,
+      "label": "Tobacco and leather",
       "tariff_rate": 0.1,
-      "us_export_share": 0.0472,
-      "shock": 0.00472,
-      "records": 16,
-      "employees": 1523.3888025283813,
-      "mean_earnings": 108728.16799086961,
-      "gross_loss": 781798.4915652974,
-      "loss_share": 0.0009258810829329601
+      "us_export_share": 0.06285,
+      "shock": 0.004678362573099415,
+      "records": 18,
+      "employees": 1800.0,
+      "mean_earnings": 97600.0,
+      "gross_loss": 800000.0,
+      "divisions": 2,
+      "loss_share": 0.0009474280298584076
     },
     {
       "division": 16,
@@ -251,48 +271,39 @@
       "us_export_share": 0.0017,
       "shock": 0.00017,
       "records": 144,
-      "employees": 35139.25378493313,
-      "mean_earnings": 46440.39689336331,
-      "gross_loss": 277419.7516925153,
-      "loss_share": 0.00032854719329246195
-    },
-    {
-      "division": 15,
-      "label": "Leather",
-      "tariff_rate": 0.1,
-      "us_export_share": 0.0785,
-      "shock": 0.007850000000000001,
-      "records": 2,
-      "employees": 227.71357488632202,
-      "mean_earnings": 23237.49036195514,
-      "gross_loss": 41538.21221340198,
-      "loss_share": 4.9193552203255345e-05
+      "employees": 35100.0,
+      "mean_earnings": 46400.0,
+      "gross_loss": 277440.0,
+      "divisions": 1,
+      "loss_share": 0.0003285680407548957
     }
   ],
   "other": {
     "division": null,
     "label": "Other 9 divisions",
     "tariff_rate": 0.1,
-    "us_export_share": 0.036962047670410614,
-    "shock": 0.0036962047670410616,
+    "us_export_share": 0.03703464686268566,
+    "shock": 0.0036946985529905394,
     "records": 938,
-    "employees": 329798.41773567256,
-    "mean_earnings": 40307.16140137014,
-    "gross_loss": 50047275.631866075,
-    "loss_share": 0.059270804765944325
+    "employees": 329900.0,
+    "mean_earnings": 40325.76538344953,
+    "gross_loss": 50021040.00000001,
+    "divisions": 9,
+    "loss_share": 0.059239169223335754
   },
   "total": {
     "division": null,
     "label": "All 21 exposed divisions",
-    "tariff_rate": 0.11467409405920588,
-    "us_export_share": 0.07635848938287704,
-    "shock": 0.008913466523437314,
+    "tariff_rate": 0.11467547531393414,
+    "us_export_share": 0.07636321549246053,
+    "shock": 0.008912473676247708,
     "records": 4765,
-    "employees": 1982797.2106559277,
-    "mean_earnings": 46115.86580858661,
-    "gross_loss": 844383264.7371463,
+    "employees": 1982900.0,
+    "mean_earnings": 46121.145796560595,
+    "gross_loss": 844391315.0,
+    "divisions": 21,
     "loss_share": 1.0
   },
-  "top3_loss_share": 0.4916931751871605,
-  "top5_loss_share": 0.6831835672581393
+  "top3_loss_share": 0.49170958135683807,
+  "top5_loss_share": 0.6832082705635124
 }

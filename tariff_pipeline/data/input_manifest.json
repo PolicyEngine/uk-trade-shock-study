@@ -81,7 +81,7 @@
       "path": "results/e3_ashe.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "af571af730e3e0d81274128a5c5a54829af8346ec6608ba533d3a9c5d17412c4"
+      "sha256": "79f032b1b06c684d935a51a383c2cb236cb9db509e7c663445a299ee396412b9"
     },
     {
       "path": "results/e3_constants.json",
@@ -99,7 +99,7 @@
       "path": "results/e3_industry.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "6f656dfdb334ca44a6efef88f451b153b1e646eedaab440569cb71630db4314e"
+      "sha256": "4110ec76b1ee406e5310539e927726cbb92e11f0d28aaac26607a9cb77057021"
     },
     {
       "path": "results/e3_sensitivity.json",

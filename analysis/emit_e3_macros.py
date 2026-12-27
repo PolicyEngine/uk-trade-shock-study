@@ -365,7 +365,7 @@ def industry_macros(industry: dict) -> dict:
     rows = industry["rows"]
     by_division = {row["division"]: row["loss_share"] for row in rows}
     return {
-        "EThreeIndDivisions": f"{len(rows)}",
+        "EThreeIndDivisions": f"{industry['exposed_divisions']}",
         "EThreeIndRowsShown": f"{industry['top_rows_shown']}",
         "EThreeIndTopLossSharePct": f"{100 * rows[0]['loss_share']:.0f}",
         "EThreeIndMachineryLossSharePct": f"{100 * by_division[28]:.0f}",

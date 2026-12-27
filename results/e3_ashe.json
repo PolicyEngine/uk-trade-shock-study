@@ -253,13 +253,13 @@
         "model": 47751.73050908966,
         "ashe": 49499.617061095945,
         "divisions": 20,
-        "weight_covered": 0.9995931560888839
+        "weight_covered": 1.0
       },
       "expected_displaced_weighted_mean_of_division_medians": {
         "model": 35379.5242200784,
         "ashe": 43594.38679305322,
         "divisions": 19,
-        "weight_covered": 0.9994920135989107
+        "weight_covered": 1.0
       },
       "model_over_ashe_mean": 0.9646888873938375,
       "model_over_ashe_median": 0.8115614606079546,
@@ -275,7 +275,7 @@
         "ashe_lower_bound": 0.35479436035421724,
         "ashe_upper_bound": 0.4470056921755452,
         "divisions": 13,
-        "weight_covered": 0.9057900912749003
+        "weight_covered": 0.91
       },
       "by_division": {
         "10": {
@@ -520,13 +520,13 @@
         "model": 47751.73050908966,
         "ashe": 49036.32680357146,
         "divisions": 20,
-        "weight_covered": 0.9995931560888839
+        "weight_covered": 1.0
       },
       "expected_displaced_weighted_mean_of_division_medians": {
         "model": 35378.297014818796,
         "ashe": 43168.377670744994,
         "divisions": 20,
-        "weight_covered": 0.9995931560888839
+        "weight_covered": 1.0
       },
       "model_over_ashe_mean": 0.9738031704612052,
       "model_over_ashe_median": 0.8195419639036957,
@@ -542,7 +542,7 @@
         "ashe_lower_bound": 0.347935922331549,
         "ashe_upper_bound": 0.4362480132245677,
         "divisions": 13,
-        "weight_covered": 0.9057900912749003
+        "weight_covered": 0.91
       },
       "by_division": {
         "10": {

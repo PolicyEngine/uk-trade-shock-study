@@ -81,7 +81,7 @@
       "path": "results/e3_ashe.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "79f032b1b06c684d935a51a383c2cb236cb9db509e7c663445a299ee396412b9"
+      "sha256": "8d5b8a42d615f472c65f421b3d3b5ed266a12122b0041683fb52fd4133af9a6c"
     },
     {
       "path": "results/e3_constants.json",
@@ -147,7 +147,7 @@
       "path": "results/full_tariff_displacement_bernoulli.json",
       "produced_by": "make e3",
       "quoted_by": "analysis/emit_e3_macros.py",
-      "sha256": "65b3578c6b5ba0aad7b77cbd625fc20ba037c5a4be4ebb2ef5600ed2d31d51c1"
+      "sha256": "a1757740ea4fa15b46278ad77643bf2519a56793ea28f41528198aff601b489f"
     },
     {
       "path": "results/full_tariff_displacement_no_jsa.json",

@@ -394,15 +394,9 @@ def main() -> None:
         )
     if wage["uc_takeup"] != disp["uc_takeup"]:
         raise ValueError("wage-cut and displacement runs use different UC take-up")
-    d = bern["draws"]
-    rates = np.array([x["cushioning_rate"] for x in d])
-    gross = np.array([x["gross_earnings_loss"] for x in d])
-    net = np.array([x["net_disposable_loss"] for x in d])
+    draws = bern["draw_summary"]
+    rates, gross = draws["cushioning_rate"], draws["gross_earnings_loss"]
     wage_rate = wage["cushioning_rate_pooled"]
-    bern_pooled = 1 - net.mean() / gross.mean()
-    # linearised SE of the pooled (ratio-of-means) Bernoulli rate over draws
-    z = (net - (net.mean() / gross.mean()) * gross) / gross.mean()
-    bern_pooled_se = float(np.sqrt(z.var(ddof=1) / len(z)))
     comp, comp_nj = disp["cushion_components_mean"], no_jsa["cushion_components_mean"]
     m = {
         # ---- central: exact-expectation displacement, New Style JSA on
@@ -443,24 +437,24 @@ def main() -> None:
         "EThreeDispMinusWagePts": f"{100 * (disp['cushioning_rate'] - wage_rate):.1f}",
         # ---- Bernoulli comparator (superseded 20-draw run, no New Style JSA)
         "EThreeBernDraws": f"{bern['n_draws']}",
-        "EThreeBernRateMean": f"{100 * rates.mean():.1f}",
-        "EThreeBernRatePooled": f"{100 * bern_pooled:.1f}",
-        "EThreeBernRateSd": f"{100 * rates.std(ddof=1):.1f}",
-        "EThreeBernRatePooledSe": f"{100 * bern_pooled_se:.1f}",
-        "EThreeBernMinusExactPts": f"{100 * (bern_pooled - no_jsa['cushioning_rate']):.1f}",
+        "EThreeBernRateMean": f"{100 * rates['mean']:.1f}",
+        "EThreeBernRatePooled": f"{100 * rates['pooled']:.1f}",
+        "EThreeBernRateSd": f"{100 * rates['sd']:.1f}",
+        "EThreeBernRatePooledSe": f"{100 * rates['pooled_se']:.1f}",
+        "EThreeBernMinusExactPts": f"{100 * (rates['pooled'] - no_jsa['cushioning_rate']):.1f}",
         # ---- legacy per-draw names: still the Bernoulli draws
         "EThreeDispDraws": f"{bern['n_draws']}",
-        "EThreeDispRateMin": f"{100 * rates.min():.1f}",
-        "EThreeDispRateMax": f"{100 * rates.max():.1f}",
-        "EThreeDispRatePooled": f"{100 * bern_pooled:.1f}",
+        "EThreeDispRateMin": f"{100 * rates['min']:.1f}",
+        "EThreeDispRateMax": f"{100 * rates['max']:.1f}",
+        "EThreeDispRatePooled": f"{100 * rates['pooled']:.1f}",
         "EThreeDispRateMcSe": f"{100 * bern['cushioning_rate_mc_se']:.1f}",
-        "EThreeDispGrossMeanM": f"{gross.mean() / 1e6:,.0f}",
-        "EThreeDispGrossMinM": f"{gross.min() / 1e6:,.0f}",
-        "EThreeDispGrossMaxM": f"{gross.max() / 1e6:,.0f}",
-        "EThreeDispRecords": f"{np.mean([x['affected_records'] for x in d]):.0f}",
-        "EThreeDispEffRecords": f"{np.mean([x['effective_loss_records'] for x in d]):.1f}",
-        "EThreeDispMaxShare": f"{100 * np.mean([x['max_record_loss_share'] for x in d]):.0f}",
-        "EThreeDispBelowWage": "every" if (rates < wage_rate).all() else "not every",
+        "EThreeDispGrossMeanM": f"{gross['mean'] / 1e6:,.0f}",
+        "EThreeDispGrossMinM": f"{gross['min'] / 1e6:,.0f}",
+        "EThreeDispGrossMaxM": f"{gross['max'] / 1e6:,.0f}",
+        "EThreeDispRecords": f"{draws['affected_records_mean']:.0f}",
+        "EThreeDispEffRecords": f"{draws['effective_loss_records_mean']:.1f}",
+        "EThreeDispMaxShare": f"{100 * draws['max_record_loss_share_mean']:.0f}",
+        "EThreeDispBelowWage": "every" if rates["max"] < wage_rate else "not every",
     }
     # Tax-and-benefit-only rates: net of pension contributions ceasing and of
     # the HBAI zero floor, neither of which is a tax or a benefit.

@@ -397,3 +397,24 @@ def test_withholding_covers_one_or_several_small_divisions():
     assert kept == {1, 4} and pooled["divisions"] == [2, 3]
     kept, pooled = published({1: 50, 2: 40})
     assert kept == {1, 2} and pooled is None
+
+
+def test_single_draws_are_summarised_before_they_are_written():
+    """One Bernoulli draw rests on a few dozen records, so none is published."""
+    from analysis.run_scenarios import summarise_draws
+
+    for path in (ROOT / "results").glob("*.json"):
+        payload = json.loads(path.read_text())
+        assert not (isinstance(payload, dict) and payload.get("draws")), path.name
+
+    draw = {"affected_records": 40, "effective_loss_records": 5.0, "max_record_loss_share": 0.4}
+    draws = [
+        {**draw, "cushioning_rate": 0.2, "gross_earnings_loss": 1e9, "net_disposable_loss": 8e8},
+        {**draw, "cushioning_rate": 0.4, "gross_earnings_loss": 3e9, "net_disposable_loss": 1.8e9},
+    ]
+    out = summarise_draws({"n_draws": 2, "draws": draws})
+    assert "draws" not in out and out["n_draws"] == 2
+    rate = out["draw_summary"]["cushioning_rate"]
+    assert rate["mean"] == pytest.approx(0.3)
+    assert rate["pooled"] == pytest.approx(1 - 2.6 / 4)  # ratio of means, not mean of ratios
+    assert summarise_draws({"draws": []}) == {"draws": []}

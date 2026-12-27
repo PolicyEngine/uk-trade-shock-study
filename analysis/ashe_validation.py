@@ -284,6 +284,13 @@ def disclose(out: dict) -> dict:
                     for k in ratios
                 },
             }
+        # exact coverage would give a withheld division's employees back
+        edition = {
+            k: {**v, "weight_covered": round(v["weight_covered"], 2)}
+            if isinstance(v, dict) and "weight_covered" in v
+            else v
+            for k, v in edition.items()
+        }
         editions[name] = {**edition, "by_division": rows}
     overall = {
         k: {**v, "median": round(v["median"], -2)} if isinstance(v, dict) else v

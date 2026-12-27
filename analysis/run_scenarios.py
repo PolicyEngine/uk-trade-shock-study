@@ -203,6 +203,48 @@ def sic_by_synthetic(persons: pd.DataFrame, synthetic: np.ndarray, shock: np.nda
     return out
 
 
+def summarise_draws(payload: dict) -> dict:
+    """Replace single Monte Carlo draws by summaries across them.
+
+    One displacement draw rests on a few dozen survey records, and one record
+    can carry most of its loss, so a draw's own loss, regions and deciles are
+    close to that person's figures. The repository is public and the microdata
+    are licensed: only statistics across the draws are written.
+    """
+    draws = payload.get("draws")
+    if not draws:
+        return payload
+
+    def column(key: str) -> np.ndarray:
+        return np.array([d[key] for d in draws], dtype=float)
+
+    rates, gross, net = map(
+        column, ("cushioning_rate", "gross_earnings_loss", "net_disposable_loss")
+    )
+    ratio = net.mean() / gross.mean()
+    # linearised SE of the pooled (ratio-of-means) rate over draws
+    z = (net - ratio * gross) / gross.mean()
+    summary = {
+        "cushioning_rate": {
+            "mean": rates.mean(),
+            "sd": rates.std(ddof=1) if len(rates) > 1 else None,
+            "min": rates.min(),
+            "max": rates.max(),
+            "pooled": 1 - ratio,
+            "pooled_se": np.sqrt(z.var(ddof=1) / len(z)) if len(z) > 1 else None,
+        },
+        "gross_earnings_loss": {
+            "mean": gross.mean(),
+            "min": round(gross.min(), -6),
+            "max": round(gross.max(), -6),
+        },
+        "affected_records_mean": column("affected_records").mean(),
+        "effective_loss_records_mean": column("effective_loss_records").mean(),
+        "max_record_loss_share_mean": column("max_record_loss_share").mean(),
+    }
+    return {**{k: v for k, v in payload.items() if k != "draws"}, "draw_summary": summary}
+
+
 def write_json(payload: dict, path: Path, provenance: dict) -> None:
     """Write a results file with the model and data versions it came from."""
     path.write_text(
@@ -498,7 +540,7 @@ def main() -> None:
         # the same preset (Bernoulli draws, no New Style JSA) is the
         # COMPARATOR and must not overwrite it.
         suffix = "_bernoulli" if name in E3_EXACT_OUTPUTS else ""
-        write_json(asdict(result), results / f"{name}{suffix}.json", provenance)
+        write_json(summarise_draws(asdict(result)), results / f"{name}{suffix}.json", provenance)
         print(
             f"{name}: exchequer £{result.exchequer_cost_mean/1e9:.2f}bn "
             f"(SD {result.exchequer_cost_sd/1e9:.2f}), "

@@ -36,6 +36,7 @@ second-stage:
 	cd $(PKG) && ../$(PYTHON) second_stage_energy.py
 	cd $(PKG) && ../$(PYTHON) second_stage_energy.py --exclude-synthetic --out ../results/second_stage_energy_nosyn.json
 	cd $(PKG) && ../$(PYTHON) make_within_decile.py
+	cd $(PKG) && ../$(PYTHON) household_cushion.py
 	cd $(PKG) && ../$(PYTHON) vintage_and_tca.py
 	cd $(PKG) && ../$(PYTHON) mpc_welfare.py
 	cd $(PKG) && ../$(PYTHON) ceta_second_stage.py

@@ -210,6 +210,12 @@
       "produced_by": "uk_trade_shock_study/grid_energy.py"
     },
     {
+      "path": "results/household_cushion.json",
+      "produced_by": "make second-stage",
+      "quoted_by": "paper (generated macros)",
+      "sha256": "4ff21503e1ac8a1099b95379887fab92f0942c650fe3d94944676f687ec92fbb"
+    },
+    {
       "path": "results/lcfs_validation.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",

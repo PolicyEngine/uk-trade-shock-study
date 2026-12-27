@@ -16,6 +16,7 @@ uk_trade_shock_study/   household and decile-table pipeline
   microcosm.py            certified Microcosm UK loader (policyengine.py)
   incidence.py            decile-table incidence from public data
   second_stage_energy.py  energy episode on Microcosm UK households
+  household_cushion.py    support against cost household by household
   vintage_and_tca.py      policy-vintage run + TCA food on households
   uprating_lag_reform.py  parameters-only uprating-lag costing
   deflated_inputs.py      deflated-input robustness

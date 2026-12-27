@@ -1,0 +1,523 @@
+{
+ "full": {
+  "all": {
+   "aggregate_rate_pct": 87.5,
+   "under_share_pct": 60.9,
+   "p10_pct": 62.6,
+   "p50_pct": 88.9,
+   "p90_pct": 173.8,
+   "uncovered_cost_pct": 21.7
+  },
+  "by_decile": [
+   {
+    "decile": 1,
+    "aggregate_rate_pct": 104.0,
+    "under_share_pct": 42.3,
+    "p10_pct": 71.6,
+    "p50_pct": 107.9,
+    "p90_pct": 225.4,
+    "uncovered_cost_pct": 14.2
+   },
+   {
+    "decile": 2,
+    "aggregate_rate_pct": 101.2,
+    "under_share_pct": 45.5,
+    "p10_pct": 71.2,
+    "p50_pct": 104.5,
+    "p90_pct": 188.5,
+    "uncovered_cost_pct": 13.2
+   },
+   {
+    "decile": 3,
+    "aggregate_rate_pct": 100.7,
+    "under_share_pct": 44.8,
+    "p10_pct": 68.6,
+    "p50_pct": 106.0,
+    "p90_pct": 194.5,
+    "uncovered_cost_pct": 15.5
+   },
+   {
+    "decile": 4,
+    "aggregate_rate_pct": 100.1,
+    "under_share_pct": 46.7,
+    "p10_pct": 68.7,
+    "p50_pct": 103.1,
+    "p90_pct": 201.4,
+    "uncovered_cost_pct": 15.4
+   },
+   {
+    "decile": 5,
+    "aggregate_rate_pct": 96.4,
+    "under_share_pct": 54.0,
+    "p10_pct": 68.3,
+    "p50_pct": 96.2,
+    "p90_pct": 186.6,
+    "uncovered_cost_pct": 16.0
+   },
+   {
+    "decile": 6,
+    "aggregate_rate_pct": 88.9,
+    "under_share_pct": 62.0,
+    "p10_pct": 64.5,
+    "p50_pct": 87.8,
+    "p90_pct": 170.8,
+    "uncovered_cost_pct": 20.6
+   },
+   {
+    "decile": 7,
+    "aggregate_rate_pct": 83.4,
+    "under_share_pct": 69.9,
+    "p10_pct": 61.9,
+    "p50_pct": 84.4,
+    "p90_pct": 167.6,
+    "uncovered_cost_pct": 23.9
+   },
+   {
+    "decile": 8,
+    "aggregate_rate_pct": 77.6,
+    "under_share_pct": 74.6,
+    "p10_pct": 60.5,
+    "p50_pct": 80.4,
+    "p90_pct": 129.4,
+    "uncovered_cost_pct": 26.1
+   },
+   {
+    "decile": 9,
+    "aggregate_rate_pct": 72.9,
+    "under_share_pct": 82.1,
+    "p10_pct": 58.3,
+    "p50_pct": 76.1,
+    "p90_pct": 114.2,
+    "uncovered_cost_pct": 28.8
+   },
+   {
+    "decile": 10,
+    "aggregate_rate_pct": 66.9,
+    "under_share_pct": 86.9,
+    "p10_pct": 55.8,
+    "p50_pct": 70.3,
+    "p90_pct": 106.2,
+    "uncovered_cost_pct": 34.1
+   }
+  ]
+ },
+ "energy_specific": {
+  "all": {
+   "aggregate_rate_pct": 71.8,
+   "under_share_pct": 82.4,
+   "p10_pct": 59.6,
+   "p50_pct": 76.1,
+   "p90_pct": 115.2,
+   "uncovered_cost_pct": 29.6
+  },
+  "by_decile": [
+   {
+    "decile": 1,
+    "aggregate_rate_pct": 77.9,
+    "under_share_pct": 72.0,
+    "p10_pct": 62.7,
+    "p50_pct": 83.4,
+    "p90_pct": 130.3,
+    "uncovered_cost_pct": 25.0
+   },
+   {
+    "decile": 2,
+    "aggregate_rate_pct": 75.2,
+    "under_share_pct": 79.0,
+    "p10_pct": 63.4,
+    "p50_pct": 78.4,
+    "p90_pct": 119.6,
+    "uncovered_cost_pct": 26.6
+   },
+   {
+    "decile": 3,
+    "aggregate_rate_pct": 75.4,
+    "under_share_pct": 79.0,
+    "p10_pct": 62.6,
+    "p50_pct": 79.7,
+    "p90_pct": 121.5,
+    "uncovered_cost_pct": 26.5
+   },
+   {
+    "decile": 4,
+    "aggregate_rate_pct": 74.4,
+    "under_share_pct": 79.3,
+    "p10_pct": 61.3,
+    "p50_pct": 78.9,
+    "p90_pct": 124.0,
+    "uncovered_cost_pct": 27.5
+   },
+   {
+    "decile": 5,
+    "aggregate_rate_pct": 75.6,
+    "under_share_pct": 81.4,
+    "p10_pct": 63.2,
+    "p50_pct": 78.4,
+    "p90_pct": 115.2,
+    "uncovered_cost_pct": 26.1
+   },
+   {
+    "decile": 6,
+    "aggregate_rate_pct": 72.3,
+    "under_share_pct": 83.2,
+    "p10_pct": 61.0,
+    "p50_pct": 75.0,
+    "p90_pct": 114.6,
+    "uncovered_cost_pct": 29.0
+   },
+   {
+    "decile": 7,
+    "aggregate_rate_pct": 71.0,
+    "under_share_pct": 83.7,
+    "p10_pct": 59.3,
+    "p50_pct": 74.7,
+    "p90_pct": 111.2,
+    "uncovered_cost_pct": 30.3
+   },
+   {
+    "decile": 8,
+    "aggregate_rate_pct": 70.3,
+    "under_share_pct": 85.1,
+    "p10_pct": 58.9,
+    "p50_pct": 74.8,
+    "p90_pct": 111.0,
+    "uncovered_cost_pct": 30.9
+   },
+   {
+    "decile": 9,
+    "aggregate_rate_pct": 67.8,
+    "under_share_pct": 90.4,
+    "p10_pct": 57.6,
+    "p50_pct": 70.7,
+    "p90_pct": 98.9,
+    "uncovered_cost_pct": 32.8
+   },
+   {
+    "decile": 10,
+    "aggregate_rate_pct": 63.6,
+    "under_share_pct": 91.4,
+    "p10_pct": 55.0,
+    "p50_pct": 66.4,
+    "p90_pct": 96.4,
+    "uncovered_cost_pct": 36.9
+   }
+  ]
+ },
+ "full_no_synthetic": {
+  "all": {
+   "aggregate_rate_pct": 89.8,
+   "under_share_pct": 57.8,
+   "p10_pct": 63.5,
+   "p50_pct": 91.2,
+   "p90_pct": 181.4,
+   "uncovered_cost_pct": 20.7
+  },
+  "by_decile": [
+   {
+    "decile": 1,
+    "aggregate_rate_pct": 105.8,
+    "under_share_pct": 39.8,
+    "p10_pct": 71.8,
+    "p50_pct": 112.7,
+    "p90_pct": 223.2,
+    "uncovered_cost_pct": 14.0
+   },
+   {
+    "decile": 2,
+    "aggregate_rate_pct": 102.3,
+    "under_share_pct": 43.0,
+    "p10_pct": 72.3,
+    "p50_pct": 106.4,
+    "p90_pct": 201.4,
+    "uncovered_cost_pct": 13.3
+   },
+   {
+    "decile": 3,
+    "aggregate_rate_pct": 104.3,
+    "under_share_pct": 40.4,
+    "p10_pct": 69.8,
+    "p50_pct": 109.2,
+    "p90_pct": 192.8,
+    "uncovered_cost_pct": 13.4
+   },
+   {
+    "decile": 4,
+    "aggregate_rate_pct": 101.2,
+    "under_share_pct": 44.5,
+    "p10_pct": 68.6,
+    "p50_pct": 105.3,
+    "p90_pct": 205.2,
+    "uncovered_cost_pct": 15.0
+   },
+   {
+    "decile": 5,
+    "aggregate_rate_pct": 98.4,
+    "under_share_pct": 51.5,
+    "p10_pct": 69.1,
+    "p50_pct": 98.7,
+    "p90_pct": 200.8,
+    "uncovered_cost_pct": 15.7
+   },
+   {
+    "decile": 6,
+    "aggregate_rate_pct": 92.7,
+    "under_share_pct": 56.5,
+    "p10_pct": 66.7,
+    "p50_pct": 91.0,
+    "p90_pct": 182.2,
+    "uncovered_cost_pct": 18.8
+   },
+   {
+    "decile": 7,
+    "aggregate_rate_pct": 84.9,
+    "under_share_pct": 68.1,
+    "p10_pct": 63.4,
+    "p50_pct": 84.3,
+    "p90_pct": 159.6,
+    "uncovered_cost_pct": 23.0
+   },
+   {
+    "decile": 8,
+    "aggregate_rate_pct": 82.5,
+    "under_share_pct": 69.0,
+    "p10_pct": 61.8,
+    "p50_pct": 82.7,
+    "p90_pct": 145.9,
+    "uncovered_cost_pct": 23.4
+   },
+   {
+    "decile": 9,
+    "aggregate_rate_pct": 72.7,
+    "under_share_pct": 79.6,
+    "p10_pct": 58.3,
+    "p50_pct": 77.0,
+    "p90_pct": 116.9,
+    "uncovered_cost_pct": 29.2
+   },
+   {
+    "decile": 10,
+    "aggregate_rate_pct": 68.8,
+    "under_share_pct": 85.6,
+    "p10_pct": 56.6,
+    "p50_pct": 71.7,
+    "p90_pct": 114.1,
+    "uncovered_cost_pct": 32.5
+   }
+  ]
+ },
+ "full_outturn_rebase": {
+  "all": {
+   "aggregate_rate_pct": 101.1,
+   "under_share_pct": 47.2,
+   "p10_pct": 68.0,
+   "p50_pct": 102.9,
+   "p90_pct": 215.7,
+   "uncovered_cost_pct": 16.1
+  },
+  "by_decile": [
+   {
+    "decile": 1,
+    "aggregate_rate_pct": 123.0,
+    "under_share_pct": 29.6,
+    "p10_pct": 79.9,
+    "p50_pct": 128.1,
+    "p90_pct": 284.3,
+    "uncovered_cost_pct": 8.9
+   },
+   {
+    "decile": 2,
+    "aggregate_rate_pct": 119.3,
+    "under_share_pct": 28.3,
+    "p10_pct": 79.4,
+    "p50_pct": 123.6,
+    "p90_pct": 235.2,
+    "uncovered_cost_pct": 8.1
+   },
+   {
+    "decile": 3,
+    "aggregate_rate_pct": 118.7,
+    "under_share_pct": 31.6,
+    "p10_pct": 76.0,
+    "p50_pct": 125.7,
+    "p90_pct": 243.2,
+    "uncovered_cost_pct": 10.7
+   },
+   {
+    "decile": 4,
+    "aggregate_rate_pct": 117.8,
+    "under_share_pct": 33.9,
+    "p10_pct": 76.1,
+    "p50_pct": 121.8,
+    "p90_pct": 252.3,
+    "uncovered_cost_pct": 10.2
+   },
+   {
+    "decile": 5,
+    "aggregate_rate_pct": 112.9,
+    "under_share_pct": 37.5,
+    "p10_pct": 75.5,
+    "p50_pct": 112.6,
+    "p90_pct": 232.7,
+    "uncovered_cost_pct": 10.6
+   },
+   {
+    "decile": 6,
+    "aggregate_rate_pct": 102.9,
+    "under_share_pct": 48.4,
+    "p10_pct": 70.5,
+    "p50_pct": 101.4,
+    "p90_pct": 211.8,
+    "uncovered_cost_pct": 14.7
+   },
+   {
+    "decile": 7,
+    "aggregate_rate_pct": 95.7,
+    "under_share_pct": 54.2,
+    "p10_pct": 67.1,
+    "p50_pct": 97.0,
+    "p90_pct": 207.5,
+    "uncovered_cost_pct": 17.7
+   },
+   {
+    "decile": 8,
+    "aggregate_rate_pct": 87.9,
+    "under_share_pct": 63.0,
+    "p10_pct": 65.2,
+    "p50_pct": 91.6,
+    "p90_pct": 156.8,
+    "uncovered_cost_pct": 19.7
+   },
+   {
+    "decile": 9,
+    "aggregate_rate_pct": 81.7,
+    "under_share_pct": 68.9,
+    "p10_pct": 62.3,
+    "p50_pct": 86.0,
+    "p90_pct": 136.6,
+    "uncovered_cost_pct": 22.8
+   },
+   {
+    "decile": 10,
+    "aggregate_rate_pct": 73.7,
+    "under_share_pct": 76.8,
+    "p10_pct": 59.0,
+    "p50_pct": 78.2,
+    "p90_pct": 125.9,
+    "uncovered_cost_pct": 28.7
+   }
+  ]
+ },
+ "full_no_rebase": {
+  "all": {
+   "aggregate_rate_pct": 77.3,
+   "under_share_pct": 73.2,
+   "p10_pct": 58.6,
+   "p50_pct": 78.4,
+   "p90_pct": 142.4,
+   "uncovered_cost_pct": 27.3
+  },
+  "by_decile": [
+   {
+    "decile": 1,
+    "aggregate_rate_pct": 89.8,
+    "under_share_pct": 56.3,
+    "p10_pct": 65.3,
+    "p50_pct": 92.7,
+    "p90_pct": 181.4,
+    "uncovered_cost_pct": 19.9
+   },
+   {
+    "decile": 2,
+    "aggregate_rate_pct": 87.7,
+    "under_share_pct": 61.4,
+    "p10_pct": 65.0,
+    "p50_pct": 90.1,
+    "p90_pct": 153.5,
+    "uncovered_cost_pct": 19.2
+   },
+   {
+    "decile": 3,
+    "aggregate_rate_pct": 87.3,
+    "under_share_pct": 59.9,
+    "p10_pct": 63.1,
+    "p50_pct": 91.3,
+    "p90_pct": 158.0,
+    "uncovered_cost_pct": 20.9
+   },
+   {
+    "decile": 4,
+    "aggregate_rate_pct": 86.8,
+    "under_share_pct": 62.6,
+    "p10_pct": 63.1,
+    "p50_pct": 89.1,
+    "p90_pct": 163.2,
+    "uncovered_cost_pct": 21.1
+   },
+   {
+    "decile": 5,
+    "aggregate_rate_pct": 84.0,
+    "under_share_pct": 70.0,
+    "p10_pct": 62.8,
+    "p50_pct": 83.9,
+    "p90_pct": 152.1,
+    "uncovered_cost_pct": 22.1
+   },
+   {
+    "decile": 6,
+    "aggregate_rate_pct": 78.4,
+    "under_share_pct": 73.9,
+    "p10_pct": 60.0,
+    "p50_pct": 77.5,
+    "p90_pct": 140.2,
+    "uncovered_cost_pct": 26.4
+   },
+   {
+    "decile": 7,
+    "aggregate_rate_pct": 74.3,
+    "under_share_pct": 79.8,
+    "p10_pct": 58.0,
+    "p50_pct": 75.0,
+    "p90_pct": 137.8,
+    "uncovered_cost_pct": 29.8
+   },
+   {
+    "decile": 8,
+    "aggregate_rate_pct": 69.9,
+    "under_share_pct": 84.3,
+    "p10_pct": 57.0,
+    "p50_pct": 72.0,
+    "p90_pct": 109.0,
+    "uncovered_cost_pct": 31.8
+   },
+   {
+    "decile": 9,
+    "aggregate_rate_pct": 66.3,
+    "under_share_pct": 91.4,
+    "p10_pct": 55.3,
+    "p50_pct": 68.8,
+    "p90_pct": 97.5,
+    "uncovered_cost_pct": 34.2
+   },
+   {
+    "decile": 10,
+    "aggregate_rate_pct": 61.8,
+    "under_share_pct": 92.1,
+    "p10_pct": 53.5,
+    "p50_pct": 64.4,
+    "p90_pct": 91.4,
+    "uncovered_cost_pct": 38.6
+   }
+  ]
+ },
+ "meta": {
+  "rebase": 0.7543,
+  "outturn_rebase": 0.5679,
+  "rebase_no_synthetic": 0.7576
+ },
+ "provenance": {
+  "policyengine_version": "6.31.4",
+  "model_version": "3.11.1",
+  "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+  "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
+ }
+}

@@ -82,3 +82,24 @@ def test_rates_are_one_to_three_points_lower_without_synthetic_records():
     gaps = [num("EThreeDispTaxBenRatePct") - num("EThreeNoSynDispTaxBenRatePct"),
             num("EThreeWageTaxBenRatePct") - num("EThreeNoSynWageTaxBenRatePct")]
     assert all(0.95 <= gap <= 3.05 for gap in gaps)
+
+
+def test_over_two_fifths_fall_short_where_the_average_covers_the_full_cost():
+    # "support that matched the full cost ... still left X-Y per cent"
+    assert 40 < num("SsHhFullUnderBottomFourMin") < num("SsHhFullUnderBottomFourMax") < 50
+    # the shares fall when energy use is lower and rise with no rebase
+    assert num("SsHhOutturnUnderBottomFourMax") < num("SsHhFullUnderBottomFourMin")
+    assert num("SsHhUnityUnderBottomFourMin") > num("SsHhFullUnderBottomFourMax")
+
+
+def test_atkinson_ratios_are_below_one_at_both_floors():
+    names = ["SsWelfPremiumGammaOne", "SsWelfPremiumGammaTwo",
+             "SsWelfPremiumGammaOneHighFloor", "SsWelfPremiumGammaTwoHighFloor"]
+    assert all(num(name) < 1 for name in names)
+
+
+def test_closing_paragraph_orders_of_magnitude():
+    assert 1.8 < num("SsDiscretionaryRatePct") / num("SsEpgRatePct") < 2.0
+    assert 14.5 <= (num("SsOutturnFullRatePct")
+                    - num("SsOutturnPriceFullRatePct")) <= 15.5
+    assert 2.5 <= num("SsFullRateMaxPct") - num("SsFullRateMinPct") <= 3.5

@@ -208,7 +208,8 @@ stack sensitivity grid, fine sweep, January-2023-cap path variant),
 bootstrap), `vintage_and_tca.py` (two-vintage rulebook run with all
 input columns copied to 2022; TCA food second stage), `ceta_second_stage.py`
 (India gains on household records), `mpc_welfare.py` (MPC-weighted demand,
-Atkinson welfare). All write generated `.tex` to `results/` and copy to
+Atkinson welfare), `household_cushion.py` (support against energy cost
+household by household). All write generated `.tex` to `results/` and copy to
 `paper/`; paper/pipeline sync is verifiable by diff (`make test` checks it).
 
 Model and data: policyengine.py 6.31.4 (`policyengine[uk]==6.31.4`,

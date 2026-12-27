@@ -18,7 +18,9 @@ every aggregate through the rebase.
 difference between the two price paths. The Energy Bills Support
 Scheme enters as \pounds 400 to every household; the modelled
 \pounds\SsEbssBn\ billion compares with an outturn of
-\pounds\SsEbssOutturnBn\ billion \citep{nao2024}. The Council Tax
+\pounds\SsEbssOutturnBn\ billion \citep{nao2024}.
+
+The Council Tax
 energy rebate enters as \pounds 150 to every household in bands A to D
 in England, Scotland and Wales, \pounds\SsCtrBn\ billion to
 \SsCtrHouseholdsM\ million households, and adds \SsCtrRateAddPp\
@@ -32,7 +34,9 @@ UK's 2022--23 eligibility rules (the means-tested payment per benefit
 unit, the pensioner payment through Winter Fuel Payment eligibility
 and \pounds 150 per disabled person), \pounds\SsColBn\ billion in
 total; eligibility in the simulated year is not receipt in the 2022
-qualifying windows. DWP management information \citep{dwpcol} puts the
+qualifying windows.
+
+DWP management information \citep{dwpcol} puts the
 three payments at \pounds\SsColOutturnTotalBn\ billion, so the model
 is \SsColOutturnTotalExcessPct\ per cent high (percentages on
 unrounded values):
@@ -57,7 +61,9 @@ aggregates sit about \SsWeightExcessPct\ per cent high; ratios are
 unaffected. Deciles are of equivalised income on the Households Below
 Average Income (HBAI) before-housing-costs concept. Burdens are shares
 of household expenditure, because a ratio to income is dominated by
-very low incomes. The numerator is rebased to 2021--22 cap levels and
+very low incomes.
+
+The numerator is rebased to 2021--22 cap levels and
 the denominator to the ONS FYE~2022 mean total spending (factor
 \SsSpendRebase), so household-stage shares are comparable in level
 with the published-table shares. Both factors are common scalars, so
@@ -115,13 +121,16 @@ estimates above 100 per cent.
 Table~\ref{tab:lcfs} compares the imputed energy spending on Microcosm
 UK with the LCFS itself \citep{lcfs}. Microcosm UK's energy share of
 spending is below the LCFS share overall and in the lower half of the
-distribution. The realised burden, which rebases each source's mean
+distribution.
+
+The realised burden, which rebases each source's mean
 bill to the 2021--22 cap, is close, though lower in the bottom two deciles:
 the rebase removes the difference in level and leaves the gradient,
 which is a little flatter than the LCFS's.
 The within-decile variance share is \SsWithinPct\ per cent on
-Microcosm against \SsLcfsWithinPct\ and \SsLcfsTwentyTwoWithinPct\ per
-cent on the two LCFS years.
+Microcosm against \SsLcfsWithinPct, \SsLcfsTwentyTwoWithinPct\ and
+\SsLcfsTwentyOneWithinPct\ per cent on the LCFS for 2024--25, 2022--23 and
+2021--22.
 
 \begin{table}[tbp]
 \centering
@@ -136,6 +145,33 @@ household expenditure at each source's own prices. The realised burden
 is the 2022--23 energy shock on the realised path over spending, with
 each source rebased as in Section~\ref{sec:secondstage-method}. The
 within-decile variance share is on the trimmed basis.
+\end{minipage}
+\end{table}
+
+\subsection{Support against cost by household}\label{app:hhcushion}
+
+Table~\ref{tab:hhcushion} compares full-stack support with each
+household's own counterfactual energy cost, on the central price path and
+rebase. The first column is the decile rate of
+Section~\ref{sec:results-secondstage}, total support over total cost; the
+others describe the households behind it. On energy-specific support
+alone, \SsHhEnergyUnderBottomFourMin--\SsHhEnergyUnderBottomFourMax\ per
+cent of households in the bottom four deciles fall below full cost.
+Energy spending is imputed, so part of the spread may be imputation noise.
+
+\begin{table}[tbp]
+\centering
+\caption{Full-stack support against counterfactual energy cost, by household}
+\label{tab:hhcushion}
+\small
+\input{table_hhcushion}
+\par\vspace{3pt}
+\begin{minipage}{.94\textwidth}\footnotesize
+\emph{Notes.} Below full cost: share of households whose support is less
+than their own counterfactual cost. Household rate: support over cost, at
+percentiles of households with positive energy spending. Uncovered cost:
+cost less support, summed over the households below full cost, as a share
+of the decile's total cost.
 \end{minipage}
 \end{table}
 
@@ -261,7 +297,9 @@ headline weights each quarter's cap by the model's consumption profile
 \SsSeasShareOctDecPct\ in October to December, \SsSeasShareJanMarPct\
 in January to March) and uses the caps Ofgem set, including
 \pounds 4{,}279 for January to March 2023 \citep{ofgemcap2023}: a
-counterfactual mean of \pounds\SsSeasCwActualCounterCap. Holding the
+counterfactual mean of \pounds\SsSeasCwActualCounterCap.
+
+Holding the
 October cap through March with the same weights lowers that mean to
 \pounds\SsSeasCwHeldCounterCap; the table gives the shock and the rates
 under all four conventions. Figure~\ref{fig:paths} plots the
@@ -347,7 +385,9 @@ contributions and statutory pay are set to zero.
 2026--27 rules on the Microcosm UK records, projected from 2024--25 to
 2026--27 with the model's uprating indices (incomes and weights). The
 cushioning rate is one minus the fall in HBAI household net income
-over the fall in gross employee earnings. The displacement rate is the
+over the fall in gross employee earnings.
+
+The displacement rate is the
 exact expectation over the independent job losses, computed from all
 \EThreeDispExposedRecords\ exposed records in
 \EThreeDispExposedHouseholds\ households (about
@@ -372,7 +412,9 @@ contribution-based New Style Jobseeker's Allowance:
 state pension age with baseline earnings of at least 50 times the
 weekly lower earnings limit \citep{jsa1995}, a one-year proxy for the Act's two-year contribution test, with no
 partner test and full take-up, an upper bound since waiting days, pension abatement and sanctions are
-omitted. It pays \pounds\EThreeDispJsaPaidM\ million, lowers Universal
+omitted.
+
+The allowance pays \pounds\EThreeDispJsaPaidM\ million, lowers Universal
 Credit by \pounds\EThreeDispJsaUcOffsetM\ million and adds
 \EThreeDispJsaEffectPts\ points to the rate. Redundancy pay,
 re-employment and behavioural responses are not modelled, and reported
@@ -453,6 +495,7 @@ and \EThreeSensTakeupHigh\ in place of 0.8 gives displacement rates of
 \EThreeSensTakeupLowRatePct\ and \EThreeSensTakeupHighRatePct\ per
 cent; 13 weeks of the New Style allowance gives
 \EThreeSensJsaThirteenRatePct\ and none \EThreeSensJsaZeroRatePct.
+
 Part-year spells are cushioned more. Two approximations, annual
 averaging and a monthly mix, give
 \EThreeSensSixMonthAnnualRatePct\ and \EThreeSensSixMonthMixRatePct\
@@ -472,7 +515,8 @@ by construction. A Monte Carlo check with \EThreeBernDraws\ Bernoulli
 assignment draws and no New Style allowance gives a pooled rate of
 \EThreeBernRatePooled\ per cent (standard error
 \EThreeBernRatePooledSe), close to the exact rate without the
-allowance (\EThreeDispNoJsaRatePct\ per cent). The Exchequer cost is
+allowance (\EThreeDispNoJsaRatePct\ per cent).
+The Exchequer cost is
 \pounds\EThreeWageExchequerM\ million (wage cut) and
 \pounds\EThreeDispExchequerM\ million (displacement), above the
 household-side offset because the government balance includes employer
@@ -498,6 +542,7 @@ a flat 0.5; and an
 asymmetric variant after \citet{bunn2018}, who report a mean MPC of
 0.64 out of negative income shocks and 0.14 out of positive ones, here
 0.5 for losses, below their estimate, and 0.14 for gains.
+
 The
 gradient is by income decile for convenience: the evidence is that MPCs
 fall with cash on hand \citep{jappelli2014} and liquid wealth
@@ -515,6 +560,7 @@ gradient only, first-round consumption per pound of outlay is
 \SsMpcEbssPerPound\ for the Energy Bills Support Scheme and
 \SsMpcEpgPerPound\ for the Guarantee; the ordering is a property of
 the assumed gradient.
+
 The asymmetric scenario applies the gain MPC to
 every instrument, although the Guarantee truncates a loss rather than
 paying a windfall; taken at face value the net effect is
@@ -527,7 +573,13 @@ normalised to mean one across households, the simplest case of the weights of
 \pounds 1{,}000 a year, gives a ratio of the welfare-weighted burden
 to that of an equal-pounds shock of the same total of
 \SsWelfPremiumGammaOne\ at $\gamma=1$ and \SsWelfPremiumGammaTwo\ at
-$\gamma=2$. Both are below one: the shock is regressive in shares but
+$\gamma=2$.
+
+Both depend on the floor, the second more. The \pounds 1{,}000 floor binds
+for \SsWelfFloorBindsPct\ per cent of households, and at \pounds 5{,}000
+the ratios are
+\SsWelfPremiumGammaOneHighFloor\ and \SsWelfPremiumGammaTwoHighFloor. All
+are below one: the shock is regressive in shares but
 larger in pounds at the top.
 
 \begin{table}[tbp]

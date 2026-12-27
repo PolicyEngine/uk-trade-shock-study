@@ -171,7 +171,9 @@ breakdown \citep{ofgem2021, ofgem2022}, wholesale energy accounts for
 \pounds\MsEnergyRealisedTradeTransmittedAggBn\ billion of the realised
 burden is exposure to a world-market-linked price
 (Appendix~\ref{app:wholesale}, which also sets out why wholesale is
-not the same as imported). The third is the price path, which is a
+not the same as imported).
+
+The third is the price path, which is a
 convention: holding the October cap through March, or weighting the
 half-years equally rather than by consumption, lowers the
 counterfactual shock and the Guarantee's share of it, to as little as
@@ -182,6 +184,7 @@ Because the Guarantee capped a price, its cushioning rate is constant
 across deciles by construction, and decile means understate the
 dispersion in exposure; \citet{levell2025} show that a price subsidy can
 form part of an optimal package when income predicts exposure poorly.
+
 Whether the overall discretionary response was progressive cannot be
 judged from the Guarantee alone: the Energy Bills Support Scheme's
 flat \pounds 400, the \pounds 150 Council Tax energy rebate and the
@@ -198,7 +201,9 @@ pass-through it is worth \pounds\MsCetaGainGbpPtHundredDecOne\ a
 year to a bottom-decile household and
 \pounds\MsCetaGainGbpPtHundredDecTen\ to a top-decile one
 (\pounds\MsCetaGainGbpPtFiftyDecOne--\MsCetaGainGbpPtFiftyDecTen\ at
-50 per cent). The gain is \MsCetaVerdict\ as a share of spending
+50 per cent).
+
+The gain is \MsCetaVerdict\ as a share of spending
 (\MsCetaBottomPctSpend\ against \MsCetaTopPctSpend\ per cent),
 though about three times larger in pounds at the top, and negligible
 at any pass-through. The remainder of the final-goods
@@ -240,7 +245,9 @@ profile (\SsFyWeightAprSepPct\ per cent in April to September,
 \SsFyWeightOctDecPct\ in October to December, \SsSeasShareJanMarPct\ in
 January to March): \pounds\SsCounterFyCap\ without the Guarantee,
 \pounds\SsRealisedFyCap\ with it, against \pounds\SsBaseFyCap\ in
-2021--22. The counterfactual uses the caps Ofgem set for each quarter,
+2021--22.
+
+The counterfactual uses the caps Ofgem set for each quarter,
 including the January 2023 cap that the Guarantee overrode. Both paths
 use one basis: comparing a point-to-point cap ratio with a
 financial-year mean would silently change the denominator of the
@@ -324,7 +331,9 @@ that this calculation excludes. It is a statement about the modelled
 system, so channels outside it, the Warm Home Discount, capital
 drawdown altering means-tested entitlement and passported eligibility
 shifting at the margin, could move the true figure off zero, though
-all are small relative to the shock. And it is an in-year statement:
+all are small relative to the shock.
+
+It is also an in-year statement:
 indexation is the system's automatic price-side channel, and it
 arrives late rather than never. The result is consistent with
 \citet{cohenfollette2000}, who find in a macro model that automatic
@@ -351,7 +360,9 @@ included: \pounds\SsLagReformStatePensionBn\ billion on the state
 pension and \pounds\SsLagReformNonStatePensionBn\ billion on other
 benefits, of which \pounds\SsLagReformUcBn\ billion is Universal
 Credit and \pounds\SsLagReformDisabilityCarerBn\ billion disability
-and carer benefits. The benefits paid mainly to pensioners
+and carer benefits.
+
+The benefits paid mainly to pensioners
 (the state pension, Pension Credit and Attendance Allowance) rise by
 \pounds\SsLagReformPensionerBn\ billion and all others by
 \pounds\SsLagReformWorkingAgeBn\ billion, and household net income
@@ -467,6 +478,7 @@ Payments (\pounds\SsColBn\ billion in the model against
 The two attributions are reported separately because the Cost of
 Living Payments were legislated against inflation in general:
 dividing them by the energy shock alone over-attributes them to it.
+
 Across the four price-path conventions the Guarantee's rate is
 \SsEpgRateMinPct--\SsEpgRateMaxPct\ per cent, the energy-specific rate
 \SsEnergySpecificRateMinPct--\SsEnergySpecificRateMaxPct\ and the
@@ -537,6 +549,7 @@ place; the Guarantee is taken up in the next subsection. The modelled Energy
 Bills Support Scheme, \pounds\SsEbssBn\ billion, is within one per
 cent of its \pounds\SsEbssOutturnBn\ billion outturn, and scaling to
 the outturn gives a full-stack rate of \SsCalFullRatePct\ per cent.
+
 The modelled Cost of Living Payments are \SsColOutturnTotalExcessPct\
 per cent above the official total; the means-tested, pensioner and
 disability payments differ from their official figures by
@@ -677,10 +690,35 @@ cent of spending at the tenth percentile to \SsPNinetyDecOne\ at the
 ninetieth, a wider range than the gap between the bottom and top
 decile means.
 
-Two limits bound what this establishes. First, exposure is imputed from LCFS donors, so part of this could be
-donor-model variation. On the LCFS itself the within-decile share is
-\SsLcfsWithinPct\ per cent in 2024--25 and \SsLcfsTwentyTwoWithinPct\
-per cent in 2022--23, and the rebased decile burdens are close to
+The same spread applies to the support. In the bottom four deciles the
+full stack returned about the full cost in aggregate, yet between
+\SsHhFullUnderBottomFourMin\ and \SsHhFullUnderBottomFourMax\ per cent of
+households there received less than their own counterfactual cost
+(Appendix Table~\ref{tab:hhcushion}). In the bottom decile the household
+rate runs from \SsHhDecOnePTen\ per cent at the tenth percentile to
+\SsHhDecOnePNinety\ at the ninetieth. Flat payments return more than the
+cost to low users and less to high users, and a decile rate nets the two.
+
+Across all households \SsHhFullUnderPct\ per cent received less than their
+cost, and the part left uncovered is \SsHhFullUncoveredPct\ per cent of
+the total. The share of households below cost depends on the rebase. In
+the bottom four deciles it is \SsHhOutturnUnderBottomFourMin--\SsHhOutturnUnderBottomFourMax\
+per cent if energy use is scaled until the Guarantee matches its recorded
+cost and \SsHhUnityUnderBottomFourMin--\SsHhUnityUnderBottomFourMax\ with
+no rebase; without the synthetic records it is
+\SsHhNoSynUnderBottomFourMin--\SsHhNoSynUnderBottomFourMax.
+
+Two limits bound what this establishes. First, exposure is imputed from
+LCFS donors, so part of the spread, in burdens and in household rates
+alike, could be donor-model variation. The household rates rest in
+addition on how imputed energy use lines up with modelled receipt of the
+payments within a decile, which the comparison that follows does not
+test: they describe the distribution, not any one household.
+
+On the LCFS itself the within-decile share is
+\SsLcfsWithinPct\ per cent in 2024--25, \SsLcfsTwentyTwoWithinPct\ per
+cent in 2022--23 and \SsLcfsTwentyOneWithinPct\ per cent in 2021--22, the
+pre-shock year, and the rebased decile burdens are close to
 Microcosm UK's, which are lower in the bottom two deciles (Appendix
 Table~\ref{tab:lcfs}). This checks the gradient, not the level, which
 the rebase removes: Microcosm UK's energy share is below the LCFS's
@@ -692,7 +730,8 @@ although income explains a similarly small share of energy spending in
 both.
 Excluding the synthetic records leaves the share at
 \SsNoSynWithinPct\ per cent.
-Second, the quantity is the variance of
+
+Second, the decomposition is of the variance of
 one commodity's expenditure share, not of welfare changes from trade
 exposure on the earnings and expenditure sides, which is what
 \citet{borusyakjaravel2024} decompose: the results point the same way
@@ -738,12 +777,13 @@ as well as energy, so they cannot be counted for energy and ignored for
 food; the comparison has to be between episode-specific instruments.
 On that basis the state cushioned \SsEnergySpecificRatePct\ per cent
 of the counterfactual energy shock and none of the food shock, which
-had the same sign and a similar gradient across deciles. The contrast
+had the same sign and a similar gradient across deciles.
+
+The contrast
 does not depend on the energy conventions: the energy-specific rate is
 between \SsEnergySpecificRateMinPct\ and \SsEnergySpecificRateMaxPct\
 per cent on every price path, and above one half at every rebase
 factor in Table~\ref{tab:grid}.
-
 The realised energy shock was \MsTcaRevisedEnergyRatio\ to
 \SsEnergyToTcaRatio\ times the size of the food shock on window-average paths,
 depending on the food estimate and window
@@ -840,7 +880,9 @@ the lower end of the range.
 The twelve-month gap between the two margins is income tax: it offsets \EThreeWageTaxOfGrossPct\ per cent of the loss under the wage
 cut, at the worker's marginal rate, against \EThreeDispTaxOfGrossPct\
 per cent under displacement, at the lower average rate, because the
-personal allowance is forgone too. National Insurance offsets about
+personal allowance is forgone too.
+
+National Insurance offsets about
 the same in both (\EThreeWageNiOfGrossPct\ and
 \EThreeDispNiOfGrossPct\ per cent), and Universal Credit, which offsets
 more under displacement (\EThreeDispUcOfGrossPct\ against

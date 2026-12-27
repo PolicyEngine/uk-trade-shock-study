@@ -298,10 +298,10 @@ def fig_budget_shares(d: Data):
     fig.subplots_adjust(left=0.125, right=0.885, top=0.925, bottom=0.30)
 
     series = [
-        ("Food & non-alcoholic beverages (FYE2022)", d.share_food, GREEN, "-", "s",
+        ("Food & non-alcoholic beverages (FYE 2022)", d.share_food, GREEN, "-", "s",
          GREEN, 0),
-        ("Electricity & gas (FYE2022)", d.share_energy, BLUE, "-", "o", BLUE, 7),
-        ("Clothing & footwear (FYE2025)", d.share_clothing, TEAL, "--", "^", "white",
+        ("Electricity & gas (FYE 2022)", d.share_energy, BLUE, "-", "o", BLUE, 7),
+        ("Clothing & footwear (FYE 2025)", d.share_clothing, TEAL, "--", "^", "white",
          -8),
     ]
     for label, y, color, ls, marker, mfc, dy in series:
@@ -515,7 +515,7 @@ def write_tables(d: Data):
     A("Ratios are computed on unrounded values, so they may differ from the")
     A("displayed cells in the last digit. $^{\\dagger}$~UK--India ratio is on the \\%-of-spending basis (\\pounds\\ gains are")
     A("not comparable across deciles). Spending bases: ONS Family Spending")
-    A("workbook~1, sheet 3.1E, FYE2022 vintage (TCA, energy) and FYE2025 vintage (UK--India agreement).")
+    A("workbook~1, sheet 3.1E, FYE~2022 vintage (TCA, energy) and FYE~2025 vintage (UK--India agreement).")
     A("\\end{minipage}")
     A("\\end{table}")
     A("")
@@ -559,7 +559,7 @@ def write_tables(d: Data):
     A("\\vspace{2pt}")
     A("\\begin{minipage}{\\linewidth}\\footnotesize")
     A("\\emph{Notes.} Type distinguishes a policy instrument from a")
-    A("market price imported through the terms of trade. E3's consumer-price effect is exactly zero (the UK imposed no")
+    A("market price imported through the terms of trade. E3's consumer-price effect is zero in the scenario (the UK imposed no")
     A("retaliatory tariffs), so its household incidence runs through earnings alone.")
     A("$^{w}$~the \\emph{estimation} window of the cited study; the TCA itself")
     A("applied provisionally from 1 January 2021 and entered into force on 1 May 2021.")

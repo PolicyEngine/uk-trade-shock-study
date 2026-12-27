@@ -103,3 +103,7 @@ def test_closing_paragraph_orders_of_magnitude():
     assert 14.5 <= (num("SsOutturnFullRatePct")
                     - num("SsOutturnPriceFullRatePct")) <= 15.5
     assert 2.5 <= num("SsFullRateMaxPct") - num("SsFullRateMinPct") <= 3.5
+
+
+def test_full_stack_is_a_little_under_half_of_all_inflation():
+    assert 45 <= num("SsAllInflationFullRatePct") < 50

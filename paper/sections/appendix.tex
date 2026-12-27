@@ -31,7 +31,7 @@ points to the energy-specific and full-stack rates; the modelled
 
 The Cost of Living Payments follow PolicyEngine
 UK's 2022--23 eligibility rules (the means-tested payment per benefit
-unit, the pensioner payment through Winter Fuel Payment eligibility
+unit, the pensioner payment through winter fuel payment eligibility
 and \pounds 150 per disabled person), \pounds\SsColBn\ billion in
 total; eligibility in the simulated year is not receipt in the 2022
 qualifying windows.
@@ -79,9 +79,9 @@ to 2022--23 (earnings by \SsDeflEarningsFactorTwentyTwoPct\ per cent)
 under 2022--23 rules gives \SsDeflRulesTwentyTwoFullRatePct\ per cent.
 Weights are not rescaled.
 
-\runin{Synthetic records.} \SsNoSynRecordsExcluded\ records,
-\SsNoSynWeightSharePct\ per cent of household weight, are synthetic
-(Section~\ref{sec:results-secondstage}). Table~\ref{tab:synthetic}
+\runin{Synthetic records.} Of the records,
+\SsNoSynRecordsExcluded, carrying \SsNoSynWeightSharePct\ per cent of household
+weight, are synthetic (Section~\ref{sec:secondstage-method}). Table~\ref{tab:synthetic}
 excludes them and rescales the remaining \SsNoSynRecordsKept\ records to
 the same totals. The full-stack energy rate
 changes by \SsNoSynFullRateDiffPp\ points and the tariff rates fall by one to
@@ -127,8 +127,7 @@ The realised burden, which rebases each source's mean
 bill to the 2021--22 cap, is close, though lower in the bottom two deciles:
 the rebase removes the difference in level and leaves the gradient,
 which is a little flatter than the LCFS's.
-The within-decile variance share is \SsWithinPct\ per cent on
-Microcosm against \SsLcfsWithinPct, \SsLcfsTwentyTwoWithinPct\ and
+The within-decile variance share is \SsWithinPct\ per cent on Microcosm UK against \SsLcfsWithinPct, \SsLcfsTwentyTwoWithinPct\ and
 \SsLcfsTwentyOneWithinPct\ per cent on the LCFS for 2024--25, 2022--23 and
 2021--22.
 
@@ -328,7 +327,7 @@ stack.
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{figures/fig_paths.pdf}
-\caption{Energy burden as a share of spending by decile under three paths: no policy, Energy Price Guarantee (EPG) in force (realised), and cash outlay, the realised path scaled by the observed demand response.}
+\caption{Energy burden as a share of spending by decile under three paths: no policy, Energy Price Guarantee in force (realised), and cash outlay, the realised path scaled by the observed demand response.}
 \label{fig:paths}
 \end{figure}
 
@@ -337,8 +336,8 @@ stack.
 
 Universal Credit's standard allowance rose 3.1 per cent in April 2022,
 indexed to the previous September's inflation, while inflation rose into double digits. Against month-by-month indexation to contemporaneous
-CPI, an upper-bound counterfactual under which no actual benefit
-system operates, a single adult's standard allowance fell
+CPI, an upper-bound counterfactual that no actual benefit
+system applies, a single adult's standard allowance fell
 \pounds\MsUcLagCostGbp\ short over 2022--23
 (\MsUcLagCostPctAllowance\ per cent of the annual allowance); against
 a single April 2022 uprating at the April 2022 CPI inflation rate of
@@ -356,7 +355,7 @@ months before the energy shock.
 
 \begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{figures/fig_uprating_lag.pdf}
-\caption{Universal Credit standard allowance, single adult 25+, against a contemporaneous-CPI counterfactual. The shaded shortfall sums to \pounds\MsUcLagCostGbp\ over 2022--23.}
+\caption{Universal Credit standard allowance, single adult 25+, against a counterfactual indexed to contemporaneous CPI. The shaded shortfall sums to \pounds\MsUcLagCostGbp\ over 2022--23.}
 \label{fig:uprating-lag}
 \end{figure}
 
@@ -429,7 +428,7 @@ student-loan repayments are held fixed.
 \toprule
  & \multicolumn{2}{c}{Tariff pattern} & Displacement, & \multicolumn{2}{c}{Uniform benchmark} \\
 \cmidrule(lr){2-3}\cmidrule(lr){5-6}
- & Wage cut & Displacement & no New Style JSA & Wage cut & Displacement \\
+ & Wage cut & Displacement & no JSA & Wage cut & Displacement \\
 \midrule
 Income tax & \EThreeWageTaxOfGrossPct & \EThreeDispTaxOfGrossPct & \EThreeDispNoJsaTaxOfGrossPct & \EThreeUnifWageTaxOfGrossPct & \EThreeUnifDispTaxOfGrossPct \\
 National Insurance & \EThreeWageNiOfGrossPct & \EThreeDispNiOfGrossPct & \EThreeDispNoJsaNiOfGrossPct & \EThreeUnifWageNiOfGrossPct & \EThreeUnifDispNiOfGrossPct \\
@@ -483,8 +482,10 @@ against \pounds\EThreeAsheMedianK\ thousand.
 
 The share above the
 \pounds\EThreeHigherRateThreshold\ higher-rate threshold is
-\EThreeHigherRateSharePct\ per cent in the model against about
-\EThreeAsheHigherRateSharePct\ per cent implied by ASHE
+\EThreeHigherRateSharePct\ per cent in the model. In the
+\EThreeAsheHigherRateDivisions\ divisions where ASHE publishes enough of
+the distribution it is \EThreeAsheHigherRateModelSharePct\ per cent,
+against about \EThreeAsheHigherRateSharePct\ per cent implied by ASHE
 (\EThreeAsheHigherRateLowPct--\EThreeAsheHigherRateHighPct). Modelled
 exposed earnings are therefore, if anything, below ASHE on average,
 though more unequal; the division-level fit is noisy, and \EThreeHigherRateLossSharePct\ per

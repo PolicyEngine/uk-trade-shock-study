@@ -181,8 +181,8 @@ counterfactual shock and the Guarantee's share of it, to as little as
 (Section~\ref{sec:results-sensitivity}).
 
 Because the Guarantee capped a price, its cushioning rate is constant
-across deciles by construction, and decile means understate the
-dispersion in exposure; \citet{levell2025} show that a price subsidy can
+across deciles by construction. Decile means also understate the
+dispersion in exposure, and \citet{levell2025} show that a price subsidy can
 form part of an optimal package when income predicts exposure poorly.
 
 Whether the overall discretionary response was progressive cannot be
@@ -304,11 +304,10 @@ Household weights total \SsWeightedHouseholdsM\ million against an ONS count of 
 \runin{Accuracy.} The mismatches set out above, 2024--25 incomes and
 weights for a 2022--23 episode, an FYE~2022 spending base, household
 weights above the ONS count and the gap between the household-stage
-and published-table aggregates, mean that levels in this section are
+and published-table aggregates (Appendix~\ref{app:recon}), mean that levels in this section are
 indicative, with an error band that is not computed. Figures are
 reported to three digits for reproducibility, not as claimed accuracy.
-Appendix~\ref{app:conventions} gives each convention in full and
-Appendix~\ref{app:recon} reconciles the aggregates.
+Appendix~\ref{app:conventions} gives each convention in full.
 
 \subsection{No within-year automatic response to a price shock}
 \label{sec:results-auto}
@@ -317,7 +316,7 @@ Means-tested awards condition on nominal income, and non-means-tested
 benefits are paid at rates fixed each April. A price shock leaves
 nominal income untouched, so neither can respond within the year: the
 zero is a property of the rules and of the fixed nominal inputs, not
-an empirical finding. Running the model on baseline inputs and on
+an empirical finding. When the model is run on baseline inputs and on
 energy inputs shocked to the realised path, the change across the
 fourteen modelled cash benefits is \pounds\SsAutomaticBn\ billion. The
 model's own Energy Price Guarantee variable does read energy
@@ -347,8 +346,7 @@ over the year to September 2022 \citep{onscpi}, the benefit-erosion
 mechanism analysed across
 countries by \citet{paulus2020}. I cost that gap as a parameters-only reform: on
 the same households under 2022--23 rules, the \SsLagReformParameters\ uprated
-benefit parameters, and the index that uprates the additional State
-Pension, are raised by $1.101/1.031$, the uprating
+benefit parameters, and the index that uprates the additional state pension, are raised by $1.101/1.031$, the uprating
 that September 2022 inflation would have delivered. The counterfactual
 is a perfect-foresight benchmark, since that rate was not known in
 April.
@@ -487,8 +485,8 @@ Every legislated instrument is counted as discretionary, so the contrast with th
 
 A wider denominator gives a lower rate. Inflation at 10.1 per cent on mean 2021--22 spending cost households roughly
 \pounds\SsAllInflationCostBn\ billion after the Guarantee. Against that
-total with the Guarantee added back, the full stack is about
-\SsAllInflationFullRatePct\ per cent, and the cash payments alone are about
+total with the Guarantee added back, the full stack is a little under half,
+and the cash payments alone are about
 \SsAllInflationCashRatePct\ per cent of the cost after the Guarantee. Both
 are nearer than the energy-only rate to the third of welfare losses that
 \citet{amores2025} find price and income measures together offset in six
@@ -760,8 +758,8 @@ bottom-decile spending against \SsTcaSsPctSpendDecTen\ at the top
 (\MsTcaWindowAvgPctSpendDecOne\ and \MsTcaWindowAvgPctSpendDecTen\ on
 the published tables), and larger in pounds
 at the top, \pounds\SsTcaSsGbpDecTen\ a year against
-\pounds\SsTcaSsGbpDecOne. \SsTcaSsWithinPct\ per cent of its
-variance lies within deciles; within the bottom decile the burden runs
+\pounds\SsTcaSsGbpDecOne. Of its
+variance, \SsTcaSsWithinPct\ per cent lies within deciles; within the bottom decile the burden runs
 from \SsTcaSsPTenDecOne\ per cent of spending at the tenth percentile
 to \SsTcaSsPNinetyDecOne\ at the ninetieth.
 
@@ -805,7 +803,8 @@ The gain is larger at the top in pounds and,
 on these records, as a share of spending
 too, where the
 published tables give a near-proportional one; it is small everywhere.
-\SsCetaSsWithinPct\ per cent of its variance lies within deciles, the
+Of its
+variance, \SsCetaSsWithinPct\ per cent lies within deciles, the
 pattern of the two adverse episodes: category spending, not income,
 determines who is exposed, in either direction. There is no cushioning
 side to compute, since gains trigger no statutory response.
@@ -850,9 +849,9 @@ the total loss.
 
 Taxes and benefits offset \EThreeWageTaxBenRatePct\ per cent of the
 loss under wage cuts and \EThreeDispTaxBenRatePct\ per cent under
-displacement. Counting the employee pension contributions that cease,
+displacement. With the employee pension contributions that cease,
 which HBAI income deducts, and the floor that HBAI sets under negative
-incomes, the cushioning rates are
+incomes also counted, the cushioning rates are
 \EThreeWageRatePct\ and \EThreeDispRatePct\ per cent (sampling
 standard error \EThreeDispSamplingSe\ points on the latter). The
 Exchequer cost, including employer contributions, is
@@ -869,9 +868,9 @@ EU-average ordering: taxes and benefits offset
 approximating a part-year spell gives the same ordering
 (Appendix~\ref{app:e3}).
 
-Income tax then
-falls nearer the marginal rate, and the fixed weeks of the New Style
-allowance cover \EThreeSensSixMonthAnnualJsaContribOfGrossPct\ per cent
+On a part-year spell income tax falls nearer the marginal rate, and the
+fixed \EThreeDispJsaWeeks\ weeks of contribution-based New Style
+Jobseeker's Allowance (the New Style allowance) cover \EThreeSensSixMonthAnnualJsaContribOfGrossPct\ per cent
 of a six-month loss against \EThreeDispJsaContribOfGrossPct\ for a full
 year. About 72 per cent of unemployed people have been out of work for less
 than a year \citep{onsunem}, so the full-year rate is
@@ -887,7 +886,7 @@ the same in both (\EThreeWageNiOfGrossPct\ and
 \EThreeDispNiOfGrossPct\ per cent), and Universal Credit, which offsets
 more under displacement (\EThreeDispUcOfGrossPct\ against
 \EThreeWageUcOfGrossPct), and the
-flat-rate New Style Jobseeker's Allowance
+flat-rate New Style allowance
 (\EThreeDispJsaContribOfGrossPct) narrow the gap; the EU systems in
 \citet{dolls2012} owe much of their larger cushioning of
 unemployment to unemployment benefits, usually earnings-related, which the
@@ -906,10 +905,12 @@ The income-tax relief depends on how well paid the exposed workers
 are. Their mean pay, weighted by expected displacement, is
 \pounds\EThreeAsheModelMeanK\ thousand,
 \EThreeAsheModelOverAsheMeanPct\ per cent of the Annual Survey of Hours and Earnings (ASHE) mean for the
-same divisions \citep{ashe}, and \EThreeHigherRateSharePct\ per cent
-of them are above the higher-rate threshold against about
-\EThreeAsheHigherRateSharePct\ per cent implied by ASHE, so mean pay
-does not overstate the relief. The model's pay is more unequal than
+same divisions \citep{ashe}, so mean pay
+does not overstate the relief. In the \EThreeAsheHigherRateDivisions\
+divisions where ASHE publishes enough of the distribution,
+\EThreeAsheHigherRateModelSharePct\ per cent of them are above the
+higher-rate threshold against about \EThreeAsheHigherRateSharePct\ per cent
+implied by ASHE. The model's pay is more unequal than
 ASHE's, though: its median is \EThreeAsheModelOverAsheMedianPct\ per
 cent of ASHE's, and \EThreeHigherRateLossSharePct\ per cent of the loss
 falls above the threshold.
@@ -970,7 +971,8 @@ nothing at the bottom and most in the top four deciles. Measured
 like the price shocks, as a share of spending, the net loss is
 \EThreeDispNetSpendSharePctDecOne\ per cent in the bottom decile and
 \EThreeDispNetSpendSharePctDecTen\ in the top: the earnings shock
-falls on the upper part of the distribution, whereas the price shocks fell on the bottom, though it is far smaller.
+falls on the upper part of the distribution, whereas the adverse price shocks
+fell hardest on the bottom; the earnings shock is also far smaller.
 
 \begin{table}[tbp]
 \centering

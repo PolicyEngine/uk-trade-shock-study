@@ -163,6 +163,7 @@ def ashe_macros(ashe: dict) -> dict:
         "EThreeAsheHigherRateLowPct": f"{100 * above['ashe_lower_bound']:.0f}",
         "EThreeAsheHigherRateHighPct": f"{100 * above['ashe_upper_bound']:.0f}",
         "EThreeAsheHigherRateModelSharePct": f"{100 * above['model']:.0f}",
+        "EThreeAsheHigherRateDivisions": f"{above['divisions']}",
         # concentration: the mean without the largest loss records
         "EThreeAsheTopRecords": n_top,
         "EThreeAsheTopLossSharePct": f"{100 * displaced[top]:.1f}",

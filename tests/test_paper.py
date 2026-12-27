@@ -87,3 +87,14 @@ def test_decile_table_and_household_stage_share_one_energy_convention():
     assert abs(base - cw["base_fy_mean_cap"]) < 0.5
     assert abs(counter - cw["counterfactual_fy_mean_cap"]) < 0.5
     assert abs(realised - cw["realised_fy_mean_cap"]) < 0.5
+
+
+def test_front_matter_is_within_the_target_journals_limits():
+    # Review of Income and Wealth: up to five keywords and three JEL codes
+    import re
+    for f in (PAPER / "main.tex", PAPER / "submission" / "title_page.tex"):
+        text = " ".join(f.read_text().split())
+        keywords = re.search(r"Keywords:\} (.*?) \\(?:small|med)skip", text).group(1)
+        codes = re.search(r"JEL codes:\} ((?:[A-Z]\d\d(?:, )?)+)", text).group(1)
+        assert len(keywords.split(";")) <= 5
+        assert len(codes.split(",")) <= 3

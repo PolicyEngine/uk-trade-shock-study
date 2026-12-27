@@ -1,17 +1,17 @@
 """Three referee-round additions to the energy second stage.
 
-1. fig_decomp.png  -- additive decile decomposition of the counterfactual
+1. fig_decomp.pdf  -- additive decile decomposition of the counterfactual
    shock into the part households bore (realised burden) and what each
    discretionary instrument returned (EPG, EBSS, Council Tax energy
    rebate, cost-of-living payments),
    in pounds a year, with bootstrap intervals on the borne component.
-2. fig_paths.png   -- three shock paths by decile as a share of spending:
+2. fig_paths.pdf   -- three shock paths by decile as a share of spending:
    gross counterfactual, realised, and cash-outlay (the gross
    counterfactual scaled by the observed demand response -- the same
    convention as the first pass).
 3. Household-bootstrap (sampling) intervals on the headline second-stage
    quantities, emitted as macros.  These are SAMPLING intervals over the
-   53,508-record base only: imputation (donor-model) uncertainty is not
+   survey base only: imputation (donor-model) uncertainty is not
    captured and is flagged in the manuscript.
 
 Run:  python fig_extra.py   (certified Microcosm UK via policyengine.py)
@@ -111,17 +111,23 @@ def main() -> None:
                        np.cumsum(np.bincount(inverse))[:-1])
     n_src = len(members)
     boot_net, boot_within, boot_d1cushion, boot_rate = [], [], [], []
-    disc = epg + ebss + ctr + col
+    flat = ebss + ctr + col
+    mean_energy = wmean(energy, w)
     spend_share = dE_realised / np.maximum(total_spend, 1)
     for _ in range(N_BOOT):
         idx = np.concatenate([members[j] for j in rng.integers(0, n_src, n_src)])
         wb = w[idx]
         db = deciles_of(equiv_income[idx], wb)
-        boot_rate.append(100 * weighted(disc[idx], wb) / weighted(dE_counter[idx], wb))
+        # The rebase sets the weighted mean bill to the published 2021-22
+        # cap, so it is recomputed on each resample.  It scales the shock and
+        # the Guarantee; the flat payments do not move with it.
+        k = mean_energy / wmean(energy[idx], wb)
+        dc, dsc = dE_counter[idx] * k, epg[idx] * k + flat[idx]
+        boot_rate.append(100 * weighted(dsc, wb) / weighted(dc, wb))
         m1 = db == 0
-        boot_d1cushion.append(100 * weighted(disc[idx][m1], wb[m1]) /
-                              weighted(dE_counter[idx][m1], wb[m1]))
-        boot_net.append([wmean((dE_counter - disc)[idx][db == d], wb[db == d])
+        boot_d1cushion.append(100 * weighted(dsc[m1], wb[m1]) /
+                              weighted(dc[m1], wb[m1]))
+        boot_net.append([wmean((dc - dsc)[db == d], wb[db == d])
                          for d in range(10)])
         ss = spend_share[idx]
         lo, hi = wquantile(ss, wb, 0.01), wquantile(ss, wb, 0.99)
@@ -196,7 +202,7 @@ def main() -> None:
     ax.set_ylabel("£ per household per year")
     ax.legend(fontsize=8, ncol=2, loc="upper center",
               bbox_to_anchor=(0.5, -0.14), frameon=False)
-    save(fig, "fig_decomp.png")
+    save(fig, "fig_decomp.pdf")
 
     # 2. Paths.
     fig, ax = plt.subplots(figsize=(WIDTH, 4.2))
@@ -212,7 +218,7 @@ def main() -> None:
     ax.set_ylabel("% of household expenditure")
     ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.18),
               ncol=2, frameon=False)
-    save(fig, "fig_paths.png")
+    save(fig, "fig_paths.pdf")
 
     import shutil
     shutil.copy(str(RESULTS_DIR / "generated_extra.tex"), str(PAPER_DIR / "generated_extra.tex"))

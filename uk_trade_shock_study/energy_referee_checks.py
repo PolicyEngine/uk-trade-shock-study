@@ -490,6 +490,9 @@ def referee_checks(sim, w, dec, energy_raw, paper_rebase, counter_rise,
         f"{COL_OUTTURN['pensioner']['households_m_estimate']:.1f}")
     m["ColOutturnTotalBn"] = f"{col_res['total']['outturn_gbp_bn']:.1f}"
     m["ColModelTotalBn"] = f"{col_res['total']['model_uk_gbp_bn']:.1f}"
+    non_pensioner = sum(col_res["components"][k]["model_uk_gbp_bn"]
+                        for k in ("means_tested", "disability"))
+    m["ColModelNonPenBn"] = f"{non_pensioner:.1f}"
     m["ColOutturnTotalExcessPct"] = signed(
         col_res["total"]["model_uk_over_outturn_pct"])
     m["ColOutturnCalFullRatePct"] = (

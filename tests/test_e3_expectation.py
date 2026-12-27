@@ -11,6 +11,7 @@ import pytest
 
 from tariff_pipeline.expectation import (
     ExpectationPasses,
+    _clustered_ratio_se,
     expected_household_changes,
     exposure_ranks,
     subset_probabilities,
@@ -23,6 +24,7 @@ from tariff_pipeline.runner import (
     _hbai_lists,
     component_shares,
     cushion_components,
+    tax_benefit_rate,
 )
 from tariff_pipeline.shocks import (
     PRESETS,
@@ -88,6 +90,13 @@ def test_split_signs_lower_tax_and_higher_benefit_both_cushion():
     assert sum(shares["share_of_gross_loss"].values()) == pytest.approx(
         out["cushion"] / out["gross_loss"]
     )
+
+
+def test_tax_benefit_rate_leaves_out_pensions_and_the_income_floor():
+    lines = {name: 0.0 for name in CUSHION_GROUP_NAMES}
+    lines.update(income_tax=0.20, universal_credit=0.05,
+                 pension_contributions=0.03, negative_income_floor=0.01)
+    assert tax_benefit_rate(sum(lines.values()), lines) == pytest.approx(0.25)
 
 
 def test_split_raises_when_components_do_not_sum_to_net_income():
@@ -230,3 +239,28 @@ def test_new_style_jsa_is_capped_at_26_weeks_and_off_by_default():
         TradeShockScenario("x", "full_tariff", "displacement", new_style_jsa_weeks=30)
     assert PRESETS["full_tariff_displacement"].new_style_jsa is False
     assert apply_shocks(_persons(), PRESETS["full_tariff_displacement"]).attrs["new_style_jsa"] is False
+
+
+def test_ratio_se_clusters_on_the_source_household():
+    """Cloning every record into two of half the weight adds no information."""
+    rng = np.random.default_rng(3)
+    gross = rng.uniform(1, 5, 40)
+    net = gross * rng.uniform(0.4, 0.8, 40)
+    alone = _clustered_ratio_se(net, gross)
+    cloned = _clustered_ratio_se(
+        np.repeat(net / 2, 2), np.repeat(gross / 2, 2), np.repeat(np.arange(40), 2)
+    )
+    assert cloned == pytest.approx(alone)
+    unclustered = _clustered_ratio_se(np.repeat(net / 2, 2), np.repeat(gross / 2, 2))
+    assert unclustered < 0.75 * alone
+
+
+def test_pass_cache_refuses_another_build(tmp_path, monkeypatch):
+    from analysis import pass_cache
+
+    monkeypatch.setattr(pass_cache.microcosm, "release_pins", lambda: {"model_version": "1"})
+    pass_cache.save([1, 2], tmp_path / "p.pkl")
+    assert pass_cache.load(tmp_path / "p.pkl") == [1, 2]
+    monkeypatch.setattr(pass_cache.microcosm, "release_pins", lambda: {"model_version": "2"})
+    with pytest.raises(RuntimeError, match="not written by the installed"):
+        pass_cache.load(tmp_path / "p.pkl")

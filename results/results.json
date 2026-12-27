@@ -24,61 +24,61 @@
      {
       "decile": 1,
       "gbp_per_year": 194.3,
-      "pct_of_total_spend": 1.193,
+      "pct_of_total_spend": 1.193229,
       "pct_of_equiv_disp_income": 2.708
      },
      {
       "decile": 2,
       "gbp_per_year": 210.9,
-      "pct_of_total_spend": 1.171,
+      "pct_of_total_spend": 1.170901,
       "pct_of_equiv_disp_income": 1.767
      },
      {
       "decile": 3,
       "gbp_per_year": 234.6,
-      "pct_of_total_spend": 1.229,
+      "pct_of_total_spend": 1.229093,
       "pct_of_equiv_disp_income": 1.561
      },
      {
       "decile": 4,
       "gbp_per_year": 250.4,
-      "pct_of_total_spend": 1.107,
+      "pct_of_total_spend": 1.107126,
       "pct_of_equiv_disp_income": 1.408
      },
      {
       "decile": 5,
       "gbp_per_year": 242.1,
-      "pct_of_total_spend": 1.005,
+      "pct_of_total_spend": 1.005398,
       "pct_of_equiv_disp_income": 1.167
      },
      {
       "decile": 6,
       "gbp_per_year": 282.9,
-      "pct_of_total_spend": 1.004,
+      "pct_of_total_spend": 1.00369,
       "pct_of_equiv_disp_income": 1.179
      },
      {
       "decile": 7,
       "gbp_per_year": 270.4,
-      "pct_of_total_spend": 0.91,
+      "pct_of_total_spend": 0.910205,
       "pct_of_equiv_disp_income": 0.978
      },
      {
       "decile": 8,
       "gbp_per_year": 281.6,
-      "pct_of_total_spend": 0.862,
+      "pct_of_total_spend": 0.862009,
       "pct_of_equiv_disp_income": 0.879
      },
      {
       "decile": 9,
       "gbp_per_year": 304.1,
-      "pct_of_total_spend": 0.827,
+      "pct_of_total_spend": 0.827274,
       "pct_of_equiv_disp_income": 0.784
      },
      {
       "decile": 10,
       "gbp_per_year": 315.3,
-      "pct_of_total_spend": 0.662,
+      "pct_of_total_spend": 0.662226,
       "pct_of_equiv_disp_income": 0.484
      }
     ],
@@ -116,61 +116,61 @@
      {
       "decile": 1,
       "gbp_per_year": 145.7,
-      "pct_of_total_spend": 0.895,
+      "pct_of_total_spend": 0.894922,
       "pct_of_equiv_disp_income": 2.031
      },
      {
       "decile": 2,
       "gbp_per_year": 158.2,
-      "pct_of_total_spend": 0.878,
+      "pct_of_total_spend": 0.878176,
       "pct_of_equiv_disp_income": 1.325
      },
      {
       "decile": 3,
       "gbp_per_year": 176.0,
-      "pct_of_total_spend": 0.922,
+      "pct_of_total_spend": 0.92182,
       "pct_of_equiv_disp_income": 1.171
      },
      {
       "decile": 4,
       "gbp_per_year": 187.8,
-      "pct_of_total_spend": 0.83,
+      "pct_of_total_spend": 0.830345,
       "pct_of_equiv_disp_income": 1.056
      },
      {
       "decile": 5,
       "gbp_per_year": 181.6,
-      "pct_of_total_spend": 0.754,
+      "pct_of_total_spend": 0.754049,
       "pct_of_equiv_disp_income": 0.875
      },
      {
       "decile": 6,
       "gbp_per_year": 212.2,
-      "pct_of_total_spend": 0.753,
+      "pct_of_total_spend": 0.752768,
       "pct_of_equiv_disp_income": 0.884
      },
      {
       "decile": 7,
       "gbp_per_year": 202.8,
-      "pct_of_total_spend": 0.683,
+      "pct_of_total_spend": 0.682654,
       "pct_of_equiv_disp_income": 0.734
      },
      {
       "decile": 8,
       "gbp_per_year": 211.2,
-      "pct_of_total_spend": 0.647,
+      "pct_of_total_spend": 0.646506,
       "pct_of_equiv_disp_income": 0.659
      },
      {
       "decile": 9,
       "gbp_per_year": 228.1,
-      "pct_of_total_spend": 0.62,
+      "pct_of_total_spend": 0.620456,
       "pct_of_equiv_disp_income": 0.588
      },
      {
       "decile": 10,
       "gbp_per_year": 236.5,
-      "pct_of_total_spend": 0.497,
+      "pct_of_total_spend": 0.496669,
       "pct_of_equiv_disp_income": 0.363
      }
     ],
@@ -230,66 +230,67 @@
     ],
     "all_households": 24.2
    },
+   "workbook_households_m": 28.5,
    "gross": {
     "per_decile": [
      {
       "decile": 1,
       "gbp_per_year": 1858.2,
-      "pct_of_total_spend": 11.413,
+      "pct_of_total_spend": 11.413228,
       "pct_of_equiv_disp_income": 25.905
      },
      {
       "decile": 2,
       "gbp_per_year": 1917.9,
-      "pct_of_total_spend": 10.647,
+      "pct_of_total_spend": 10.647305,
       "pct_of_equiv_disp_income": 16.071
      },
      {
       "decile": 3,
       "gbp_per_year": 1883.8,
-      "pct_of_total_spend": 9.868,
+      "pct_of_total_spend": 9.868314,
       "pct_of_equiv_disp_income": 12.535
      },
      {
       "decile": 4,
       "gbp_per_year": 2079.8,
-      "pct_of_total_spend": 9.195,
+      "pct_of_total_spend": 9.194659,
       "pct_of_equiv_disp_income": 11.695
      },
      {
       "decile": 5,
       "gbp_per_year": 2028.7,
-      "pct_of_total_spend": 8.424,
+      "pct_of_total_spend": 8.424366,
       "pct_of_equiv_disp_income": 9.778
      },
      {
       "decile": 6,
       "gbp_per_year": 2020.2,
-      "pct_of_total_spend": 7.168,
+      "pct_of_total_spend": 7.167771,
       "pct_of_equiv_disp_income": 8.418
      },
      {
       "decile": 7,
       "gbp_per_year": 2105.4,
-      "pct_of_total_spend": 7.087,
+      "pct_of_total_spend": 7.087087,
       "pct_of_equiv_disp_income": 7.618
      },
      {
       "decile": 8,
       "gbp_per_year": 2079.8,
-      "pct_of_total_spend": 6.366,
+      "pct_of_total_spend": 6.365871,
       "pct_of_equiv_disp_income": 6.493
      },
      {
       "decile": 9,
       "gbp_per_year": 2165.1,
-      "pct_of_total_spend": 5.89,
+      "pct_of_total_spend": 5.889939,
       "pct_of_equiv_disp_income": 5.581
      },
      {
       "decile": 10,
       "gbp_per_year": 2531.6,
-      "pct_of_total_spend": 5.317,
+      "pct_of_total_spend": 5.316653,
       "pct_of_equiv_disp_income": 3.889
      }
     ],
@@ -300,61 +301,61 @@
      {
       "decile": 1,
       "gbp_per_year": 1001.1,
-      "pct_of_total_spend": 6.149,
+      "pct_of_total_spend": 6.148837,
       "pct_of_equiv_disp_income": 13.956
      },
      {
       "decile": 2,
       "gbp_per_year": 1033.3,
-      "pct_of_total_spend": 5.736,
+      "pct_of_total_spend": 5.736199,
       "pct_of_equiv_disp_income": 8.658
      },
      {
       "decile": 3,
       "gbp_per_year": 1014.9,
-      "pct_of_total_spend": 5.317,
+      "pct_of_total_spend": 5.31652,
       "pct_of_equiv_disp_income": 6.753
      },
      {
       "decile": 4,
       "gbp_per_year": 1120.5,
-      "pct_of_total_spend": 4.954,
+      "pct_of_total_spend": 4.953591,
       "pct_of_equiv_disp_income": 6.301
      },
      {
       "decile": 5,
       "gbp_per_year": 1092.9,
-      "pct_of_total_spend": 4.539,
+      "pct_of_total_spend": 4.538598,
       "pct_of_equiv_disp_income": 5.268
      },
      {
       "decile": 6,
       "gbp_per_year": 1088.4,
-      "pct_of_total_spend": 3.862,
+      "pct_of_total_spend": 3.861612,
       "pct_of_equiv_disp_income": 4.535
      },
      {
       "decile": 7,
       "gbp_per_year": 1134.3,
-      "pct_of_total_spend": 3.818,
+      "pct_of_total_spend": 3.818144,
       "pct_of_equiv_disp_income": 4.104
      },
      {
       "decile": 8,
       "gbp_per_year": 1120.5,
-      "pct_of_total_spend": 3.43,
+      "pct_of_total_spend": 3.429591,
       "pct_of_equiv_disp_income": 3.498
      },
      {
       "decile": 9,
       "gbp_per_year": 1166.4,
-      "pct_of_total_spend": 3.173,
+      "pct_of_total_spend": 3.173184,
       "pct_of_equiv_disp_income": 3.007
      },
      {
       "decile": 10,
       "gbp_per_year": 1363.9,
-      "pct_of_total_spend": 2.864,
+      "pct_of_total_spend": 2.864328,
       "pct_of_equiv_disp_income": 2.095
      }
     ],
@@ -382,7 +383,7 @@
    "cross_check": {
     "obr_epg_cost_bn": 27.0,
     "obr_energy_price_subsidies_bn": 47.0,
-    "note": "Order-of-magnitude context anchor only. Our six-month cushion (GBP ~15.6bn) sits below the OBR's GBP 27bn lifetime EPG costing (March 2023 EFO) because the OBR priced the EPG against the higher caps then expected for 2023, over a longer window, on wholesale-price-dependent volumes; our counterfactual holds the Oct 2022 cap (GBP 3,549) fixed. Same order of magnitude."
+    "note": "Order-of-magnitude context only. The OBR's GBP 27bn (March 2023 EFO) is a costing over a longer window on price-dependent volumes; the cushion here is six months at fixed baskets against the caps Ofgem set."
    }
   },
   "E3_us_tariffs": {
@@ -402,9 +403,9 @@
     "note": "Zero row: the UK imposed no retaliatory tariffs, so there is no consumer-price first stage. The episode's household incidence runs through earnings only."
    },
    "earnings_side_declared": {
-    "gross_shock_gbp_m_per_year": 1007.1,
-    "displacement_cushioning_pct": 37.0,
-    "wage_cut_cushioning_pct": 41.8,
+    "gross_shock_gbp_m_per_year": 844.4,
+    "displacement_cushioning_pct": 37.1,
+    "wage_cut_cushioning_pct": 43.4,
     "source": "tariff earnings scenario (results/e3_constants.json)"
    }
   },
@@ -774,8 +775,8 @@
    "regressivity_verdict": "regressive",
    "cushioning": "n/a (pass-through embedded)",
    "bottom_decile_pct_of_spend_per_gbp_bn": 0.162,
-   "bottom_decile_pct_of_spend_end_state": 1.193,
-   "top_decile_pct_of_spend_end_state": 0.662,
+   "bottom_decile_pct_of_spend_end_state": 1.193229,
+   "top_decile_pct_of_spend_end_state": 0.662226,
    "gross_shock_end_state": 7.37,
    "basis": "window-average path (end-state retained as *_end_state)"
   },
@@ -785,22 +786,22 @@
    "gross_shock_label": "GBP bn/yr, gross cap shock",
    "sign": "cost",
    "channel": "consumer prices (energy)",
-   "bottom_decile_pct_of_spend": 11.413,
-   "top_decile_pct_of_spend": 5.317,
+   "bottom_decile_pct_of_spend": 11.413228,
+   "top_decile_pct_of_spend": 5.316653,
    "regressivity_verdict": "regressive",
    "cushioning": "EPG cushions 46.1% of the gross shock (all deciles)",
    "bottom_decile_pct_of_spend_per_gbp_bn": 0.194
   },
   {
    "episode": "E3 US tariffs 2025",
-   "gross_shock": 1.0071,
+   "gross_shock": 0.8443999999999999,
    "gross_shock_label": "GBP bn/yr, gross earnings shock (tariff scenario)",
    "sign": "cost",
    "channel": "earnings only (no UK retaliation)",
    "bottom_decile_pct_of_spend": 0.0,
    "top_decile_pct_of_spend": 0.0,
    "regressivity_verdict": "n/a (zero row)",
-   "cushioning": "automatic stabilisers: 37.0% (displacement) / 41.8% (wage cut)",
+   "cushioning": "cushioning rate, pensions included: 37.1% (displacement) / 43.4% (wage cut)",
    "bottom_decile_pct_of_spend_per_gbp_bn": null
   },
   {
@@ -823,52 +824,52 @@
     {
      "decile": 1,
      "gbp_per_year": 57.7,
-     "pct_of_total_spend": 0.354
+     "pct_of_total_spend": 0.354389
     },
     {
      "decile": 2,
      "gbp_per_year": 62.6,
-     "pct_of_total_spend": 0.348
+     "pct_of_total_spend": 0.347758
     },
     {
      "decile": 3,
      "gbp_per_year": 69.7,
-     "pct_of_total_spend": 0.365
+     "pct_of_total_spend": 0.365041
     },
     {
      "decile": 4,
      "gbp_per_year": 74.4,
-     "pct_of_total_spend": 0.329
+     "pct_of_total_spend": 0.328816
     },
     {
      "decile": 5,
      "gbp_per_year": 71.9,
-     "pct_of_total_spend": 0.298
+     "pct_of_total_spend": 0.298603
     },
     {
      "decile": 6,
      "gbp_per_year": 84.0,
-     "pct_of_total_spend": 0.298
+     "pct_of_total_spend": 0.298096
     },
     {
      "decile": 7,
      "gbp_per_year": 80.3,
-     "pct_of_total_spend": 0.27
+     "pct_of_total_spend": 0.270331
     },
     {
      "decile": 8,
      "gbp_per_year": 83.6,
-     "pct_of_total_spend": 0.256
+     "pct_of_total_spend": 0.256017
     },
     {
      "decile": 9,
      "gbp_per_year": 90.3,
-     "pct_of_total_spend": 0.246
+     "pct_of_total_spend": 0.2457
     },
     {
      "decile": 10,
      "gbp_per_year": 93.6,
-     "pct_of_total_spend": 0.197
+     "pct_of_total_spend": 0.196681
     }
    ],
    "aggregate_gbp_bn_per_year": 2.19
@@ -893,52 +894,52 @@
     {
      "decile": 1,
      "gbp_per_year": 1001.1,
-     "pct_of_total_spend": 6.149
+     "pct_of_total_spend": 6.148882
     },
     {
      "decile": 2,
      "gbp_per_year": 1033.3,
-     "pct_of_total_spend": 5.736
+     "pct_of_total_spend": 5.73624
     },
     {
      "decile": 3,
      "gbp_per_year": 1014.9,
-     "pct_of_total_spend": 5.316
+     "pct_of_total_spend": 5.316558
     },
     {
      "decile": 4,
      "gbp_per_year": 1120.5,
-     "pct_of_total_spend": 4.954
+     "pct_of_total_spend": 4.953627
     },
     {
      "decile": 5,
      "gbp_per_year": 1093.0,
-     "pct_of_total_spend": 4.538
+     "pct_of_total_spend": 4.538631
     },
     {
      "decile": 6,
      "gbp_per_year": 1088.4,
-     "pct_of_total_spend": 3.862
+     "pct_of_total_spend": 3.86164
     },
     {
      "decile": 7,
      "gbp_per_year": 1134.3,
-     "pct_of_total_spend": 3.818
+     "pct_of_total_spend": 3.818171
     },
     {
      "decile": 8,
      "gbp_per_year": 1120.5,
-     "pct_of_total_spend": 3.43
+     "pct_of_total_spend": 3.429616
     },
     {
      "decile": 9,
      "gbp_per_year": 1166.4,
-     "pct_of_total_spend": 3.173
+     "pct_of_total_spend": 3.173207
     },
     {
      "decile": 10,
      "gbp_per_year": 1363.9,
-     "pct_of_total_spend": 2.865
+     "pct_of_total_spend": 2.864349
     }
    ],
    "aggregate_gbp_bn_per_year": 31.7
@@ -962,7 +963,7 @@
    "food": [
     {
      "decile": 1,
-     "pct": 14.91
+     "pct": 14.92
     },
     {
      "decile": 2,
@@ -978,7 +979,7 @@
     },
     {
      "decile": 5,
-     "pct": 12.56
+     "pct": 12.57
     },
     {
      "decile": 6,
@@ -1043,6 +1044,130 @@
      "pct": 3.24
     }
    ]
+  },
+  "tca_post_entry": {
+   "basis": "GBP 250 (CEP Brexit Analysis 18) spread over the 27 months from TCA entry, Jan 2021-Mar 2023. Puts the whole cumulative after entry; the source measures it from December 2019.",
+   "cumulative_per_household": 250.0,
+   "window_years": 2.25,
+   "all_households_gbp_per_year": 111.1,
+   "scale_on_end_state": 0.429,
+   "per_decile": [
+    {
+     "decile": 1,
+     "gbp_per_year": 83.4,
+     "pct_of_total_spend": 0.511895
+    },
+    {
+     "decile": 2,
+     "gbp_per_year": 90.5,
+     "pct_of_total_spend": 0.502317
+    },
+    {
+     "decile": 3,
+     "gbp_per_year": 100.6,
+     "pct_of_total_spend": 0.527281
+    },
+    {
+     "decile": 4,
+     "gbp_per_year": 107.4,
+     "pct_of_total_spend": 0.474957
+    },
+    {
+     "decile": 5,
+     "gbp_per_year": 103.9,
+     "pct_of_total_spend": 0.431316
+    },
+    {
+     "decile": 6,
+     "gbp_per_year": 121.4,
+     "pct_of_total_spend": 0.430583
+    },
+    {
+     "decile": 7,
+     "gbp_per_year": 116.0,
+     "pct_of_total_spend": 0.390478
+    },
+    {
+     "decile": 8,
+     "gbp_per_year": 120.8,
+     "pct_of_total_spend": 0.369802
+    },
+    {
+     "decile": 9,
+     "gbp_per_year": 130.5,
+     "pct_of_total_spend": 0.354901
+    },
+    {
+     "decile": 10,
+     "gbp_per_year": 135.3,
+     "pct_of_total_spend": 0.284095
+    }
+   ],
+   "aggregate_gbp_bn_per_year": 3.16,
+   "realised_energy_to_tca_ratio": 10.0
+  },
+  "tca_revised": {
+   "basis": "$536.54 per household converted to pounds, food market only, over the authors' three years (2020-2023), which include the pre-entry year (Bakker et al., 3 March 2026 working paper).",
+   "cumulative_per_household": 413.0,
+   "window_years": 3.0,
+   "all_households_gbp_per_year": 137.7,
+   "scale_on_end_state": 0.532,
+   "per_decile": [
+    {
+     "decile": 1,
+     "gbp_per_year": 103.4,
+     "pct_of_total_spend": 0.634798
+    },
+    {
+     "decile": 2,
+     "gbp_per_year": 112.2,
+     "pct_of_total_spend": 0.622919
+    },
+    {
+     "decile": 3,
+     "gbp_per_year": 124.8,
+     "pct_of_total_spend": 0.653877
+    },
+    {
+     "decile": 4,
+     "gbp_per_year": 133.2,
+     "pct_of_total_spend": 0.588991
+    },
+    {
+     "decile": 5,
+     "gbp_per_year": 128.8,
+     "pct_of_total_spend": 0.534872
+    },
+    {
+     "decile": 6,
+     "gbp_per_year": 150.5,
+     "pct_of_total_spend": 0.533963
+    },
+    {
+     "decile": 7,
+     "gbp_per_year": 143.9,
+     "pct_of_total_spend": 0.484229
+    },
+    {
+     "decile": 8,
+     "gbp_per_year": 149.8,
+     "pct_of_total_spend": 0.458589
+    },
+    {
+     "decile": 9,
+     "gbp_per_year": 161.8,
+     "pct_of_total_spend": 0.44011
+    },
+    {
+     "decile": 10,
+     "gbp_per_year": 167.7,
+     "pct_of_total_spend": 0.352304
+    }
+   ],
+   "aggregate_gbp_bn_per_year": 3.92,
+   "realised_energy_to_tca_ratio": 8.1,
+   "cumulative_per_household_usd": 536.54,
+   "usd_per_gbp": 1.299
   }
  }
 }

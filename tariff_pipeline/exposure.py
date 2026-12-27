@@ -25,13 +25,44 @@ Committee EPD report):
 - autos (SIC 29): 25%, reduced to 10% under the EPD on a 100,000-vehicle
   quota (8 May 2025; 25% above quota) — the EPD rate here is a quota-blended
   effective rate;
-- steel (SIC 24): 25%, with conditional EPD relief (implementation was
-  partial; parameterised). CAVEAT: ~80% of UK steel exports go to the EU
-  (UK Steel), so the steel cell is more exposed to EU/UK safeguards than to
-  US tariffs — flag in the paper, not in the code.
-- pharmaceuticals (SIC 21): exempted (0%) for three years under the Dec 2025
-  deal, paid for through VPAG/NHS pricing — a fiscal/pricing channel, not an
-  employment channel; under ``full_tariff`` pharma faces the 10% baseline.
+- steel (SIC 24): 25% in both schedules. Proclamation 10896 set 25% from
+  12 March 2025; the proclamation of 3 June 2025 that raised the general rate
+  to 50% kept UK articles at 25% (clause 7,
+  https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/).
+  The EPD's steel quota is prospective only: Executive Order 14309 sec. 4
+  leaves it to be established "at a future time". CAVEAT: ~80% of UK steel
+  exports go to the EU (UK Steel), so the steel cell is more exposed to
+  EU/UK safeguards than to US tariffs — flag in the paper, not in the code.
+- pharmaceuticals (SIC 21) and refined petroleum (SIC 19): 0% in BOTH
+  schedules. Executive Order 14257 of 2 April 2025, sec. 3(b)(iv), exempts
+  from the 10% baseline the "products enumerated in Annex II to this order,
+  including copper, pharmaceuticals, semiconductors, lumber articles, certain
+  critical minerals, and energy and energy products" (90 FR 15041,
+  https://www.govinfo.gov/content/pkg/FR-2025-04-07/html/2025-06063.htm).
+  Annex II lists the medicament, vaccine and blood-product subheadings of
+  HTSUS 3001-3006, most drug substances of chapter 29, and the coke and
+  petroleum products of chapter 27
+  (https://www.whitehouse.gov/wp-content/uploads/2025/04/Annex-II.pdf). In
+  December 2025 the US confirmed 0% on UK pharmaceuticals for at least three
+  years
+  (https://www.gov.uk/government/news/landmark-uk-us-pharmaceuticals-deal-to-safeguard-medicines-access-and-drive-vital-investmentfor-uk-patients-and-businesses),
+  paid for through VPAG/NHS pricing — a fiscal/pricing channel, not an
+  employment channel.
+- aerospace (SIC 30, other transport equipment): 10% before the deal, 0%
+  under ``epd``: Executive Order 14309 sec. 3 lifts the baseline and metals
+  tariffs from UK products under the WTO Agreement on Trade in Civil Aircraft
+  (https://www.govinfo.gov/content/pkg/DCPD-202500699/html/DCPD-202500699.htm).
+  CAVEAT: SIC 30 is not all civil aircraft (it includes ships, rail and
+  military vehicles), so 0% overstates the relief.
+
+``full_tariff_pharma`` is the earlier schedule: pharma and petroleum at 10%.
+It is kept so that the correction can be quantified.
+
+Autos: Proclamation 10908 (25% from 3 April 2025) and Executive Order 14309
+sec. 2 (100,000 vehicles at 10% all-in).
+
+KNOWN SIMPLIFICATION: Annex II also exempts parts of SIC 16, 18, 20, 24 and
+26; a division-level rate cannot show that, and those divisions keep theirs.
 """
 
 from __future__ import annotations
@@ -46,14 +77,18 @@ BASELINE_TARIFF = 0.10
 AUTO_SIC = 29
 STEEL_SIC = 24
 PHARMA_SIC = 21
+PETROLEUM_SIC = 19
+AEROSPACE_SIC = 30
+#: Divisions outside the 10% baseline (Executive Order 14257, Annex II).
+ANNEX_II_EXEMPT_SICS = (PETROLEUM_SIC, PHARMA_SIC)
 
 #: EPD auto quota: 100,000 vehicles at 10%, 25% above. SMMT: 2024 US exports
 #: ~102k units, so the quota bites only marginally. This static scenario uses
 #: the in-quota 10%; realised above-quota volumes are outside the frozen input.
 EPD_AUTO_EFFECTIVE_RATE = 0.10
-#: EPD steel relief was conditional and delayed; 0.5 is an explicit scenario
-#: assumption that half of the 25% rate is relieved, not an implementation fact.
-EPD_STEEL_RELIEF_SHARE = 0.5
+#: Share of the 25% steel rate relieved by the EPD. Zero: the quota was only
+#: provided for (Executive Order 14309 sec. 4), and the UK rate stayed at 25%.
+EPD_STEEL_RELIEF_SHARE = 0.0
 
 #: Scenario anchors, not estimated coefficients. 0.4 reproduces the lower OBR
 #: export-demand anchor highlighted by the audit; 1.0 is the neutral central
@@ -70,7 +105,8 @@ DEFAULT_WAGE_BILL_INCIDENCE = 1.0
 # Backwards-compatible alias for scripts and third-party imports.
 DEFAULT_PASSTHROUGH = DEFAULT_WAGE_BILL_INCIDENCE
 
-TARIFF_SCENARIOS = ("full_tariff", "epd")
+#: ``full_tariff_pharma`` is the earlier schedule: pharma and petroleum at 10%.
+TARIFF_SCENARIOS = ("full_tariff", "full_tariff_pharma", "epd")
 
 #: The MEASURED scenario replaces elasticity x tariff with the realised
 #: per-division export fall (HMRC OTS outturn, May 2025 - Feb 2026 vs the
@@ -89,21 +125,27 @@ def tariff_rates(scenario: str) -> pd.Series:
     """US tariff rate per SIC division for a tariff scenario.
 
     ``full_tariff``: the pre-EPD schedule (10% baseline, 25% autos and steel,
-    pharma at the 10% baseline). ``epd``: deal-mitigated (autos at the quota
-    rate, steel partially relieved, pharma exempt).
+    pharma and petroleum exempt: Executive Order 14257 sec. 3(b)(iv), Annex II,
+    https://www.govinfo.gov/content/pkg/FR-2025-04-07/html/2025-06063.htm).
+    ``full_tariff_pharma``: the earlier schedule, pharma and petroleum at 10%.
+    ``epd``: deal-mitigated (autos at the quota rate, aerospace, pharma and
+    petroleum exempt, steel still at 25%).
     Returns a Series over the divisions in the packaged intensity table.
     """
     if scenario not in TARIFF_SCENARIOS:
         raise ValueError(f"unknown tariff scenario {scenario!r}; use one of {TARIFF_SCENARIOS}")
     divisions = load_us_export_intensity().index
     rates = pd.Series(BASELINE_TARIFF, index=divisions, dtype=float)
-    if scenario == "full_tariff":
+    if scenario in ("full_tariff", "full_tariff_pharma"):
         rates.loc[AUTO_SIC] = 0.25
         rates.loc[STEEL_SIC] = 0.25
+        if scenario == "full_tariff":
+            rates.loc[list(ANNEX_II_EXEMPT_SICS)] = 0.0
     else:  # epd
         rates.loc[AUTO_SIC] = EPD_AUTO_EFFECTIVE_RATE
         rates.loc[STEEL_SIC] = 0.25 * (1.0 - EPD_STEEL_RELIEF_SHARE)
-        rates.loc[PHARMA_SIC] = 0.0
+        rates.loc[AEROSPACE_SIC] = 0.0
+        rates.loc[list(ANNEX_II_EXEMPT_SICS)] = 0.0
     return rates
 
 

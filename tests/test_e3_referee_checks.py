@@ -119,7 +119,9 @@ def test_monthly_state_mix_scales_every_line_but_income_tax():
     swap = annual["income_tax"] - 0.5 * out_of_work["income_tax"]
     assert mixed[NET] == pytest.approx(0.5 * out_of_work[NET] - swap)
     # and the HBAI identity still holds, so the cushion split still sums
-    row = summarise(mixed, np.ones(3), -0.5 * out_of_work["employment_income"].sum())
+    row = summarise(
+        mixed, np.ones(3), -0.5 * out_of_work["employment_income"].sum(), np.arange(3)
+    )
     assert row["gross_vs_target"] == pytest.approx(1.0)
     assert sum(row["share_of_gross_loss_all_lines"].values()) == pytest.approx(
         row["cushioning_rate"]
@@ -333,15 +335,86 @@ def test_income_share_file_adds_up():
 def test_industry_table_rows_sum_to_the_scenario():
     from analysis import e3_industry_table
 
-    rows = e3_industry_table.build_rows(_result("e3_ashe"))
-    assert len(rows) == 23 and set(r["division"] for r in rows) == set(range(10, 33))
+    ashe = _result("e3_ashe")
+    rows = e3_industry_table.build_rows(ashe)
+    withheld = ashe["model"]["withheld_divisions"]["divisions"]
+    # every goods division but petroleum (19) and pharmaceuticals (21), exempt
+    single = {r["division"] for r in rows if r["division"] is not None}
+    assert single | set(withheld) == set(range(10, 33)) - {19, 21}
+    assert not single & set(withheld)
+    assert sum(r["divisions"] for r in rows) == 21
     assert sum(r["loss_share"] for r in rows) == pytest.approx(1.0)
     assert [r["gross_loss"] for r in rows] == sorted((r["gross_loss"] for r in rows), reverse=True)
     for r in rows:
-        assert r["shock"] == pytest.approx(r["tariff_rate"] * r["us_export_share"])
+        if r["division"] is not None:
+            assert r["shock"] == pytest.approx(r["tariff_rate"] * r["us_export_share"])
     total = e3_industry_table.pool(rows, "all")
+    # the published division figures are rounded, so the match is to 0.1 per cent
     assert total["gross_loss"] == pytest.approx(
-        _result("full_tariff_displacement")["target_gross_earnings_loss"], rel=1e-9
+        _result("full_tariff_displacement")["target_gross_earnings_loss"], rel=1e-3
     )
     tex = (ROOT / "results" / "table_e3_industry.tex").read_text()
     assert tex.count("\\\\") == 2 + e3_industry_table.TOP_ROWS + 2
+
+
+def test_no_published_division_rests_on_a_handful_of_records():
+    """The repository is public and the microdata are licensed."""
+    from analysis.ashe_validation import MIN_RECORDS
+
+    ashe, industry = _result("e3_ashe"), _result("e3_industry")
+    assert "max_earnings" not in json.dumps(ashe)
+    model = ashe["model"]
+    withheld = model["withheld_divisions"]
+    assert len(withheld["divisions"]) >= 2  # one alone could be found by subtraction
+    for group in [*model["by_division"].values(), withheld, *industry["rows"]]:
+        assert group["records"] >= MIN_RECORDS
+    for m in model["by_division"].values():
+        assert m["median"] % 100 == 0 and m["wage_bill"] % 1_000_000 == 0
+    for edition in ashe["ashe"].values():
+        for j in withheld["divisions"]:
+            row = edition["by_division"][str(j)]
+            assert row["model_over_ashe_mean"] is None and row["model_over_ashe_median"] is None
+
+
+def test_withholding_covers_one_or_several_small_divisions():
+    from analysis.ashe_validation import disclose
+
+    def division(records):
+        return {
+            "shock": 0.01, "records": records, "employees": 1234.0, "wage_bill": 4.56e7,
+            "mean": 36953.0, "median": 30123.4, "share_above_higher_rate": 0.12345,
+        }
+
+    def published(counts):
+        model = {j: division(n) for j, n in counts.items()}
+        overall = {"employee_weighted": {"median": 30123.4}}
+        out = disclose({"model": {"overall": overall, "by_division": model}, "ashe": {}})["model"]
+        return set(out["by_division"]), out["withheld_divisions"]
+
+    kept, pooled = published({1: 50, 2: 2, 3: 16})
+    assert kept == {1} and pooled["divisions"] == [2, 3] and pooled["records"] == 18
+    kept, pooled = published({1: 50, 2: 4, 3: 8, 4: 30})
+    assert kept == {1, 4} and pooled["divisions"] == [2, 3]
+    kept, pooled = published({1: 50, 2: 40})
+    assert kept == {1, 2} and pooled is None
+
+
+def test_single_draws_are_summarised_before_they_are_written():
+    """One Bernoulli draw rests on a few dozen records, so none is published."""
+    from analysis.run_scenarios import summarise_draws
+
+    for path in (ROOT / "results").glob("*.json"):
+        payload = json.loads(path.read_text())
+        assert not (isinstance(payload, dict) and payload.get("draws")), path.name
+
+    draw = {"affected_records": 40, "effective_loss_records": 5.0, "max_record_loss_share": 0.4}
+    draws = [
+        {**draw, "cushioning_rate": 0.2, "gross_earnings_loss": 1e9, "net_disposable_loss": 8e8},
+        {**draw, "cushioning_rate": 0.4, "gross_earnings_loss": 3e9, "net_disposable_loss": 1.8e9},
+    ]
+    out = summarise_draws({"n_draws": 2, "draws": draws})
+    assert "draws" not in out and out["n_draws"] == 2
+    rate = out["draw_summary"]["cushioning_rate"]
+    assert rate["mean"] == pytest.approx(0.3)
+    assert rate["pooled"] == pytest.approx(1 - 2.6 / 4)  # ratio of means, not mean of ratios
+    assert summarise_draws({"draws": []}) == {"draws": []}

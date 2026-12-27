@@ -9,8 +9,8 @@ House style follows the sibling PolicyEngine paper (uk-ai-study/analysis/
 figstyle.py): the same serif type, the same PolicyEngine brand hues, the same
 axis-title conventions, so the two papers read as a family.
 
-Canvas: every figure is saved at exactly 6.3in wide (the manuscript text
-width) at 300 dpi, with explicit margins -- never `bbox_inches="tight"`,
+Canvas: every figure is saved as vector PDF at exactly WIDTH inches, with
+explicit margins -- never `bbox_inches="tight"`,
 which would silently inflate the canvas past the text width and shrink the
 type when the figure is included at \\textwidth.
 
@@ -56,8 +56,8 @@ RESULTS = Path(__file__).resolve().parent.parent / "results" / "results.json"
 # --- Style: imported VERBATIM from the sibling AI-study paper's figstyle
 # (figstyle.py, copied from uk-ai-study/analysis/figstyle.py), so palette,
 # typography, rcParams and axis conventions are the PolicyEngine schema by
-# construction.  The only local overrides are manuscript layout: a fixed
-# 6.3in text-width canvas (no tight bbox) and 300 dpi for print.
+# construction.  The local overrides are for print: a fixed canvas (no tight
+# bbox), vector output and darker axis text.
 from figstyle import (  # noqa: F401
     BLUE, GREEN, TEAL, BLUE_LIGHT, BLUE_PRESSED, DARKEST_BLUE, DARK_GRAY,
     GRAY, MEDIUM_DARK_GRAY, LIGHT_GRAY, INK, INK2, MUTED, GRID, BASELINE,
@@ -65,15 +65,20 @@ from figstyle import (  # noqa: F401
 )
 from figstyle import apply_style as _figstyle_apply
 
-DPI = 200  # matches figstyle (AI-study convention)
-WIDTH = 8.0  # AI-paper canvas width (figstyle SINGLE); LaTeX scales to text width
+WIDTH = 7.0  # LaTeX scales to the 6.3in text width, so type prints at 90%
 
 _SERIF = ["Roboto Serif", "Roboto Slab", "Source Serif Pro", "DejaVu Serif"]
 
 
 def apply_style() -> None:
     _figstyle_apply()
-    plt.rcParams["hatch.linewidth"] = 0.6
+    plt.rcParams.update({
+        "hatch.linewidth": 0.6,
+        "pdf.fonttype": 42,          # embed TrueType, as journals ask
+        "axes.labelcolor": INK,      # darker than house grey, for print
+        "xtick.labelcolor": INK2,
+        "ytick.labelcolor": INK2,
+    })
 
 
 #: The decile-table figures use ONS Family Spending deciles, not HBAI ones.
@@ -97,12 +102,12 @@ def note(fig, text, y=0.015):
 def save(fig, name):
     """Save at exactly WIDTH inches, AI-schema layout (tight_layout with a
     reserved bottom strip for the source note)."""
-    path = HERE / name
+    path = (HERE / name).with_suffix(".pdf")  # vector, for print
     if getattr(fig, "_has_note", False):
         fig.tight_layout(rect=(0.005, 0.14, 0.995, 0.995))
     else:
         fig.tight_layout()
-    fig.savefig(path, dpi=DPI)
+    fig.savefig(path, metadata={"CreationDate": None})
     plt.close(fig)
     w, h = fig.get_size_inches()
     assert abs(w - WIDTH) < 1e-9, f"{name} is {w}in wide"
@@ -227,7 +232,7 @@ def fig_incidence_profile(d: Data):
                     annotation_clip=False)
     # Bottom-decile values, placed above-right of the D1 marker.
     for yv, txt in (
-        (d.en_real_pct[0], f"{d.en_real_pct[0]:.1f}%"),
+        (d.en_real_pct[0], f"{d.en_real_pct[0]:.2f}%"),
         (d.tca_win_pct[0], f"{d.tca_win_pct[0]:.2f}%"),
         (d.ceta_pct[0], f"{d.ceta_pct[0]:.3f}%"),
     ):
@@ -243,7 +248,7 @@ def fig_incidence_profile(d: Data):
     decile_ax(ax, "Burden or gain, % of spending (log scale)")
     ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.175),
               fontsize=7.6, columnspacing=1.2, handlelength=2.6)
-    save(fig, "fig_incidence_profile.png")
+    save(fig, "fig_incidence_profile.pdf")
 
 
 # ---------------------------------------------------------------------------
@@ -282,7 +287,7 @@ def fig_energy_epg(d: Data):
     ax.set_xlim(0.4, 10.6)
     ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.165),
               fontsize=7.6, columnspacing=1.2)
-    save(fig, "fig_energy_epg.png")
+    save(fig, "fig_energy_epg.pdf")
 
 
 # ---------------------------------------------------------------------------
@@ -293,10 +298,10 @@ def fig_budget_shares(d: Data):
     fig.subplots_adjust(left=0.125, right=0.885, top=0.925, bottom=0.30)
 
     series = [
-        ("Food & non-alcoholic beverages (FYE2022)", d.share_food, GREEN, "-", "s",
+        ("Food & non-alcoholic beverages (FYE 2022)", d.share_food, GREEN, "-", "s",
          GREEN, 0),
-        ("Electricity & gas (FYE2022)", d.share_energy, BLUE, "-", "o", BLUE, 7),
-        ("Clothing & footwear (FYE2025)", d.share_clothing, TEAL, "--", "^", "white",
+        ("Electricity & gas (FYE 2022)", d.share_energy, BLUE, "-", "o", BLUE, 7),
+        ("Clothing & footwear (FYE 2025)", d.share_clothing, TEAL, "--", "^", "white",
          -8),
     ]
     for label, y, color, ls, marker, mfc, dy in series:
@@ -312,9 +317,9 @@ def fig_budget_shares(d: Data):
 
     decile_ax(ax, "Share of total household spending (%)")
     ax.set_ylim(0, 17.5)
-    ax.set_xlim(0.25, 10.4)
+    ax.set_xlim(0.05, 10.4)
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.175), fontsize=7.6)
-    save(fig, "fig_budget_shares.png")
+    save(fig, "fig_budget_shares.pdf")
 
 
 # ---------------------------------------------------------------------------
@@ -353,7 +358,7 @@ def fig_uprating_lag(d: Data):
                               alpha=0.85))
 
     ax.legend(ncol=1, loc="upper center", bbox_to_anchor=(0.5, -0.155), fontsize=7.6)
-    save(fig, "fig_uprating_lag.png")
+    save(fig, "fig_uprating_lag.pdf")
 
 
 # ---------------------------------------------------------------------------
@@ -448,7 +453,7 @@ def fig_episode_map(d: Data):
               bbox_to_anchor=(0.5, -0.005), fontsize=7.4,
               handletextpad=0.9, columnspacing=1.6, labelspacing=1.25,
               frameon=False)
-    save(fig, "fig_episode_map.png")
+    save(fig, "fig_episode_map.pdf")
 
 
 # ---------------------------------------------------------------------------
@@ -510,7 +515,7 @@ def write_tables(d: Data):
     A("Ratios are computed on unrounded values, so they may differ from the")
     A("displayed cells in the last digit. $^{\\dagger}$~UK--India ratio is on the \\%-of-spending basis (\\pounds\\ gains are")
     A("not comparable across deciles). Spending bases: ONS Family Spending")
-    A("workbook~1, sheet 3.1E, FYE2022 vintage (TCA, energy) and FYE2025 vintage (UK--India agreement).")
+    A("workbook~1, sheet 3.1E, FYE~2022 vintage (TCA, energy) and FYE~2025 vintage (UK--India agreement).")
     A("\\end{minipage}")
     A("\\end{table}")
     A("")
@@ -554,10 +559,10 @@ def write_tables(d: Data):
     A("\\vspace{2pt}")
     A("\\begin{minipage}{\\linewidth}\\footnotesize")
     A("\\emph{Notes.} Type distinguishes a policy instrument from a")
-    A("market price imported through the terms of trade. E3's consumer-price effect is exactly zero (the UK imposed no")
+    A("market price imported through the terms of trade. E3's consumer-price effect is zero in the scenario (the UK imposed no")
     A("retaliatory tariffs), so its household incidence runs through earnings alone.")
     A("$^{w}$~the \\emph{estimation} window of the cited study; the TCA itself")
-    A("entered into force in January 2021.")
+    A("applied provisionally from 1 January 2021 and entered into force on 1 May 2021.")
     A("\\end{minipage}")
     A("\\end{table}")
     A("")

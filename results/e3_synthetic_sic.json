@@ -1,0 +1,49 @@
+{
+  "period": 2026,
+  "scenario": "full_tariff",
+  "population": "persons with positive employment income",
+  "min_cell_records": 10,
+  "synthetic_excluded": {
+    "column": "household_is_spi_synthetic",
+    "household_records_excluded": 38343,
+    "household_records_kept": 39525,
+    "household_weight_share_excluded": 0.3978762578784466,
+    "method": "synthetic households given zero weight and left out of record counts; remaining household weights scaled to the original total. Same simulations as the full sample. Poverty lines stay at the full-sample baseline; deciles and the Gini are recomputed on the kept households."
+  },
+  "synthetic": {
+    "employee_records": 39792,
+    "employees_weighted": 12670617.582972968,
+    "share_known_division": 0.9673871958775132,
+    "share_known_division_unweighted": 0.9643395657418576,
+    "share_in_shocked_divisions": 0.06134660539955308,
+    "share_of_gross_loss": 0.44258992439292455,
+    "share_by_sic_group": {
+      "agriculture_mining_01_09": 0.016617620064766556,
+      "manufacturing_10_33": 0.07253880945752973,
+      "utilities_construction_35_43": 0.05630693549340808,
+      "trade_45_47": 0.10900332208460937,
+      "services_49_99": 0.7129205087771997
+    }
+  },
+  "survey": {
+    "employee_records": 32023,
+    "employees_weighted": 16958559.174961563,
+    "share_known_division": 0.9597897915488427,
+    "share_known_division_unweighted": 0.9665865159416669,
+    "share_in_shocked_divisions": 0.07108492066970533,
+    "share_of_gross_loss": 0.5574100756070752,
+    "share_by_sic_group": {
+      "agriculture_mining_01_09": 0.007625690746992585,
+      "manufacturing_10_33": 0.08152719657442727,
+      "utilities_construction_35_43": 0.067786135392635,
+      "trade_45_47": 0.10551182350639064,
+      "services_49_99": 0.6973389453283972
+    }
+  },
+  "provenance": {
+    "policyengine_version": "6.31.4",
+    "model_version": "3.11.1",
+    "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+    "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
+  }
+}

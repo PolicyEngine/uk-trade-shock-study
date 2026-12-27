@@ -86,34 +86,30 @@ every run.
 
 ## 5. E2 — Energy 2022–23 (declared price vector)
 
-- Declared cap levels (Ofgem, typical dual-fuel annual bill): winter 2021-22
-  cap **£1,277**; Oct 2022 cap **£3,549**; Energy Price Guarantee **£2,500**.
-- Price factors applied to spending, on FINANCIAL-YEAR mean caps (the
-  point-to-point convention below is superseded, kept only as a labelled
-  variant): base (1,138+1,277)/2 = 1,208; counterfactual
-  (1,971+3,549)/2 = 2,760; realised (1,971+2,500)/2 = 2,236. Gross =
-  **+128.6%**; net-of-EPG = **+85.1%**.
+- Declared cap levels (Ofgem, typical dual-fuel annual bill): **£1,138**
+  (April 2021), **£1,277** (October 2021), **£1,971** (April 2022),
+  **£3,549** (October 2022), **£4,279** (January 2023); Energy Price
+  Guarantee **£2,500** from October 2022.
+- Price factors use financial-year means of the quarterly caps weighted by
+  the model's consumption profile (35.6% April-September, 29.7%
+  October-December, 34.7% January-March): base £1,227 (2021-22),
+  counterfactual £3,240 (the caps Ofgem set, including £4,279 for
+  January-March 2023), realised £2,311 (the Guarantee's £2,500 from
+  October). Gross = **+163.9%**; net of the Guarantee = **+88.3%**. Equal
+  weights and the October cap held through March are labelled variants.
 - Spend base: FYE2022 COICOP 4.4.1 electricity + 4.4.2 gas (other fuels
   4.4.3 excluded — not covered by the cap). FYE2022 (Apr 2021–Mar 2022) is
-  the pre-shock vintage the task prescribes; no deflation needed. ASSUMPTION:
-  that vintage's spend reflects the £1,277 base cap. In fact it straddles the
-  £1,138 (summer 2021) and £1,277 (winter 2021-22) caps, so the base is
-  slightly *under* £1,277-consistent levels → the £ shock is slightly
-  understated, symmetrically in gross and net.
+  the pre-shock vintage the task prescribes; no deflation needed. It spans
+  the same months as the base price, the 2021-22 mean of the £1,138 and
+  £1,277 caps, so the spend base and the price base are aligned.
 - ASSUMPTION: fixed quantities (no demand response), 100% pass-through of cap
   ratios to bills — an upper-bound price-incidence convention.
-- EPG **discretionary cushioning share** on the FY basis =
-  (2,760−2,236)/(2,760−1,208) = **33.8%**, constant across deciles by
-  construction; the point-to-point cap ratio (3,549−2,500)/(3,549−1,277)
-  = 46.2% is retained as a labelled variant and not used further.
-- Cross-check (context anchor, not calibration): our six-month aggregate
-  cushion ≈ £15.6bn (FY-mean basis; the FY-mean caps already average the
-  Guarantee's six months over the year, so the FY aggregate is the six-month
-  effect at annual spending; an earlier version halved it again and reported
-  £7.8bn) vs the OBR's £27bn lifetime EPG costing (March 2023 EFO). Lower because OBR priced the
-  EPG against the higher caps then expected for Jan–Jun 2023 (~£4,300+) over
-  a longer window; same order of magnitude. £47bn = OBR total energy price
-  subsidies anchor, also recorded.
+- EPG cushioning share = (3,240-2,311)/(3,240-1,227) = **46.1%**, constant
+  across deciles by construction.
+- Cross-check (context, not calibration): the cushion is £27.2bn on the
+  published tables and £26.9bn on household records, against £20.3bn paid
+  for 2022-23 in the department's accounts. The paper brackets the rates by
+  reading the gap as lower energy use or as lower prices.
 
 ## 6. E3 — US tariffs 2025 (zero consumer row + declared imports)
 
@@ -121,8 +117,8 @@ every run.
   stage is literally zero at every decile** (explicit zero row).
 - Earnings side: computed by the tariff pipeline (`analysis/run_scenarios.py`,
   `analysis/emit_e3_constants.py`) on the certified Microcosm UK 2024-25
-  dataset at 2026 (20 assignment draws for displacement; 3 for the wage-cut
-  scenario, which is deterministic up to UC take-up redraws). The gross
+  dataset at 2026 (displacement as the exact expectation over independent
+  job losses; Universal Credit take-up mixed exactly on both margins). The gross
   shock and the two cushioning rates are read from
   `results/e3_constants.json`, the source of record for the
   `\MsUSTariff…` macros; no values are hard-coded here.
@@ -186,9 +182,9 @@ structure no longer earned its row. History retains the implementation.
 
 ## 11. Determinism
 
-Two consecutive runs produce byte-identical `results/results.json` and
-`results/generated_multishock.tex` (`run1.sha` = `run2.sha`, recorded in the
-pipeline root).
+`make test` re-runs the first pass and fails if `results/results.json` or
+`results/generated_multishock.tex` changes
+(`tests/test_paper.py::test_first_pass_reproduces_committed_results`).
 
 ## Known gaps for a licensed-data / second-pass version
 
@@ -196,8 +192,7 @@ pipeline root).
   proper income denominators (unequivalised household income by decile).
 - E1: replace the linear phase-in with the published monthly Brexit-NTB
   price path; deflate the spend base to Dec-2019 prices.
-- E2: prepayment/standard-credit tariff differences, EBSS £400 rebate and
-  demand response (the household stage models the Guarantee, Bills Support Scheme, Council Tax rebate and Cost of Living Payments).
+- E2: prepayment/standard-credit tariff differences and demand response (the household stage models the Guarantee, Bills Support Scheme, Council Tax rebate and Cost of Living Payments).
 - E4: DBT's own consumer-surplus incidence, VAT interactions, household
   textiles in COICOP 5.2.
 - Module 2: full benefit-unit modelling (housing element, LHA freeze,
@@ -213,18 +208,19 @@ stack sensitivity grid, fine sweep, January-2023-cap path variant),
 bootstrap), `vintage_and_tca.py` (two-vintage rulebook run with all
 input columns copied to 2022; TCA food second stage), `ceta_second_stage.py`
 (India gains on household records), `mpc_welfare.py` (MPC-weighted demand,
-Atkinson welfare). All write generated `.tex` to `results/` and copy to
+Atkinson welfare), `household_cushion.py` (support against energy cost
+household by household). All write generated `.tex` to `results/` and copy to
 `paper/`; paper/pipeline sync is verifiable by diff (`make test` checks it).
 
-Model and data: policyengine.py 6.20.0 (`policyengine[uk]==6.20.0`,
-policyengine-uk 2.174.1), every simulation built with
+Model and data: policyengine.py 6.31.4 (`policyengine[uk]==6.31.4`,
+policyengine-uk 3.11.1), every simulation built with
 `policyengine.uk.managed_microsimulation()` (see
 `uk_trade_shock_study/microcosm.py`). Input dataset: the certified
 Microcosm UK 2024-25 build
-`microcosm-uk-2024-25-national-20261107T020434Z-eeb6093e`,
-SHA256 `0a9b77db1c0dee2693cb2d47bad68da34cb662916eee4829942bcd45de581f25`;
-78,181 household records; household weights 29.0m against an ONS count of
-28.4m (2.1% above); person weights 69.0m. Private Hugging Face repository:
+`uk-frs-calibration-attempt-20261219T200441Z-ec078bb0`,
+SHA256 `50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b`;
+77,868 household records; household weights 29.0m against an ONS count of
+28.4m (2.1% above); person weights 69.1m. Private Hugging Face repository:
 `HUGGING_FACE_TOKEN` (or a saved `huggingface-cli login`) is required;
 `make second-stage` and `make grid` take no `DATASET` argument.
 

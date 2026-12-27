@@ -53,7 +53,7 @@ def test_table_has_a_rebase_below_the_papers_and_agrees_with_the_pinned_grid():
                   "cushion_pct_d10"):
             assert t[k] == pytest.approx(c[k], abs=0.051), (c, k)
     table = (RESULTS / "table_grid.tex").read_text()
-    assert table.index("0.600 &") < table.index("(paper)")
+    assert table.index("0.600 &") < table.index("(central)")
     assert "Max decile" in table
 
 

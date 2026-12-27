@@ -55,6 +55,7 @@ from pathlib import Path
 import numpy as np
 
 from tariff_pipeline.exposure import load_us_export_intensity, sector_earnings_shocks
+from uk_trade_shock_study.microcosm import release_pins
 from tariff_pipeline.runner import _baseline_and_persons, _weighted_median, json_value
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,6 +97,8 @@ TABLE_NAME = "ASHE Table 4.7a: Annual pay - Gross (GBP) - For all employee jobs,
 PERCENTILES = (10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90)
 #: Records dropped in the "without the largest records" robustness mean.
 TOP_RECORDS_DROPPED = 10
+#: Fewest records a published division statistic may rest on.
+MIN_RECORDS = 10
 
 
 def _number(cell) -> float | None:
@@ -229,6 +232,83 @@ def compare(model: dict[int, dict], ashe: dict[int, dict], factor: float, thresh
     }
 
 
+def disclose(out: dict) -> dict:
+    """The version of the results that may be published.
+
+    The repository is public and the microdata are licensed, so statistics for
+    a division with fewer than MIN_RECORDS records are withheld. If only one
+    division falls below the floor, the next smallest is withheld too, because
+    the total less the rest would otherwise give the figure back. The withheld
+    divisions are published together as one pooled group. Division figures are
+    rounded, which also stops an exact weighted median (one record's pay) or an
+    exact total being worked out. Aggregates are computed before this step.
+    """
+    model = out["model"]["by_division"]
+    small = sorted(j for j in model if model[j]["records"] < MIN_RECORDS)
+    if len(small) == 1:
+        rest = [j for j in model if j not in small]
+        small = sorted(small + [min(rest, key=lambda j: model[j]["records"])])
+
+    def rounded(m: dict) -> dict:
+        return {
+            **m,
+            "employees": round(m["employees"], -2),
+            "wage_bill": round(m["wage_bill"], -6),
+            "mean": round(m["mean"], -2),
+            "median": round(m["median"], -2),
+            "share_above_higher_rate": round(m["share_above_higher_rate"], 3),
+        }
+
+    published = {j: rounded(m) for j, m in model.items() if j not in small}
+    pooled = None
+    if small:
+        employees = sum(model[j]["employees"] for j in small)
+        wage_bill = sum(model[j]["wage_bill"] for j in small)
+        pooled = {
+            "divisions": [int(j) for j in small],
+            "records": sum(model[j]["records"] for j in small),
+            "employees": round(employees, -2),
+            "wage_bill": round(wage_bill, -6),
+            "mean": round(wage_bill / employees, -2),
+            "gross_loss": round(sum(model[j]["shock"] * model[j]["wage_bill"] for j in small), -5),
+        }
+    ratios = ("model_over_ashe_mean", "model_over_ashe_median")
+    editions = {}
+    for name, edition in out["ashe"].items():
+        rows = {}
+        for j, row in edition["by_division"].items():
+            rows[j] = {
+                **row,
+                **{
+                    k: None if row[k] is None or j in small else round(row[k], 2)
+                    for k in ratios
+                },
+            }
+        # exact coverage would give a withheld division's employees back
+        edition = {
+            k: {**v, "weight_covered": round(v["weight_covered"], 2)}
+            if isinstance(v, dict) and "weight_covered" in v
+            else v
+            for k, v in edition.items()
+        }
+        editions[name] = {**edition, "by_division": rows}
+    overall = {
+        k: {**v, "median": round(v["median"], -2)} if isinstance(v, dict) else v
+        for k, v in out["model"]["overall"].items()
+    }
+    model_out = {
+        "overall": overall,
+        "by_division": published,
+        "withheld_divisions": pooled,
+        "disclosure_note": (
+            f"Divisions with fewer than {MIN_RECORDS} records are withheld, with the next "
+            "smallest if only one falls below, and published as one group. Division figures "
+            "are rounded: employees and pay to 100, wage bills to 1 million, ratios to 0.01."
+        ),
+    }
+    return {**out, "model": model_out, "ashe": editions}
+
+
 def main() -> None:
     _, baseline, persons = _baseline_and_persons(None, None, PERIOD)
     weight = persons["weight"].to_numpy(dtype=float)
@@ -301,7 +381,6 @@ def main() -> None:
             f"loss_share_of_{TOP_RECORDS_DROPPED}_largest_loss_records": float(
                 loss[~keep].sum() / loss.sum()
             ),
-            "max_earnings": float(e.max()),
         },
     }
 
@@ -363,13 +442,13 @@ def main() -> None:
     }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "e3_ashe.json").write_text(
-        json.dumps(json_value(out), indent=2, allow_nan=False) + "\n"
+        json.dumps(json_value({**disclose(out), "provenance": release_pins()}), indent=2, allow_nan=False) + "\n"
     )
 
     bench = editions[BENCHMARK]
     print(f"{'div':>3} {'n':>5} {'s%':>5} {'model mean':>10} {'ASHE mean':>10} "
           f"{'model med':>10} {'ASHE med':>10} {'HR% model':>9}")
-    for j, m in model.items():
+    for j, m in disclose(out)["model"]["by_division"].items():
         a = bench["by_division"][j]
         fmt = lambda x: f"{x:10,.0f}" if x is not None else f"{'--':>10}"
         print(f"{j:>3} {m['records']:>5} {100 * m['shock']:5.2f} {fmt(m['mean'])} "

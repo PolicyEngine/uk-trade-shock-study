@@ -1,10 +1,16 @@
 {
+ "provenance": {
+  "policyengine_version": "6.31.4",
+  "model_version": "3.11.1",
+  "certified_data_build_id": "uk-frs-calibration-attempt-20261219T200441Z-ec078bb0",
+  "certified_data_artifact_sha256": "50541929dab9bcab378b77fb57744457be1b250630111f2abf585a50d831fc1b"
+ },
  "rule_year": 2022,
  "inputs_deflated": true,
  "applied_uprating_pct": 3.1,
  "counterfactual_uprating_pct": 10.100000000000001,
  "parameter_factor": 1.067895,
- "parameters_changed": 96,
+ "parameters_changed": 97,
  "index_changed": {
   "parameter": "gov.economic_assumptions.indices.september_cpi_uprating",
   "value_2022": 1.29323,
@@ -30,6 +36,13 @@
    "value_2021": 117.4,
    "value_2022": 121.05,
    "counterfactual_2022": 129.26871968962175,
+   "model_metadata_cpi_uprated": false,
+   "selected_by": "3.1% ratio"
+  },
+  "gov.dwp.ESA.income.couple_pensioner_premium": {
+   "value_2021": 152.9,
+   "value_2022": 157.65,
+   "counterfactual_2022": 168.35368574199808,
    "model_metadata_cpi_uprated": false,
    "selected_by": "3.1% ratio"
   },
@@ -739,6 +752,7 @@
   "gov.dwp.ESA.income.amount_18_24",
   "gov.dwp.ESA.income.amount_over_25",
   "gov.dwp.ESA.income.couple",
+  "gov.dwp.ESA.income.couple_pensioner_premium",
   "gov.dwp.JSA.contrib.amount_18_24",
   "gov.dwp.JSA.contrib.amount_over_25",
   "gov.dwp.housing_benefit.allowances.couple.aged",
@@ -760,126 +774,124 @@
   "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG"
  ],
  "benefit_base_gbp_bn": 252.53,
- "lag_cost_gbp_bn": 15.58,
- "lag_cost_pct_of_base": 6.17,
- "state_pension_gbp_bn": 7.78,
- "non_state_pension_gbp_bn": 7.8,
- "pensioner_benefits_gbp_bn": 8.71,
- "working_age_and_other_gbp_bn": 6.87,
- "household_benefits_change_gbp_bn": 15.64,
- "household_net_income_change_gbp_bn": 15.31,
+ "lag_cost_gbp_bn": 15.71,
+ "lag_cost_pct_of_base": 6.22,
+ "state_pension_gbp_bn": 7.74,
+ "non_state_pension_gbp_bn": 7.97,
+ "pensioner_benefits_gbp_bn": 8.67,
+ "working_age_and_other_gbp_bn": 7.04,
+ "household_benefits_change_gbp_bn": 15.79,
+ "household_net_income_change_gbp_bn": 15.51,
  "benefits_that_did_not_move": [
-  "housing_benefit",
-  "esa_income",
   "winter_fuel_allowance"
  ],
  "state_pension_parts": {
   "basic_state_pension": {
-   "baseline_gbp_bn": 65.759,
-   "change_gbp_bn": 4.465
+   "baseline_gbp_bn": 65.688,
+   "change_gbp_bn": 4.46
   },
   "new_state_pension": {
-   "baseline_gbp_bn": 27.461,
-   "change_gbp_bn": 1.864
+   "baseline_gbp_bn": 27.58,
+   "change_gbp_bn": 1.873
   },
   "additional_state_pension": {
-   "baseline_gbp_bn": 21.317,
-   "change_gbp_bn": 1.447
+   "baseline_gbp_bn": 20.663,
+   "change_gbp_bn": 1.403
   }
  },
  "reported_amount_add_on": {
   "components_gbp_bn": {
-   "esa_income": 0.239,
+   "esa_income": 0.223,
    "jsa_income": 0.002
   },
-  "total_gbp_bn": 0.24,
-  "lag_cost_with_add_on_gbp_bn": 15.82,
-  "state_pension_with_add_on_gbp_bn": 7.78,
-  "non_state_pension_with_add_on_gbp_bn": 8.04,
+  "total_gbp_bn": 0.23,
+  "lag_cost_with_add_on_gbp_bn": 15.93,
+  "state_pension_with_add_on_gbp_bn": 7.74,
+  "non_state_pension_with_add_on_gbp_bn": 8.2,
   "note": "not a rules result: reported-amount components the parameter reform cannot reach, scaled mechanically by 6.79% with no taper or eligibility response"
  },
  "by_benefit": {
   "universal_credit": {
-   "baseline_gbp_bn": 62.667,
-   "counterfactual_gbp_bn": 66.18,
-   "change_gbp_bn": 3.514,
-   "change_pct": 5.61
+   "baseline_gbp_bn": 63.69,
+   "counterfactual_gbp_bn": 67.373,
+   "change_gbp_bn": 3.683,
+   "change_pct": 5.78
   },
   "pension_credit": {
-   "baseline_gbp_bn": 5.297,
-   "counterfactual_gbp_bn": 5.713,
-   "change_gbp_bn": 0.416,
+   "baseline_gbp_bn": 5.27,
+   "counterfactual_gbp_bn": 5.683,
+   "change_gbp_bn": 0.413,
    "change_pct": 7.84
   },
   "tax_credits": {
-   "baseline_gbp_bn": 0.331,
-   "counterfactual_gbp_bn": 0.359,
-   "change_gbp_bn": 0.028,
-   "change_pct": 8.45
+   "baseline_gbp_bn": 0.168,
+   "counterfactual_gbp_bn": 0.183,
+   "change_gbp_bn": 0.015,
+   "change_pct": 9.13
   },
   "income_support": {
-   "baseline_gbp_bn": 0.099,
-   "counterfactual_gbp_bn": 0.105,
-   "change_gbp_bn": 0.007,
-   "change_pct": 6.86
+   "baseline_gbp_bn": 0.094,
+   "counterfactual_gbp_bn": 0.1,
+   "change_gbp_bn": 0.006,
+   "change_pct": 6.84
   },
   "housing_benefit": {
-   "baseline_gbp_bn": 7.404,
-   "counterfactual_gbp_bn": 7.404,
-   "change_gbp_bn": -0.001,
-   "change_pct": -0.01
+   "baseline_gbp_bn": 7.301,
+   "counterfactual_gbp_bn": 7.313,
+   "change_gbp_bn": 0.012,
+   "change_pct": 0.16
   },
   "jsa_income": {
-   "baseline_gbp_bn": 0.026,
-   "counterfactual_gbp_bn": 0.026,
+   "baseline_gbp_bn": 0.025,
+   "counterfactual_gbp_bn": 0.025,
    "change_gbp_bn": 0.0,
    "change_pct": 0.0
   },
   "esa_income": {
-   "baseline_gbp_bn": 3.526,
-   "counterfactual_gbp_bn": 3.526,
-   "change_gbp_bn": 0.0,
-   "change_pct": 0.0
+   "baseline_gbp_bn": 3.287,
+   "counterfactual_gbp_bn": 3.289,
+   "change_gbp_bn": 0.002,
+   "change_pct": 0.05
   },
   "state_pension": {
-   "baseline_gbp_bn": 114.537,
-   "counterfactual_gbp_bn": 122.313,
-   "change_gbp_bn": 7.777,
+   "baseline_gbp_bn": 113.978,
+   "counterfactual_gbp_bn": 121.714,
+   "change_gbp_bn": 7.735,
    "change_pct": 6.79
   },
   "child_benefit": {
-   "baseline_gbp_bn": 11.399,
-   "counterfactual_gbp_bn": 12.173,
-   "change_gbp_bn": 0.774,
+   "baseline_gbp_bn": 11.178,
+   "counterfactual_gbp_bn": 11.937,
+   "change_gbp_bn": 0.759,
    "change_pct": 6.79
   },
   "pip": {
-   "baseline_gbp_bn": 26.201,
-   "counterfactual_gbp_bn": 27.98,
-   "change_gbp_bn": 1.779,
+   "baseline_gbp_bn": 25.473,
+   "counterfactual_gbp_bn": 27.203,
+   "change_gbp_bn": 1.73,
    "change_pct": 6.79
   },
   "dla": {
-   "baseline_gbp_bn": 7.322,
-   "counterfactual_gbp_bn": 7.819,
-   "change_gbp_bn": 0.497,
+   "baseline_gbp_bn": 8.289,
+   "counterfactual_gbp_bn": 8.851,
+   "change_gbp_bn": 0.563,
    "change_pct": 6.79
   },
   "attendance_allowance": {
-   "baseline_gbp_bn": 7.625,
-   "counterfactual_gbp_bn": 8.142,
-   "change_gbp_bn": 0.518,
+   "baseline_gbp_bn": 7.656,
+   "counterfactual_gbp_bn": 8.175,
+   "change_gbp_bn": 0.52,
    "change_pct": 6.79
   },
   "carers_allowance": {
-   "baseline_gbp_bn": 3.948,
-   "counterfactual_gbp_bn": 4.216,
-   "change_gbp_bn": 0.268,
+   "baseline_gbp_bn": 3.968,
+   "counterfactual_gbp_bn": 4.237,
+   "change_gbp_bn": 0.269,
    "change_pct": 6.79
   },
   "winter_fuel_allowance": {
-   "baseline_gbp_bn": 2.149,
-   "counterfactual_gbp_bn": 2.149,
+   "baseline_gbp_bn": 2.156,
+   "counterfactual_gbp_bn": 2.156,
    "change_gbp_bn": 0.0,
    "change_pct": 0.0
   }
@@ -888,136 +900,136 @@
  "by_decile": [
   {
    "decile": 1,
-   "lag_gbp_per_household": 459.9,
-   "lag_with_reported_add_on_gbp_per_household": 467.4,
-   "counterfactual_energy_shock_gbp_per_household": 1800.8,
-   "lag_pct_of_energy_shock": 25.5,
-   "lag_with_add_on_pct_of_energy_shock": 26.0,
-   "col_payments_gbp_per_household": 429.6,
-   "col_minus_lag_gbp_per_household": -30.4,
-   "col_minus_lag_with_add_on_gbp_per_household": -37.8,
-   "lag_gbp_bn": 1.331
+   "lag_gbp_per_household": 480.3,
+   "lag_with_reported_add_on_gbp_per_household": 485.5,
+   "counterfactual_energy_shock_gbp_per_household": 1665.2,
+   "lag_pct_of_energy_shock": 28.8,
+   "lag_with_add_on_pct_of_energy_shock": 29.2,
+   "col_payments_gbp_per_household": 433.4,
+   "col_minus_lag_gbp_per_household": -46.9,
+   "col_minus_lag_with_add_on_gbp_per_household": -52.1,
+   "lag_gbp_bn": 1.392
   },
   {
    "decile": 2,
-   "lag_gbp_per_household": 704.9,
-   "lag_with_reported_add_on_gbp_per_household": 715.2,
-   "counterfactual_energy_shock_gbp_per_household": 1879.5,
-   "lag_pct_of_energy_shock": 37.5,
-   "lag_with_add_on_pct_of_energy_shock": 38.1,
-   "col_payments_gbp_per_household": 452.0,
-   "col_minus_lag_gbp_per_household": -252.8,
-   "col_minus_lag_with_add_on_gbp_per_household": -263.2,
-   "lag_gbp_bn": 2.046
+   "lag_gbp_per_household": 720.3,
+   "lag_with_reported_add_on_gbp_per_household": 730.5,
+   "counterfactual_energy_shock_gbp_per_household": 1871.6,
+   "lag_pct_of_energy_shock": 38.5,
+   "lag_with_add_on_pct_of_energy_shock": 39.0,
+   "col_payments_gbp_per_household": 465.9,
+   "col_minus_lag_gbp_per_household": -254.4,
+   "col_minus_lag_with_add_on_gbp_per_household": -264.6,
+   "lag_gbp_bn": 2.087
   },
   {
    "decile": 3,
-   "lag_gbp_per_household": 742.3,
-   "lag_with_reported_add_on_gbp_per_household": 754.0,
-   "counterfactual_energy_shock_gbp_per_household": 1812.8,
-   "lag_pct_of_energy_shock": 40.9,
-   "lag_with_add_on_pct_of_energy_shock": 41.6,
-   "col_payments_gbp_per_household": 472.7,
-   "col_minus_lag_gbp_per_household": -269.6,
-   "col_minus_lag_with_add_on_gbp_per_household": -281.3,
-   "lag_gbp_bn": 2.151
+   "lag_gbp_per_household": 736.4,
+   "lag_with_reported_add_on_gbp_per_household": 745.9,
+   "counterfactual_energy_shock_gbp_per_household": 1776.4,
+   "lag_pct_of_energy_shock": 41.5,
+   "lag_with_add_on_pct_of_energy_shock": 42.0,
+   "col_payments_gbp_per_household": 447.2,
+   "col_minus_lag_gbp_per_household": -289.3,
+   "col_minus_lag_with_add_on_gbp_per_household": -298.7,
+   "lag_gbp_bn": 2.135
   },
   {
    "decile": 4,
-   "lag_gbp_per_household": 783.5,
-   "lag_with_reported_add_on_gbp_per_household": 797.1,
-   "counterfactual_energy_shock_gbp_per_household": 1883.3,
-   "lag_pct_of_energy_shock": 41.6,
-   "lag_with_add_on_pct_of_energy_shock": 42.3,
-   "col_payments_gbp_per_household": 458.4,
-   "col_minus_lag_gbp_per_household": -325.2,
-   "col_minus_lag_with_add_on_gbp_per_household": -338.7,
-   "lag_gbp_bn": 2.273
+   "lag_gbp_per_household": 809.4,
+   "lag_with_reported_add_on_gbp_per_household": 825.7,
+   "counterfactual_energy_shock_gbp_per_household": 1856.9,
+   "lag_pct_of_energy_shock": 43.6,
+   "lag_with_add_on_pct_of_energy_shock": 44.5,
+   "col_payments_gbp_per_household": 486.2,
+   "col_minus_lag_gbp_per_household": -323.1,
+   "col_minus_lag_with_add_on_gbp_per_household": -339.4,
+   "lag_gbp_bn": 2.345
   },
   {
    "decile": 5,
-   "lag_gbp_per_household": 664.6,
-   "lag_with_reported_add_on_gbp_per_household": 678.4,
-   "counterfactual_energy_shock_gbp_per_household": 1956.4,
-   "lag_pct_of_energy_shock": 34.0,
-   "lag_with_add_on_pct_of_energy_shock": 34.7,
-   "col_payments_gbp_per_household": 374.7,
-   "col_minus_lag_gbp_per_household": -289.9,
-   "col_minus_lag_with_add_on_gbp_per_household": -303.7,
-   "lag_gbp_bn": 1.925
+   "lag_gbp_per_household": 661.2,
+   "lag_with_reported_add_on_gbp_per_household": 674.2,
+   "counterfactual_energy_shock_gbp_per_household": 1774.7,
+   "lag_pct_of_energy_shock": 37.3,
+   "lag_with_add_on_pct_of_energy_shock": 38.0,
+   "col_payments_gbp_per_household": 382.0,
+   "col_minus_lag_gbp_per_household": -279.2,
+   "col_minus_lag_with_add_on_gbp_per_household": -292.2,
+   "lag_gbp_bn": 1.915
   },
   {
    "decile": 6,
-   "lag_gbp_per_household": 580.4,
-   "lag_with_reported_add_on_gbp_per_household": 594.6,
-   "counterfactual_energy_shock_gbp_per_household": 1943.2,
-   "lag_pct_of_energy_shock": 29.9,
-   "lag_with_add_on_pct_of_energy_shock": 30.6,
-   "col_payments_gbp_per_household": 319.4,
-   "col_minus_lag_gbp_per_household": -261.0,
-   "col_minus_lag_with_add_on_gbp_per_household": -275.2,
-   "lag_gbp_bn": 1.683
+   "lag_gbp_per_household": 592.6,
+   "lag_with_reported_add_on_gbp_per_household": 606.6,
+   "counterfactual_energy_shock_gbp_per_household": 2003.0,
+   "lag_pct_of_energy_shock": 29.6,
+   "lag_with_add_on_pct_of_energy_shock": 30.3,
+   "col_payments_gbp_per_household": 325.6,
+   "col_minus_lag_gbp_per_household": -267.1,
+   "col_minus_lag_with_add_on_gbp_per_household": -281.0,
+   "lag_gbp_bn": 1.72
   },
   {
    "decile": 7,
-   "lag_gbp_per_household": 545.8,
-   "lag_with_reported_add_on_gbp_per_household": 553.7,
-   "counterfactual_energy_shock_gbp_per_household": 1961.1,
-   "lag_pct_of_energy_shock": 27.8,
-   "lag_with_add_on_pct_of_energy_shock": 28.2,
-   "col_payments_gbp_per_household": 284.6,
-   "col_minus_lag_gbp_per_household": -261.2,
-   "col_minus_lag_with_add_on_gbp_per_household": -269.1,
-   "lag_gbp_bn": 1.577
+   "lag_gbp_per_household": 512.3,
+   "lag_with_reported_add_on_gbp_per_household": 517.9,
+   "counterfactual_energy_shock_gbp_per_household": 2065.1,
+   "lag_pct_of_energy_shock": 24.8,
+   "lag_with_add_on_pct_of_energy_shock": 25.1,
+   "col_payments_gbp_per_household": 261.6,
+   "col_minus_lag_gbp_per_household": -250.7,
+   "col_minus_lag_with_add_on_gbp_per_household": -256.3,
+   "lag_gbp_bn": 1.484
   },
   {
    "decile": 8,
-   "lag_gbp_per_household": 391.7,
-   "lag_with_reported_add_on_gbp_per_household": 395.5,
-   "counterfactual_energy_shock_gbp_per_household": 2072.0,
-   "lag_pct_of_energy_shock": 18.9,
-   "lag_with_add_on_pct_of_energy_shock": 19.1,
-   "col_payments_gbp_per_household": 191.6,
-   "col_minus_lag_gbp_per_household": -200.1,
-   "col_minus_lag_with_add_on_gbp_per_household": -203.9,
-   "lag_gbp_bn": 1.136
+   "lag_gbp_per_household": 380.4,
+   "lag_with_reported_add_on_gbp_per_household": 383.5,
+   "counterfactual_energy_shock_gbp_per_household": 2086.6,
+   "lag_pct_of_energy_shock": 18.2,
+   "lag_with_add_on_pct_of_energy_shock": 18.4,
+   "col_payments_gbp_per_household": 180.1,
+   "col_minus_lag_gbp_per_household": -200.3,
+   "col_minus_lag_with_add_on_gbp_per_household": -203.5,
+   "lag_gbp_bn": 1.103
   },
   {
    "decile": 9,
-   "lag_gbp_per_household": 278.3,
-   "lag_with_reported_add_on_gbp_per_household": 278.6,
-   "counterfactual_energy_shock_gbp_per_household": 2235.9,
-   "lag_pct_of_energy_shock": 12.4,
-   "lag_with_add_on_pct_of_energy_shock": 12.5,
-   "col_payments_gbp_per_household": 108.0,
-   "col_minus_lag_gbp_per_household": -170.3,
-   "col_minus_lag_with_add_on_gbp_per_household": -170.7,
-   "lag_gbp_bn": 0.809
+   "lag_gbp_per_household": 302.4,
+   "lag_with_reported_add_on_gbp_per_household": 302.7,
+   "counterfactual_energy_shock_gbp_per_household": 2326.5,
+   "lag_pct_of_energy_shock": 13.0,
+   "lag_with_add_on_pct_of_energy_shock": 13.0,
+   "col_payments_gbp_per_household": 120.4,
+   "col_minus_lag_gbp_per_household": -182.1,
+   "col_minus_lag_with_add_on_gbp_per_household": -182.4,
+   "lag_gbp_bn": 0.877
   },
   {
    "decile": 10,
-   "lag_gbp_per_household": 222.3,
-   "lag_with_reported_add_on_gbp_per_household": 222.4,
-   "counterfactual_energy_shock_gbp_per_household": 2574.2,
-   "lag_pct_of_energy_shock": 8.6,
-   "lag_with_add_on_pct_of_energy_shock": 8.6,
-   "col_payments_gbp_per_household": 92.3,
-   "col_minus_lag_gbp_per_household": -130.0,
-   "col_minus_lag_with_add_on_gbp_per_household": -130.2,
-   "lag_gbp_bn": 0.645
+   "lag_gbp_per_household": 223.4,
+   "lag_with_reported_add_on_gbp_per_household": 223.9,
+   "counterfactual_energy_shock_gbp_per_household": 2694.1,
+   "lag_pct_of_energy_shock": 8.3,
+   "lag_with_add_on_pct_of_energy_shock": 8.3,
+   "col_payments_gbp_per_household": 90.6,
+   "col_minus_lag_gbp_per_household": -132.8,
+   "col_minus_lag_with_add_on_gbp_per_household": -133.3,
+   "lag_gbp_bn": 0.648
   }
  ],
  "all_households": {
   "decile": "all",
-  "lag_gbp_per_household": 537.3,
-  "lag_with_reported_add_on_gbp_per_household": 545.6,
+  "lag_gbp_per_household": 541.9,
+  "lag_with_reported_add_on_gbp_per_household": 549.6,
   "counterfactual_energy_shock_gbp_per_household": 2012.1,
-  "lag_pct_of_energy_shock": 26.7,
-  "lag_with_add_on_pct_of_energy_shock": 27.1,
-  "col_payments_gbp_per_household": 318.3,
-  "col_minus_lag_gbp_per_household": -219.0,
-  "col_minus_lag_with_add_on_gbp_per_household": -227.4,
-  "lag_gbp_bn": 15.575
+  "lag_pct_of_energy_shock": 26.9,
+  "lag_with_add_on_pct_of_energy_shock": 27.3,
+  "col_payments_gbp_per_household": 319.3,
+  "col_minus_lag_gbp_per_household": -222.6,
+  "col_minus_lag_with_add_on_gbp_per_household": -230.3,
+  "lag_gbp_bn": 15.707
  },
  "by_decile_note": "deciles of equivalised HBAI net income at the household stage's rulebook year (2023), as in second_stage_energy.py; lag = change in the cash benefits per household under the 10.1 per cent counterfactual (rules-priced; the reported-amount add-on is shown separately); energy shock = counterfactual loss on the consumption_actual convention; Cost of Living Payments from the model's 2022-23 rules"
 }

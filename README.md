@@ -40,7 +40,8 @@ NOTES.md                replication notes, conventions, dataset hashes
 
 Cited external figures (cap levels, uprating rates, payment amounts) and
 short verbal summaries of results are typed by hand;
-`tests/test_verbal_claims.py` checks the summaries against the macros.
+`tests/test_verbal_claims.py` checks the main summaries against the
+macros; the rest are checked by reading.
 
 ## Reproduce
 

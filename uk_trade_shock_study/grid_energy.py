@@ -218,7 +218,7 @@ def main() -> None:
         stacks = {"epg": epg, "epg_ebss": epg + ebss,
                   "energy": epg + ebss + ctr,
                   "full": epg + ebss + ctr + col}
-        out = {"base_fy_mean_cap": round(base, 1),
+        out = {"base_fy_mean_cap": round(base, 3),
                "counterfactual_fy_mean_cap": round(counter, 3),
                "realised_fy_mean_cap": round(realised, 1),
                "counterfactual_rise_pct": round(100 * (counter / base - 1), 1),

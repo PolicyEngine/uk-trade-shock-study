@@ -86,8 +86,10 @@ every run.
 
 ## 5. E2 — Energy 2022–23 (declared price vector)
 
-- Declared cap levels (Ofgem, typical dual-fuel annual bill): winter 2021-22
-  cap **£1,277**; Oct 2022 cap **£3,549**; Energy Price Guarantee **£2,500**.
+- Declared cap levels (Ofgem, typical dual-fuel annual bill): **£1,138**
+  (April 2021), **£1,277** (October 2021), **£1,971** (April 2022),
+  **£3,549** (October 2022), **£4,279** (January 2023); Energy Price
+  Guarantee **£2,500** from October 2022.
 - Price factors use financial-year means of the quarterly caps weighted by
   the model's consumption profile (35.6% April-September, 29.7%
   October-December, 34.7% January-March): base £1,227 (2021-22),
@@ -97,11 +99,9 @@ every run.
   weights and the October cap held through March are labelled variants.
 - Spend base: FYE2022 COICOP 4.4.1 electricity + 4.4.2 gas (other fuels
   4.4.3 excluded — not covered by the cap). FYE2022 (Apr 2021–Mar 2022) is
-  the pre-shock vintage the task prescribes; no deflation needed. ASSUMPTION:
-  that vintage's spend reflects the £1,277 base cap. In fact it straddles the
-  £1,138 (summer 2021) and £1,277 (winter 2021-22) caps, so the base is
-  slightly *under* £1,277-consistent levels → the £ shock is slightly
-  understated, symmetrically in gross and net.
+  the pre-shock vintage the task prescribes; no deflation needed. It spans
+  the same months as the base price, the 2021-22 mean of the £1,138 and
+  £1,277 caps, so the spend base and the price base are aligned.
 - ASSUMPTION: fixed quantities (no demand response), 100% pass-through of cap
   ratios to bills — an upper-bound price-incidence convention.
 - EPG cushioning share = (3,240-2,311)/(3,240-1,227) = **46.1%**, constant

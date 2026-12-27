@@ -237,7 +237,7 @@
       "path": "results/seasonal_energy.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "52d411393031ae72fd0ed21f4ee9259d424716619183f1128c58c45d05bec8bb"
+      "sha256": "43a266befac8194fc0f76d41113559ce5a10d87b2683beb87987a8d677fd6d47"
     },
     {
       "path": "results/second_stage_energy.json",

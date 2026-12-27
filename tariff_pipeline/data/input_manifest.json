@@ -241,7 +241,7 @@
     },
     {
       "path": "results/second_stage_energy.json",
-      "sha256": "6849c71ae0928549835335171c86c6167009252c96ccafb977d7dcdef5933bf4",
+      "sha256": "5a4f563db9822fe85dc33f9d81478bc8cf24d72c1a5ebae26718a4f662314e16",
       "quoted_by": "paper (generated macros)",
       "produced_by": "uk_trade_shock_study/second_stage_energy.py"
     },
@@ -249,25 +249,25 @@
       "path": "results/second_stage_energy_deflated.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "3804b6c8dcee3760d368f41278cd4c9c263efdbd14a546f76faa97a6c215422f"
+      "sha256": "8feea00623e8850099989342373a78d413f90320fe0230e4cf15c51eb041d886"
     },
     {
       "path": "results/second_stage_energy_nosyn.json",
       "produced_by": "see Makefile",
       "quoted_by": "paper (generated macros)",
-      "sha256": "11184bff199a565c51c198cc0564df27370adaf160b96c1cc87728175c254198"
+      "sha256": "aff56b84ba91ce12a824cbf765fa7c3e7db6882e8bee14216ac43355f3ebe7a8"
     },
     {
       "path": "results/second_stage_energy_rules2022.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "f571f375a2d1c25a0bc56188ac72e5cf358b4adca7a3d3dd946dd330bed9f124"
+      "sha256": "b34e3e729105f3ab38e719a03ce7cf5ac225970fd2f6312ad34c8be7f76900d5"
     },
     {
       "path": "results/second_stage_energy_rules2022_deflated.json",
       "produced_by": "make deflated",
       "quoted_by": "paper (generated macros)",
-      "sha256": "cf5cee30801ec942c875df2ab306dbaf2d363bfd9d4e4e64483ef2a0f3db757a"
+      "sha256": "6d74204c72d6ae472d256f66762fa4d40bbf3cde76f4f358414180baab941d09"
     },
     {
       "path": "results/uprating_lag_reform.json",
